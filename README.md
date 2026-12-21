@@ -47,6 +47,7 @@ flowchart LR
   S -->|save validado| D[(IndexedDB)]
 ```
 
+- [Estudo de caso](docs/CASE-STUDY.md)
 - [Arquitetura e decisões](docs/ARCHITECTURE.md)
 - [Formato dos casos](docs/CASE-FORMAT.md)
 - [Design do jogo (contém a solução)](docs/GAME-DESIGN.md)
@@ -58,4 +59,4 @@ flowchart LR
 
 História, ilustrações SVG, ícones e sons sintetizados foram criados para este projeto. Fontes [IBM Plex Sans e IBM Plex Mono](https://github.com/IBM/plex), licença SIL OFL 1.1. Pessoas, lugares, contas e sites são fictícios.
 
-**Uso de IA:** roteiro, código, arte e testes foram produzidos com Claude Code a partir de um harness escrito pela pessoa responsável pelo projeto (`CLAUDE.md`), que também aprovou escopo, história, estilo visual e tecnologias antes da implementação.
+**Uso de IA:** roteiro, código, arte e testes foram produzidos com Claude Code a partir de um documento de requisitos (`CLAUDE.md`). A pessoa responsável pelo projeto aprovou escopo, história, estilo visual e tecnologias antes da implementação.
