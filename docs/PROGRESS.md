@@ -19,11 +19,11 @@
 - [x] Clique do mouse: som ao apertar e ao soltar, no volume de "Efeitos"; toque e teclado não tocam
 - [x] Inicialização: máquina ligando, entrada na conta e preparo da área de trabalho (cerca de 7 s em caso novo, 4 s ao continuar), sempre com opção de pular
 - [x] Visual no estilo do Windows 10 e história movida para agosto de 2025 (pedido do responsável em 21/12/2026). Antes passou por uma versão ilustrada e por uma no estilo do Windows XP
+- [x] Fotos do caso (relógio, gato, posto) refeitas como renders 3D no Blender; caderno e mapa seguem desenhados, porque no jogo não são fotos
 
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`)
-- [ ] Decidir se as "fotos" do caso (gato, posto, relógio) também deixam de ser ilustrações
 - [ ] Ouvir e ajustar os sons, inclusive os da inicialização
 - [ ] Testar em celular físico, Safari real e leitor de tela
 - [x] Commit inicial

@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint'
 export default tseslint.config(
   { ignores: ['dist', 'test-results', 'playwright-report'] },
   js.configs.recommended,
-  { files: ['scripts/**/*.mjs'], languageOptions: { globals: { process: 'readonly', console: 'readonly', document: 'readonly', Buffer: 'readonly' } } },
+  { files: ['scripts/**/*.mjs'], languageOptions: { globals: { process: 'readonly', console: 'readonly', document: 'readonly', Buffer: 'readonly', Image: 'readonly' } } },
   ...tseslint.configs.strict,
   { files: ['src/**/*.{ts,tsx}'], ...hooks.configs.flat.recommended },
   {

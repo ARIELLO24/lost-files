@@ -1,0 +1,72 @@
+// Gera as "fotos" do caso: cada cena é modelada e renderizada pelo Blender (scripts/art/fotos/*.py)
+// e depois ganha o acabamento de câmera (cor, vinheta e grão) aqui, no navegador do Playwright.
+// Uso: node scripts/art/fotos.mjs [relogio gato posto]   (BLENDER=caminho do blender.exe, AMOSTRAS=160)
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { chromium } from '@playwright/test'
+
+const blender = process.env.BLENDER ?? 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
+const amostras = process.env.AMOSTRAS ?? '160'
+const out = 'src/assets/case'
+
+// Acabamento de cada foto: o posto é de 2022 e já desbotou um pouco; as outras são de celular, em 2025.
+const fotos = {
+  relogio: { quente: 0.03, saturacao: 0.95, desbota: 0.015, vinheta: 0.22, grao: 0.035 },
+  gato: { quente: 0.05, saturacao: 0.95, desbota: 0.02, vinheta: 0.3, grao: 0.045 },
+  posto: { quente: 0.06, saturacao: 0.82, desbota: 0.05, vinheta: 0.28, grao: 0.05 },
+}
+
+const pedidas = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(fotos)
+const temp = mkdtempSync(join(tmpdir(), 'lost-files-fotos-'))
+const browser = await chromium.launch()
+try {
+  const page = await browser.newPage()
+  for (const nome of pedidas) {
+    const acabamento = fotos[nome]
+    if (!acabamento) throw new Error(`Foto desconhecida: ${nome}`)
+    const png = join(temp, `${nome}.png`)
+    console.log(`Renderizando ${nome}…`)
+    execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '--python', `scripts/art/fotos/${nome}.py`, '--', png, amostras, '1200', '800'], { stdio: ['ignore', 'ignore', 'inherit'] })
+    const src = `data:image/png;base64,${readFileSync(png).toString('base64')}`
+    const data = await page.evaluate(async ({ src, a }) => {
+      const img = new Image()
+      img.src = src
+      await img.decode()
+      const c = document.createElement('canvas')
+      c.width = img.width
+      c.height = img.height
+      const g = c.getContext('2d')
+      g.drawImage(img, 0, 0)
+      const d = g.getImageData(0, 0, c.width, c.height)
+      const p = d.data
+      let semente = 12345
+      const acaso = () => { semente = (semente * 1103515245 + 12345) & 0x7fffffff; return semente / 0x7fffffff }
+      for (let y = 0; y < c.height; y++) {
+        for (let x = 0; x < c.width; x++) {
+          const i = (y * c.width + x) * 4
+          let r = p[i] / 255, gg = p[i + 1] / 255, b = p[i + 2] / 255
+          const l = 0.2126 * r + 0.7152 * gg + 0.0722 * b
+          r = l + (r - l) * a.saturacao; gg = l + (gg - l) * a.saturacao; b = l + (b - l) * a.saturacao
+          r *= 1 + a.quente; b *= 1 - a.quente
+          r = a.desbota + r * (1 - a.desbota * 1.5); gg = a.desbota + gg * (1 - a.desbota * 1.5); b = a.desbota * 1.2 + b * (1 - a.desbota * 1.5)
+          const dx = x / c.width - 0.5, dy = y / c.height - 0.5
+          const v = 1 - a.vinheta * Math.pow(dx * dx + dy * dy, 1.1) * 2.2
+          // Grão de sensor: mais visível nos tons médios e escuros.
+          const n = (acaso() + acaso() + acaso() - 1.5) * a.grao * (1.2 - l * 0.7)
+          p[i] = Math.max(0, Math.min(255, (r * v + n) * 255))
+          p[i + 1] = Math.max(0, Math.min(255, (gg * v + n) * 255))
+          p[i + 2] = Math.max(0, Math.min(255, (b * v + n) * 255))
+        }
+      }
+      g.putImageData(d, 0, 0)
+      return c.toDataURL('image/webp', 0.8).split(',')[1]
+    }, { src, a: acabamento })
+    writeFileSync(`${out}/${nome}.webp`, Buffer.from(data, 'base64'))
+    console.log(`  ${out}/${nome}.webp`)
+  }
+} finally {
+  await browser.close()
+  rmSync(temp, { recursive: true, force: true })
+}

@@ -57,6 +57,6 @@ flowchart LR
 
 ## Créditos
 
-História, ilustrações SVG, ícones e sons sintetizados foram criados para este projeto. Fontes [IBM Plex Sans e IBM Plex Mono](https://github.com/IBM/plex), licença SIL OFL 1.1. Pessoas, lugares, contas e sites são fictícios.
+História, ilustrações SVG, ícones e sons sintetizados foram criados para este projeto. As fotos do caso são renders 3D feitos no Blender por scripts próprios (`scripts/art/fotos/`), e as paisagens da área de trabalho são calculadas (`scripts/art/landscape.mjs`); nenhuma imagem, modelo ou textura vem de terceiros. Fontes [IBM Plex Sans e IBM Plex Mono](https://github.com/IBM/plex), licença SIL OFL 1.1. Pessoas, lugares, contas e sites são fictícios.
 
 **Uso de IA:** roteiro, código, arte e testes foram produzidos com Claude Code a partir de um documento de requisitos (`CLAUDE.md`). A pessoa responsável pelo projeto aprovou escopo, história, estilo visual e tecnologias antes da implementação.

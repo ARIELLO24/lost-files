@@ -53,4 +53,4 @@ IDs duplicados, referências quebradas, respostas fora das opções, enigma de o
 
 ## Imagens
 
-Coloque o arquivo em `src/assets/case/`, registre em `src/apps/art.ts` e cite o nome em `asset`. `alt` é obrigatório, e tudo que for necessário para resolver um enigma deve estar também em `body`.
+Coloque o arquivo (SVG, WebP ou outro formato que o navegador abra) em `src/assets/case/`, registre em `src/apps/art.ts` e cite o nome em `asset`. `alt` é obrigatório, e tudo que for necessário para resolver um enigma deve estar também em `body`.
