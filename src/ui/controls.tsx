@@ -9,11 +9,12 @@ export function Button({ primary, className = '', ...rest }: ComponentProps<'but
 }
 
 /** Lista + detalhe. Em janelas estreitas vira uma tela por vez, com botão de voltar. */
-export function Split({ list, listLabel, detail, footer, open, onBack }: {
-  list: ReactNode; listLabel: string; detail: ReactNode; footer?: ReactNode; open: boolean; onBack: () => void
+export function Split({ top, list, listLabel, detail, footer, open, onBack }: {
+  top?: ReactNode; list: ReactNode; listLabel: string; detail: ReactNode; footer?: ReactNode; open: boolean; onBack: () => void
 }) {
   return (
     <div className={css.split}>
+      {top}
       <div className={css.panes} data-detail={open}>
         <nav className={css.list} aria-label={listLabel}>{list}</nav>
         <div className={css.detail}>

@@ -12,7 +12,7 @@ export function Conclusion() {
   if (!holds(gameCase.conclusion.requires, p)) {
     return (
       <div className={css.theory}>
-        <div className={css.sheet}>
+        <div className={css.page}>
           <h3>{tr('Relatório final')}</h3>
           <p>{gameCase.conclusion.note}</p>
           <div><Button onClick={() => { useDesktop.getState().setTarget('painel', 'enigmas') }}>{tr('Ver enigmas')}</Button></div>
@@ -22,7 +22,7 @@ export function Conclusion() {
   }
   return (
     <div className={css.theory} tabIndex={0} role="region" aria-label={tr('Conclusão')}>
-      <div className={css.sheet}>
+      <div className={css.page}>
         <h3>{tr('Relatório final')}</h3>
         <p className={css.ref}>{gameCase.title}<br />{gameCase.computer.place}</p>
         <p>{tr('Diga o que aconteceu. Uma boa explicação precisa de respostas e também de enigmas resolvidos e relações que a sustentem. Depois do desfecho, dá para voltar e investigar mais.')}</p>

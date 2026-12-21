@@ -6,7 +6,11 @@
 
 Ler → marcar pistas → relacionar pares → resolver enigmas → conclusão → desfecho → voltar, se quiser. Marcar item irrelevante não pune. Cada enigma tem três dicas, a última quase direta. A contagem de respostas certas só aparece depois da segunda dica, para não premiar tentativa e erro. A aba Conclusão abre depois de "Caderno de campo" e "O relógio que mente": cedo o bastante para errar, tarde o bastante para as opções não contarem a história.
 
-## O que aconteceu em 14/08/2003 (hora real)
+## Época
+
+A história se passa de 13 a 15 de agosto de 2025. Na serra não pega celular: a estação só se comunica pelo rádio e pela rede interna, sem internet. Por isso o relógio do computador não se acerta sozinho depois da queda de luz, e Helena fala com Marta pelo rádio toda noite. 15/08/2025 é sexta-feira, e os dias da semana citados nas mensagens batem com isso.
+
+## O que aconteceu em 14/08/2025 (hora real)
 
 | Hora | Fato | Fonte |
 |---|---|---|
@@ -25,7 +29,7 @@ O computador está 47 minutos adiantado desde a queda de energia de 12/08. Porta
 
 **A caminhada:** o guia dá 20 + 20 + 26 minutos com sol; à noite, metade a mais: 30 + 30 + 39 = 99. Saída às 19:05, curva às 19:35, chegada às 20:44.
 
-**Motivo:** em 2001 Otávio mandou desligar o Posto Norte, cujas leituras de chuva impediam a Estrada do Mirante. O painel solar manteve o posto vivo e a antena nova de Helena voltou a captá-lo. Além disso, ele é consultor da obra e só recebe se o relatório de sábado for assinado.
+**Motivo:** em 2023 Otávio mandou desligar o Posto Norte, cujas leituras de chuva impediam a Estrada do Mirante. O painel solar manteve o posto vivo e a antena nova de Helena voltou a captá-lo. Além disso, ele é consultor da obra e só recebe se o relatório de sábado for assinado.
 
 **Opcionais:** as relações "Quem abriu a porta 317", "O preço de uma assinatura" e "Davi não tinha o que esconder" enriquecem o caso, mas não são exigidas.
 

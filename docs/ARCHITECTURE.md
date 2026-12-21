@@ -30,8 +30,10 @@ O ESLint impede `src/engine` de importar React, Zustand ou outras camadas e de u
 - **Inicialização é só encenação.** A fase `iniciando` aparece depois que o progresso já foi carregado e salvo. Pular ou fechar a página nesse momento não perde nada. Ela não mostra data nem hora, para não virar pista falsa.
 - **Relógio fictício por progresso.** Nada depende de tempo real; os mesmos passos dão sempre o mesmo resultado.
 - **TypeScript 6.0.** Em 21/12/2026 o `typescript-eslint` 8.76 não aceita TypeScript 7.
-- **Visual todo em SVG e CSS.** O papel de parede é calculado em `Wallpaper.tsx`, sempre com o mesmo resultado; ícones coloridos em `AppIcon.tsx`. As cores ficam em `src/ui/base.css`. Nenhuma imagem externa.
-- **Notas do caso só repetem o Painel.** O bloco da área de trabalho mostra contagens que já existiam, sem dar dica nova. Ele e o gato não aparecem no celular.
+- **Visual inspirado no Windows 10, sem copiar marcas.** Barra escura, janelas brancas, azul de destaque e ícones planos lembram o sistema; nome, símbolo, ícones e paisagem são próprios. Cores em `src/ui/base.css`, ícones em `src/assets/icons`.
+- **Paisagem calculada.** `node scripts/art/landscape.mjs` gera as duas imagens (dia e anoitecer) com um relevo procedural. Não há foto de terceiros. O script só roda sob demanda; o resultado fica no repositório.
+- **Fontes do sistema primeiro.** Segoe UI e Consolas quando o aparelho tem; IBM Plex nos demais.
+- **Lembrete do caso só repete o Painel.** Mostra contagens que já existiam, sem dica nova, e não aparece no celular.
 - **CSS Modules**, sem Tailwind: visual muito próprio, poucos componentes, uma dependência a menos.
 - **`tr('texto')` para idiomas.** O texto em português é a chave. Outro idioma exige um dicionário em `src/ui/i18n.ts` e um manifesto traduzido.
 

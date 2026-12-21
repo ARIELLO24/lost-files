@@ -12,37 +12,38 @@ const audit = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(violations.map((v) => v.id)).toEqual([])
 }
+const status = (page: Page) => page.getByRole('status')
 
-test('inicialização: verifica a máquina, abre o sistema e chega sozinha à área de trabalho', async ({ page }) => {
+test('inicialização: liga, entra na conta e chega sozinha à área de trabalho', async ({ page }) => {
   await start(page)
-  await expect(page.getByText('Memória')).toBeVisible()
-  await expect(page.getByText('Carregando o sistema')).toBeVisible()
-  await expect(page.getByText('Estação Serra do Vento')).toBeVisible()
+  await expect(status(page)).toHaveText('Ligando o computador')
+  await expect(page.getByText('Computador de Helena Prado')).toBeVisible()
+  await expect(status(page)).toHaveText('Bem-vindo')
   await expect(app(page, 'mensagens')).toBeVisible()
   await expect(app(page, 'mensagens').getByRole('heading', { name: 'Mensagens', exact: true })).toBeFocused()
 })
 
 test('inicialização: clique em qualquer lugar ou Esc pulam, e o contraste é legível', async ({ page }) => {
   await start(page)
+  await page.waitForTimeout(2800)
   await audit(page)
   await page.mouse.click(600, 500)
   await expect(app(page, 'mensagens')).toBeVisible({ timeout: 1000 })
 
   await page.reload()
   await page.getByRole('button', { name: 'Continuar' }).click()
-  // Quem volta não passa pela verificação da máquina.
-  await expect(page.getByText('Carregando o sistema')).toBeVisible({ timeout: 1000 })
+  // Quem volta não espera a máquina ligar.
+  await expect(page.getByText('Computador de Helena Prado')).toBeVisible({ timeout: 1000 })
   await audit(page)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('navigation', { name: 'Barra de tarefas' })).toBeVisible({ timeout: 1000 })
 })
 
-test('inicialização: com movimento reduzido, só a abertura parada', async ({ page }) => {
+test('inicialização: com movimento reduzido, pula a máquina ligando e nada gira', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await start(page)
-  await expect(page.getByText('Carregando o sistema')).toBeVisible({ timeout: 1000 })
-  const dot = () => page.locator('main svg g circle').getAttribute('cx')
-  const before = await dot()
-  await page.waitForTimeout(300)
-  expect(await dot()).toBe(before)
+  await expect(page.getByText('Computador de Helena Prado')).toBeVisible({ timeout: 1000 })
+  await expect(status(page)).toHaveText('Bem-vindo')
+  const spin = await page.locator('main [aria-hidden="true"] i').first().evaluate((e) => getComputedStyle(e).animationName)
+  expect(spin).toBe('none')
 })

@@ -10,7 +10,7 @@ React, TypeScript, Vite, Zustand, Zod, IndexedDB, Vitest e Playwright
 
 ## Resumo
 
-Uma pesquisadora para de responder, e você recebe acesso ao computador dela. O jogo inteiro acontece nessa área de trabalho fictícia, inspirada nos sistemas dos anos 2000: arquivos, e-mails, mensagens, páginas e registros que nem sempre concordam entre si.
+Uma pesquisadora para de responder, e você recebe acesso ao computador dela. O jogo inteiro acontece nessa área de trabalho fictícia, com cara de um sistema dos anos 2010: arquivos, e-mails, mensagens, páginas e registros que nem sempre concordam entre si.
 
 São 47 itens para explorar, 27 pistas, 6 enigmas e 4 desfechos. Funciona no computador e no celular, sem conta, servidor ou coleta de dados.
 

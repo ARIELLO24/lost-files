@@ -100,7 +100,7 @@ export const CaseManifestSchema = z.strictObject({
   /** Aparece quando o computador inicia. */
   computer: z.strictObject({ user: z.string(), place: z.string() }),
   openingItem: Id,
-  characters: z.array(z.strictObject({ id: Id, name: z.string(), role: z.string(), portrait: Id })),
+  characters: z.array(z.strictObject({ id: Id, name: z.string(), role: z.string() })),
   items: z.array(ItemSchema),
   evidence: z.array(EvidenceSchema),
   links: z.array(LinkSchema),

@@ -8,7 +8,7 @@ interface Line { text: string; cmd?: boolean }
 
 export function Terminal() {
   const { dispatch } = useGame.getState()
-  const [lines, setLines] = useState<Line[]>([{ text: 'Órbita 2003. Terminal da estação.' }, { text: 'Digite ajuda para ver os comandos.' }])
+  const [lines, setLines] = useState<Line[]>([{ text: 'Órbita. Terminal da estação.' }, { text: 'Digite ajuda para ver os comandos.' }])
   const [past, setPast] = useState<string[]>([])
   const [cursor, setCursor] = useState(0)
   const [value, setValue] = useState('')

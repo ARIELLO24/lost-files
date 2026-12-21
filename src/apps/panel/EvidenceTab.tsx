@@ -13,7 +13,7 @@ import css from './panel.module.css'
 const COLS = 4
 const CARD = { w: 12.5, h: 7.4, gx: 1.4, gy: 1.6, pad: 1.2 }
 /** Inclinação de cada papel, em graus: parece preso à mão, mas nunca muda de lugar. */
-const TILT = [-1.4, 0.9, -0.6, 1.5, 0.7, -1.1, 1.2]
+const TILT = [-0.6, 0.4, -0.3, 0.7, 0.3, -0.5, 0.5]
 const KIND: Record<Item['kind'], AppIconName> = { document: 'documento', image: 'imagem', email: 'correio', chat: 'mensagens', page: 'navegador' }
 const spot = (i: number) => ({ x: CARD.pad + (i % COLS) * (CARD.w + CARD.gx), y: CARD.pad + Math.floor(i / COLS) * (CARD.h + CARD.gy) })
 

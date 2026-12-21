@@ -1,26 +1,28 @@
-.screen { position: relative; height: 100dvh; overflow: auto; background: #071a22; color: #dbeaee; cursor: default; }
-.check { display: grid; gap: 1.6rem; max-width: 34rem; padding: clamp(1.4rem, 5vw, 3.5rem); font: 0.9375rem/1.7 var(--mono); }
-.maker { color: var(--amber); font-size: 1.125rem; }
-.maker small { display: block; color: #a3c6d2; font-size: 0.8125rem; }
-.check dl > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted #2a5564; }
-.check dd { text-align: right; }
-.cursor { width: 0.6rem; height: 1.1rem; background: currentColor; animation: blink 1s steps(2, jump-none) infinite; }
-@keyframes blink { to { opacity: 0; } }
-
-.splash { display: grid; justify-items: center; align-content: center; gap: 1.2rem; min-height: 100%; padding: 1.5rem 1.5rem 5rem; text-align: center; animation: fade 350ms ease-out; }
+.screen { position: relative; display: grid; height: 100dvh; overflow: hidden; background: #000; color: #fff; cursor: default; }
 @keyframes fade { from { opacity: 0; } }
-.mark { width: min(15rem, 60vw); color: #f3fafb; }
-.orbit { color: #5fa3b5; stroke: currentColor; }
-.satellite { fill: var(--amber); stroke: #071a22; }
-.name { font-size: clamp(2rem, 7vw, 2.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #f3fafb; }
-.name span { color: var(--amber); font-weight: 400; }
-/* Mesma altura nas duas etapas: a marca não pula quando o texto muda. */
-.progress, .welcome { display: grid; align-content: start; justify-items: center; gap: 0.7rem; min-height: 4rem; }
-.progress p { font: 0.875rem/1.5 var(--mono); color: #a3c6d2; }
-.blocks { display: flex; gap: 3px; padding: 3px; border: 1px solid #3f7f92; }
-.blocks i { width: 11px; height: 12px; background: #123541; }
-.blocks i[data-on='true'] { background: var(--amber); }
-.welcome { gap: 0; font-size: 1.25rem; color: #f3fafb; animation: fade 350ms ease-out; }
-.welcome small { font-size: 0.9375rem; color: #a3c6d2; }
+
+.boot { display: grid; justify-items: center; align-content: center; gap: 5rem; padding-bottom: 4rem; animation: fade 400ms ease-out; }
+.mark { width: min(11rem, 50vw); color: #0078d7; }
+.orbit { stroke: currentColor; }
+.satellite { fill: #fff; stroke: none; }
+
+/* Entrada na conta: a paisagem desfocada atrás, como na tela de bloqueio. */
+.lock { background: #12324f; }
+.backdrop { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(0.62); animation: fade 500ms ease-out; }
+.account { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.6rem; padding: 1.5rem 1.5rem 6rem; text-align: center; animation: fade 400ms ease-out; }
+.account :global(.appicon) { width: min(176px, 40vw); height: auto; margin-bottom: 0.8rem; border-radius: 50%; }
+.user { font: 300 clamp(1.6rem, 5vw, 2.2rem)/1.2 var(--title); }
+.wait { display: flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: 3rem; margin-top: 0.8rem; font-size: 1.0625rem; }
+
+.spinner { position: relative; width: 40px; height: 40px; }
+.spinner i { position: absolute; inset: 0; animation: orbit 2.6s cubic-bezier(0.5, 0.15, 0.4, 0.9) infinite; }
+.spinner i::before { content: ''; position: absolute; top: 0; left: calc(50% - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+@keyframes orbit {
+  0% { rotate: 225deg; opacity: 1; }
+  40% { rotate: 470deg; }
+  60% { rotate: 600deg; }
+  80% { rotate: 945deg; opacity: 1; }
+  81%, 100% { rotate: 945deg; opacity: 0; }
+}
 
 .skip { position: fixed; right: 1.2rem; bottom: 1.2rem; }

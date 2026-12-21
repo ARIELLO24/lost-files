@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { gameCase, openItem, useGame } from '../app/store'
-import { art } from '../apps/art'
 import { Browser } from '../apps/Browser'
 import { Chat } from '../apps/Chat'
 import { Files } from '../apps/Files'
@@ -17,7 +16,7 @@ import { play } from '../ui/sound'
 import css from './desktop.module.css'
 import { activeWindow, APP_IDS, useDesktop, type AppId } from './store'
 import { Wallpaper } from './Wallpaper'
-import { Cat, Notepad } from './Widgets'
+import { Notepad } from './Widgets'
 import { Window } from './Window'
 
 const apps: Record<AppId, { title: string; view: ComponentType }> = {
@@ -30,9 +29,6 @@ const apps: Record<AppId, { title: string; view: ComponentType }> = {
   config: { title: 'Configurações', view: SettingsApp },
 }
 
-/** Dona do computador: a primeira pessoa do manifesto. */
-const owner = gameCase.characters[0]
-
 function useUnread(): Partial<Record<AppId, number>> {
   const progress = useGame((s) => s.progress)
   const count = (kind: 'chat' | 'email') =>
@@ -40,7 +36,7 @@ function useUnread(): Partial<Record<AppId, number>> {
   return { mensagens: count('chat'), correio: count('email') }
 }
 
-function Popover({ label, side, onClose, children }: { label: string; side: 'left' | 'right'; onClose: () => void; children: ReactNode }) {
+function Popover({ label, side, className = '', onClose, children }: { label: string; side: 'left' | 'right'; className?: string | undefined; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     ref.current?.querySelector<HTMLElement>('button, h2[tabindex]')?.focus()
@@ -52,7 +48,7 @@ function Popover({ label, side, onClose, children }: { label: string; side: 'lef
     return () => { document.removeEventListener('pointerdown', outside) }
   }, [onClose])
   return (
-    <div ref={ref} className={css.pop} style={{ [side]: 6 }} role="region" aria-label={label} onKeyDown={(e) => { if (e.key === 'Escape') onClose() }}>
+    <div ref={ref} className={`${css.pop} ${className}`} style={{ [side]: 0 }} role="region" aria-label={label} onKeyDown={(e) => { if (e.key === 'Escape') onClose() }}>
       {children}
     </div>
   )
@@ -92,12 +88,12 @@ export function Desktop() {
     const isActive = active?.id === id
     const n = unread[id] ?? 0
     return (
-      <button key={id} type="button" className={css.task} aria-pressed={isActive} onClick={() => {
+      <button key={id} type="button" className={css.task} aria-pressed={isActive} data-open={!!win} title={tr(apps[id].title)} onClick={() => {
         if (isActive && !mobile) minimize(id)
         else if (win) focus(id)
         else launch(id)
       }}>
-        <AppIcon name={id} size={22} /><span>{tr(apps[id].title)}</span>
+        <AppIcon name={id} size={mobile ? 24 : 26} /><span className={css.label}>{tr(apps[id].title)}</span>
         {n > 0 && <span className={css.badge}>{n}<span className="sr"> {tr('não lidos')}</span></span>}
       </button>
     )
@@ -109,9 +105,9 @@ export function Desktop() {
       <Wallpaper />
       <div className={css.area}>
         <nav className={css.icons} aria-label={tr('Aplicativos')}>
-          {APP_IDS.map((id) => <button key={id} type="button" onClick={() => { launch(id) }}><AppIcon name={id} size={42} /><span>{tr(apps[id].title)}</span></button>)}
+          {APP_IDS.map((id) => <button key={id} type="button" onClick={() => { launch(id) }}><AppIcon name={id} size={40} /><span>{tr(apps[id].title)}</span></button>)}
         </nav>
-        {!mobile && <><Notepad onOpen={() => { play('abrir'); open('painel', 'pistas') }} /><Cat /></>}
+        {!mobile && <Notepad onOpen={() => { play('abrir'); open('painel', 'pistas') }} />}
         {windows.map((w) => {
           const View = apps[w.id].view
           return <Window key={w.id} win={w} title={tr(apps[w.id].title)} active={active?.id === w.id}><View /></Window>
@@ -120,9 +116,10 @@ export function Desktop() {
 
       <div className={css.toasts} role="status">
         {toasts.map((t) => (
-          <div key={t.id} className={css.toast} data-tone={t.tone}>
+          <div key={t.id} className={css.toast}>
+            <AppIcon name="aviso" size={30} />
             <p>{t.text}</p>
-            {t.open && <button type="button" onClick={() => { t.open?.(); dismissToast(t.id) }}>{tr('Abrir')}</button>}
+            {t.open && <button type="button" className={css.open} onClick={() => { t.open?.(); dismissToast(t.id) }}>{tr('Abrir')}</button>}
             <button type="button" aria-label={tr('Dispensar aviso')} onClick={() => { dismissToast(t.id) }}><Icon name="fechar" size={14} /></button>
           </div>
         ))}
@@ -130,27 +127,34 @@ export function Desktop() {
 
       <nav ref={bar} className={css.taskbar} aria-label={tr('Barra de tarefas')}>
         <button ref={startBtn} type="button" className={`${css.task} ${css.start}`} aria-expanded={pop === 'inicio'} onClick={() => { setPop(pop === 'inicio' ? null : 'inicio') }}>
-          <Icon name="inicio" /><span>{tr('Órbita')}</span>
+          <Icon name="inicio" /><span className={css.label}>{tr('Órbita')}</span>
         </button>
-        <div className={css.tasks}>{(mobile ? APP_IDS : windows.map((w) => w.id)).map(taskButton)}</div>
+        <div className={css.tasks}>{APP_IDS.map(taskButton)}</div>
+        <div className={css.tray}>
         <button type="button" className={css.task} aria-expanded={pop === 'avisos'} onClick={() => { setPop(pop === 'avisos' ? null : 'avisos') }}>
-          <Icon name="sino" /><span>{tr('Avisos')}</span>
+          <Icon name="sino" /><span className={css.label}>{tr('Avisos')}</span>
         </button>
-        <p className={css.clock}><span className="sr">{tr('Relógio do computador')}: </span>{clockAt(gameCase, progress)}<small>{gameCase.clock.date}</small></p>
+        <p className={css.clock}><span className="sr">{tr('Relógio do computador')}: </span>{clockAt(gameCase, progress)}<br /><small>{gameCase.clock.date}</small></p>
+        </div>
       </nav>
 
       {pop === 'inicio' && (
-        <Popover label={tr('Menu Órbita')} side="left" onClose={closePop}>
-          <header className={css.owner}><img src={art[owner?.portrait ?? '']} alt="" width={44} height={44} /><div><h2>Órbita 2003</h2><p>{gameCase.computer.user}</p></div></header>
-          {APP_IDS.map((id) => <button key={id} type="button" onClick={() => { launch(id) }}><AppIcon name={id} size={26} />{tr(apps[id].title)}</button>)}
-          <hr />
-          <button type="button" onClick={() => { minimizeAll(); setPop(null) }}>{tr('Mostrar área de trabalho')}</button>
-          <button type="button" onClick={toMenu}>{tr('Sair para o menu inicial')}</button>
+        <Popover label={tr('Menu Órbita')} side="left" className={css.menu} onClose={closePop}>
+          <div className={css.side}>
+            <header className={css.owner}><AppIcon name="contato" size={40} /><div><h2>{gameCase.computer.user}</h2><p>{gameCase.computer.place}</p></div></header>
+            <button type="button" className={css.push} onClick={() => { minimizeAll(); setPop(null) }}><Icon name="minimizar" />{tr('Mostrar área de trabalho')}</button>
+            <button type="button" onClick={toMenu}><Icon name="sair" />{tr('Sair para o menu inicial')}</button>
+          </div>
+          <div className={css.tiles}>
+            <h2>{tr('Aplicativos')}</h2>
+            {APP_IDS.map((id) => <button key={id} type="button" className={css.tile} onClick={() => { launch(id) }}><AppIcon name={id} size={36} /><span>{tr(apps[id].title)}</span></button>)}
+          </div>
         </Popover>
       )}
       {pop === 'avisos' && (
-        <Popover label={tr('Avisos')} side="right" onClose={closePop}>
+        <Popover label={tr('Avisos')} side="right" className={css.notes} onClose={closePop}>
           <h2 tabIndex={-1}>{tr('Avisos')}</h2>
+          {notes.length === 0 && <p className={css.none}>{tr('Nenhum aviso novo.')}</p>}
           {[...notes].reverse().map((n) => <button key={n.text} type="button" onClick={() => { if (n.item) openItem(n.item); setPop(null) }}>{n.text}</button>)}
         </Popover>
       )}

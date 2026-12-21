@@ -133,9 +133,9 @@ test('só com o teclado: do menu até guardar uma pista', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('Pista guardada: Relato de Marta')
 })
 
-test('terminal e navegador ficam dentro do jogo', async ({ page }) => {
+test('terminal e navegador ficam dentro do jogo', async ({ page, baseURL }) => {
   const outside: string[] = []
-  page.on('request', (r) => { if (!r.url().startsWith('http://localhost:4173') && !/^(blob|data):/.test(r.url())) outside.push(r.url()) })
+  page.on('request', (r) => { if (!r.url().startsWith(baseURL ?? '') && !/^(blob|data):/.test(r.url())) outside.push(r.url()) })
   await newGame(page)
   const term = await launch(page, 'Terminal', 'terminal')
   const input = term.getByRole('textbox')
@@ -163,7 +163,7 @@ test('a área de trabalho não rola quando o foco vai para um item escondido', a
   await launch(page, 'Arquivos', 'arquivos')
   await launch(page, 'Correio', 'correio')
   await launch(page, 'Painel', 'painel')
-  await app(page, 'arquivos').getByRole('button', { name: 'memorando_2001' }).focus()
+  await app(page, 'arquivos').getByRole('button', { name: 'memorando_2023' }).focus()
   const y = await page.getByRole('navigation', { name: 'Barra de tarefas' }).evaluate((e) => e.getBoundingClientRect().bottom)
   expect(y).toBe(560)
 })
@@ -274,8 +274,6 @@ test('área de trabalho: notas do caso acompanham o progresso, alfinetes ficam n
   await markFiles(page, ['caderno_de_campo'])
   await expect(notes).toContainText('1/27')
   for (const id of ['mensagens', 'arquivos']) await app(page, id).getByRole('button', { name: 'Fechar' }).click()
-  await page.getByRole('button', { name: 'Acordar o gato' }).click()
-  await expect(page.getByText('Miau.')).toBeVisible()
   await notes.getByRole('button', { name: 'Abrir o quadro' }).click()
   const card = app(page, 'painel').getByRole('button', { name: /^Caderno de campo/ })
   const [paper, pin] = [await card.boundingBox(), await app(page, 'painel').locator('svg circle[fill="#d6402b"][r="0.34"]').boundingBox()]

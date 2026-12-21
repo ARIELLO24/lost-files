@@ -10,7 +10,7 @@ const sizes: Record<AppId, [w: number, h: number]> = {
   arquivos: [820, 540], correio: [840, 520], mensagens: [700, 540], navegador: [720, 520],
   terminal: [640, 420], painel: [940, 600], config: [520, 560],
 }
-const TASKBAR = 48
+const TASKBAR = 40
 
 interface DesktopState {
   windows: Win[]

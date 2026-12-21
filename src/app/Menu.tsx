@@ -16,7 +16,7 @@ export function Menu() {
 
   return (
     <main className={css.menu}>
-      <Wallpaper dim />
+      <Wallpaper dusk />
       {view === 'inicio' && (
         <div className={css.start}>
           <h1><small>Lost Files</small>{gameCase.title}</h1>

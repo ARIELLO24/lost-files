@@ -17,12 +17,13 @@
 - [x] Firefox, WebKit e iPhone emulado: avisos em faixa própria no celular, sem zoom involuntário em campos
 - [x] Estudo de caso para o portfólio (`CASE-STUDY.md`)
 - [x] Clique do mouse: som ao apertar e ao soltar, no volume de "Efeitos"; toque e teclado não tocam
-- [x] Inicialização do Órbita 2003: verificação da máquina, abertura e boas-vindas (cerca de 8 s em caso novo, 4 s ao continuar), sempre com opção de pular
-- [x] Novo visual do Órbita 2003: papel de parede ilustrado, ícones coloridos, retratos dos contatos, notas do caso e gato na área de trabalho, mural de cortiça e prancheta da conclusão
+- [x] Inicialização: máquina ligando, entrada na conta e preparo da área de trabalho (cerca de 7 s em caso novo, 4 s ao continuar), sempre com opção de pular
+- [x] Visual no estilo do Windows 10 e história movida para agosto de 2025 (pedido do responsável em 21/12/2026). Antes passou por uma versão ilustrada e por uma no estilo do Windows XP
 
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`)
+- [ ] Decidir se as "fotos" do caso (gato, posto, relógio) também deixam de ser ilustrações
 - [ ] Ouvir e ajustar os sons, inclusive os da inicialização
 - [ ] Testar em celular físico, Safari real e leitor de tela
 - [x] Commit inicial

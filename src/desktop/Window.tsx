@@ -54,7 +54,7 @@ export function Window({ win, title, active, children }: { win: Win; title: stri
           onPointerDown={(e) => { start(e, win.x, win.y) }} onPointerMove={(e) => { move(e, ['x', 'y']) }} onPointerUp={stop} onPointerCancel={stop}
           onDoubleClick={() => { if (!mobile) toggleMax(id) }}
         >
-          <AppIcon name={id} />{title}
+          <AppIcon name={id} size={16} />{title}
         </h2>
         <button type="button" aria-label={tr('Minimizar')} onClick={() => { minimize(id) }}><Icon name="minimizar" size={14} /></button>
         {!mobile && (

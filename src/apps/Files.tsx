@@ -69,6 +69,7 @@ export function Files() {
       </article>
     )
   }
-  return <Split listLabel={tr('Pastas e arquivos')} list={list} detail={detail} open={!!current} onBack={() => { setTarget('arquivos', undefined) }}
+  const path = current ? [...current.item.folder.split('/'), current.item.name] : []
+  return <Split top={<p className={css.address}><span>{tr('Endereço')}</span><b><AppIcon name="arquivos" size={16} />{['Este computador', ...path].map((p, i) => <span key={i}>{i > 0 && <i aria-hidden="true">›</i>} {p}</span>)}</b></p>} listLabel={tr('Pastas e arquivos')} list={list} detail={detail} open={!!current} onBack={() => { setTarget('arquivos', undefined) }}
     footer={readable && <MarkFooter items={[readable]} />} />
 }

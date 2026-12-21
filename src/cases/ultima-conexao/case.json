@@ -4,19 +4,19 @@
   "title": "Última Conexão",
   "tagline": "Um sinal a cada 11 minutos. Uma pesquisadora que parou de responder.",
   "intro": [
-    "Sexta-feira, 15 de agosto de 2003. Helena Prado, pesquisadora da Estação Serra do Vento, não responde desde ontem à noite.",
+    "Sexta-feira, 15 de agosto de 2025. Helena Prado, pesquisadora da Estação Serra do Vento, não responde desde ontem à noite. Lá em cima não pega celular: a estação só fala com o mundo pelo rádio e pela rede da serra.",
     "Um e-mail de despedida diz que ela foi embora por vontade própria. Quem a conhece não acredita.",
     "Você recebeu acesso remoto ao computador dela. Leia, compare, desconfie dos horários e explique o que aconteceu."
   ],
-  "clock": { "date": "15/08/2003", "start": "10:17", "minutesPerStep": 2 },
+  "clock": { "date": "15/08/2025", "start": "10:17", "minutesPerStep": 2 },
   "computer": { "user": "Computador de Helena Prado", "place": "Estação Serra do Vento" },
   "openingItem": "chat-marta-1",
   "characters": [
-    { "id": "helena", "portrait": "rosto-helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
-    { "id": "marta", "portrait": "rosto-marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale" },
-    { "id": "davi", "portrait": "rosto-davi", "name": "Davi Sarmento", "role": "Técnico de manutenção" },
-    { "id": "livia", "portrait": "rosto-livia", "name": "Lívia Prado", "role": "Irmã de Helena" },
-    { "id": "otavio", "portrait": "rosto-otavio", "name": "Otávio Reis", "role": "Coordenador da estação" }
+    { "id": "helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
+    { "id": "marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale" },
+    { "id": "davi", "name": "Davi Sarmento", "role": "Técnico de manutenção" },
+    { "id": "livia", "name": "Lívia Prado", "role": "Irmã de Helena" },
+    { "id": "otavio", "name": "Otávio Reis", "role": "Coordenador da estação" }
   ],
   "items": [
     {
@@ -86,7 +86,7 @@
       "id": "chat-davi-2", "kind": "chat", "contact": "davi",
       "messages": [
         { "from": "voce", "time": "hoje", "text": "A portaria mostra que Otávio esteve aqui às 19h58. Ele mentiu." },
-        { "from": "contato", "time": "hoje", "text": "Então chega. Em 2001 ele me mandou desligar o Posto Norte e assinar que os sensores tinham queimado. Não tinham. Guardei uma cópia do memorando. Pus na pasta “Recuperados”." },
+        { "from": "contato", "time": "hoje", "text": "Então chega. Em 2023 ele me mandou desligar o Posto Norte e assinar que os sensores tinham queimado. Não tinham. Guardei uma cópia do memorando. Pus na pasta “Recuperados”." },
         { "from": "contato", "time": "hoje", "text": "Eu cortei o cabo da estação, mas deixei o painel solar ligado. Não tive coragem de matar o posto. Quando a Helena trocou a antena, dia 10, deve ter voltado a escutar." }
       ]
     },
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "id": "doc-leiame", "kind": "document", "folder": "Área de Trabalho", "name": "leia-me.txt", "modified": "15/08/2003 10:10",
+      "id": "doc-leiame", "kind": "document", "folder": "Área de Trabalho", "name": "leia-me.txt", "modified": "15/08/2025 10:10",
       "body": [
         "ACESSO REMOTO: COMO INVESTIGAR",
         "1. Abra arquivos, e-mails, mensagens e páginas. Nem tudo importa.",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "id": "doc-caderno", "kind": "image", "folder": "Meus Documentos/Sinal", "name": "caderno_de_campo.jpg", "modified": "13/08/2003 23:20",
+      "id": "doc-caderno", "kind": "image", "folder": "Documentos/Sinal", "name": "caderno_de_campo.jpg", "modified": "13/08/2025 23:20",
       "asset": "caderno",
       "alt": "Página de caderno com quatro símbolos desenhados à mão, na ordem: triângulo, losango, círculo e quadrado, cada um com uma linha de anotações ao lado.",
       "body": [
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "id": "doc-antena", "kind": "document", "folder": "Meus Documentos/Sinal", "name": "varredura_antena.txt", "modified": "14/08/2003 11:32", "mono": true,
+      "id": "doc-antena", "kind": "document", "folder": "Documentos/Sinal", "name": "varredura_antena.txt", "modified": "14/08/2025 11:32", "mono": true,
       "body": [
         "VARREDURA DA ANTENA NOVA (instalada em 10/08)",
         "Azimute contado a partir do norte, no sentido horário.",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "id": "doc-mapa", "kind": "image", "folder": "Meus Documentos/Sinal", "name": "mapa_dos_postos.png", "modified": "14/08/2003 11:50",
+      "id": "doc-mapa", "kind": "image", "folder": "Documentos/Sinal", "name": "mapa_dos_postos.png", "modified": "14/08/2025 11:50",
       "asset": "mapa",
       "alt": "Mapa com a Estação Serra do Vento no centro e quatro pontos ao redor: Posto Norte em cima, um pouco à esquerda; Posto Leste à direita; Posto Sul embaixo, um pouco à esquerda; Vila do Vale à esquerda.",
       "body": [
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "id": "doc-telemetria", "kind": "document", "folder": "Meus Documentos/Sinal", "name": "sinal_317_decodificado.txt", "modified": "15/08/2003 09:58", "mono": true,
+      "id": "doc-telemetria", "kind": "document", "folder": "Documentos/Sinal", "name": "sinal_317_decodificado.txt", "modified": "15/08/2025 09:58", "mono": true,
       "lockedNote": "Bloco codificado. Só dá para ler sabendo o que cada símbolo do caderno representa.",
       "body": [
         "ORIGEM 317 | TELEMETRIA AUTOMÁTICA",
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "id": "doc-ultima-nota", "kind": "document", "folder": "Meus Documentos/Sinal", "name": "ultima_nota.txt", "modified": "14/08/2003 19:43",
+      "id": "doc-ultima-nota", "kind": "document", "folder": "Documentos/Sinal", "name": "ultima_nota.txt", "modified": "14/08/2025 19:43",
       "body": [
         "Se eu perguntar de novo, vão me responder de novo que é interferência. Então vou até onde o sinal nasce, pela trilha, e trago o registrador na mochila.",
         "Lanterna: ok. Comida para dois dias: ok. Chave antiga: ok. Rádio portátil: no conserto, paciência.",
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "id": "doc-radio", "kind": "document", "folder": "Meus Documentos/Estação", "name": "inventario_agosto.txt", "modified": "14/08/2003 19:36", "mono": true,
+      "id": "doc-radio", "kind": "document", "folder": "Documentos/Estação", "name": "inventario_agosto.txt", "modified": "14/08/2025 19:36", "mono": true,
       "body": [
         "INVENTÁRIO DE EQUIPAMENTOS | AGOSTO",
         "",
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "id": "doc-ordem", "kind": "document", "folder": "Meus Documentos/Estação", "name": "ordem_servico_088.txt", "modified": "14/08/2003 17:55",
+      "id": "doc-ordem", "kind": "document", "folder": "Documentos/Estação", "name": "ordem_servico_088.txt", "modified": "14/08/2025 17:55",
       "body": [
         "ORDEM DE SERVIÇO 088",
         "Equipamento: rádio portátil. Defeito: bateria não segura carga.",
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "id": "doc-pluviometro", "kind": "document", "folder": "Meus Documentos/Estação", "name": "manual_pluviometro.txt", "modified": "02/03/2002 14:10",
+      "id": "doc-pluviometro", "kind": "document", "folder": "Documentos/Estação", "name": "manual_pluviometro.txt", "modified": "02/03/2002 14:10",
       "body": [
         "MANUAL RÁPIDO DO PLUVIÔMETRO",
         "Um milímetro de chuva é um litro de água sobre um metro quadrado.",
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "id": "doc-solo", "kind": "document", "folder": "Meus Documentos/Estação", "name": "limites_de_seguranca.txt", "modified": "20/05/2003 10:02",
+      "id": "doc-solo", "kind": "document", "folder": "Documentos/Estação", "name": "limites_de_seguranca.txt", "modified": "20/05/2025 10:02",
       "body": [
         "LIMITES DE SEGURANÇA DA ENCOSTA NORTE",
         "Até 60 mm em 72 horas: obras e trilha liberadas.",
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "id": "doc-trilha", "kind": "document", "folder": "Meus Documentos/Estação", "name": "guia_da_trilha.txt", "modified": "09/04/2003 16:22",
+      "id": "doc-trilha", "kind": "document", "folder": "Documentos/Estação", "name": "guia_da_trilha.txt", "modified": "09/04/2025 16:22",
       "body": [
         "GUIA DA TRILHA DA ENCOSTA NORTE",
         "Tempos de caminhada com sol e chão seco:",
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "id": "doc-chaves", "kind": "document", "folder": "Meus Documentos/Estação", "name": "quadro_de_chaves.txt", "modified": "14/08/2003 19:47", "mono": true,
+      "id": "doc-chaves", "kind": "document", "folder": "Documentos/Estação", "name": "quadro_de_chaves.txt", "modified": "14/08/2025 19:47", "mono": true,
       "body": [
         "QUADRO DE CHAVES | ANOTE O QUE LEVAR",
         "",
@@ -249,43 +249,43 @@
       ]
     },
     {
-      "id": "doc-cardapio", "kind": "document", "folder": "Pessoal", "name": "cardapio_da_semana.txt", "modified": "11/08/2003 08:15",
+      "id": "doc-cardapio", "kind": "document", "folder": "Pessoal", "name": "cardapio_da_semana.txt", "modified": "11/08/2025 08:15",
       "body": [
         "Segunda: sopa. Terça: sopa de novo. Quarta: macarrão. Quinta: sanduíche.",
         "Sexta: o que sobrar. Sábado: almoço na Vila com a Lívia, se a chuva deixar!"
       ]
     },
     {
-      "id": "doc-cafe", "kind": "document", "folder": "Pessoal", "name": "receita_cafe_da_serra.txt", "modified": "30/06/2003 07:40",
+      "id": "doc-cafe", "kind": "document", "folder": "Pessoal", "name": "receita_cafe_da_serra.txt", "modified": "30/06/2025 07:40",
       "body": [
         "Água quase fervendo, três colheres cheias, uma pitada de canela.",
         "Segredo: aquecer a caneca antes. Aqui em cima, café frio é questão de quatro minutos. Eu medi."
       ]
     },
     {
-      "id": "img-relogio", "kind": "image", "folder": "Fotos", "name": "parede_nova.jpg", "modified": "13/08/2003 09:57",
+      "id": "img-relogio", "kind": "image", "folder": "Fotos", "name": "parede_nova.jpg", "modified": "13/08/2025 09:57",
       "asset": "relogio",
       "alt": "Fotografia de uma parede recém-pintada com um relógio redondo de ponteiros marcando nove horas e dez minutos. Embaixo dele há uma plaqueta: acertado por rádio.",
       "body": [
         "Legenda de Helena: “Parede pintada! Sol da manhã entrando pela janela.”",
         "No relógio da parede: 9h10. Plaqueta: “Acertado por rádio”.",
-        "Data do arquivo, carimbada por este computador: 13/08/2003 09:57."
+        "Data do arquivo, carimbada por este computador: 13/08/2025 09:57."
       ]
     },
     {
-      "id": "img-gato", "kind": "image", "folder": "Fotos", "name": "barometro.jpg", "modified": "28/07/2003 16:31",
+      "id": "img-gato", "kind": "image", "folder": "Fotos", "name": "barometro.jpg", "modified": "28/07/2025 16:31",
       "asset": "gato",
-      "alt": "Fotografia de um gato cinza enrolado, dormindo em cima de um monitor de tubo.",
-      "body": ["Legenda de Helena: “Barômetro, chefe da estação. Quando ele dorme no monitor, vem frente fria. Acerta mais que o boletim.”"]
+      "alt": "Fotografia de um gato cinza enrolado, dormindo em cima do receptor de rádio, ao lado da tela que mostra o sinal.",
+      "body": ["Legenda de Helena: “Barômetro, chefe da estação. Quando ele dorme em cima do receptor, vem frente fria. Acerta mais que o boletim.”"]
     },
     {
-      "id": "img-posto", "kind": "image", "folder": "Fotos", "name": "posto_antigo_2000.jpg", "modified": "19/01/2000 15:05",
+      "id": "img-posto", "kind": "image", "folder": "Fotos", "name": "posto_antigo_2022.jpg", "modified": "19/01/2022 15:05",
       "asset": "posto",
       "alt": "Fotografia antiga de um pequeno abrigo de madeira no alto de um morro, com um painel solar no telhado, um mastro com anemômetro e uma porta fechada.",
       "body": ["Legenda de Helena: “Meu primeiro verão aqui. O abrigo tem fogareiro, cobertor e a melhor vista da serra. Pena que fecharam.”"]
     },
     {
-      "id": "log-receptor", "kind": "document", "folder": "Registros", "name": "receptor.log", "modified": "14/08/2003 21:10", "mono": true,
+      "id": "log-receptor", "kind": "document", "folder": "Registros", "name": "receptor.log", "modified": "14/08/2025 21:10", "mono": true,
       "body": [
         "RECEPTOR DE RÁDIO",
         "HORA CARIMBADA POR ESTE COMPUTADOR",
@@ -301,7 +301,7 @@
       ]
     },
     {
-      "id": "log-portaria", "kind": "document", "folder": "Registros", "name": "portaria.log", "modified": "14/08/2003 23:12", "mono": true,
+      "id": "log-portaria", "kind": "document", "folder": "Registros", "name": "portaria.log", "modified": "14/08/2025 23:12", "mono": true,
       "body": [
         "PORTA PRINCIPAL",
         "RELÓGIO PRÓPRIO, ACERTADO PELA RÁDIO PADRÃO",
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "id": "log-energia", "kind": "document", "folder": "Registros", "name": "energia.log", "modified": "15/08/2003 08:00", "mono": true,
+      "id": "log-energia", "kind": "document", "folder": "Registros", "name": "energia.log", "modified": "15/08/2025 08:00", "mono": true,
       "body": [
         "NO-BREAK | EVENTOS",
         "12/08   falta de energia, 38 min",
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "id": "doc-rascunho", "kind": "document", "folder": "Registros/Recuperados", "name": "rascunhos_correio.txt", "modified": "14/08/2003 21:02",
+      "id": "doc-rascunho", "kind": "document", "folder": "Registros/Recuperados", "name": "rascunhos_correio.txt", "modified": "14/08/2025 21:02",
       "lockedNote": "Recuperação incompleta. O sistema precisa saber quem usava o computador naquela noite para remontar o arquivo.",
       "body": [
         "FRAGMENTOS SALVOS AUTOMATICAMENTE PELO CORREIO (hora deste computador)",
@@ -339,10 +339,10 @@
       ]
     },
     {
-      "id": "doc-memorando", "kind": "document", "folder": "Registros/Recuperados", "name": "memorando_2001.txt", "modified": "15/08/2003 10:12",
+      "id": "doc-memorando", "kind": "document", "folder": "Registros/Recuperados", "name": "memorando_2023.txt", "modified": "15/08/2025 10:12",
       "lockedNote": "Arquivo de Davi Sarmento. Davi ainda não autorizou a leitura.",
       "body": [
-        "MEMORANDO INTERNO | 03/12/2001",
+        "MEMORANDO INTERNO | 03/12/2023",
         "De: Otávio Reis. Para: Davi Sarmento.",
         "Desligue o Posto Norte e registre “sensores queimados”. As leituras de chuva de lá estão atrasando a aprovação da Estrada do Mirante.",
         "De agora em diante, os números da encosta norte serão estimados por mim.",
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "id": "mail-despedida", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Otávio Reis; Marta Quintela", "subject": "Comunicado de afastamento", "date": "14/08/2003 21:02",
+      "id": "mail-despedida", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Otávio Reis; Marta Quintela", "subject": "Comunicado de afastamento", "date": "14/08/2025 21:02",
       "body": [
         "Prezados,",
         "Comunico que decidi me afastar da estação por motivos pessoais. Estou deixando a região ainda esta noite.",
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "id": "mail-livia", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Lívia Prado", "subject": "sábado!!", "date": "13/08/2003 22:48", "attachments": ["img-gato"],
+      "id": "mail-livia", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Lívia Prado", "subject": "sábado!!", "date": "13/08/2025 22:48", "attachments": ["img-gato"],
       "body": [
         "Lili,",
         "sábado de pé! Levo o doce, você leva a paciência com as minhas histórias de antena.",
@@ -370,7 +370,7 @@
       ]
     },
     {
-      "id": "mail-otavio-1", "kind": "email", "box": "entrada", "from": "Otávio Reis", "to": "Helena Prado", "subject": "Re: sinal de 11 minutos", "date": "14/08/2003 16:40",
+      "id": "mail-otavio-1", "kind": "email", "box": "entrada", "from": "Otávio Reis", "to": "Helena Prado", "subject": "Re: sinal de 11 minutos", "date": "14/08/2025 16:40",
       "body": [
         "Prezada Helena,",
         "Já respondi que se trata de interferência. Peço que apague os registros desse sinal ainda hoje e se concentre no fechamento do boletim.",
@@ -380,7 +380,7 @@
       ]
     },
     {
-      "id": "mail-davi", "kind": "email", "box": "entrada", "from": "Davi Sarmento", "to": "Helena Prado", "subject": "esquece isso", "date": "14/08/2003 09:12",
+      "id": "mail-davi", "kind": "email", "box": "entrada", "from": "Davi Sarmento", "to": "Helena Prado", "subject": "esquece isso", "date": "14/08/2025 09:12",
       "body": [
         "Helena,",
         "esquece esse sinal. Sério. Da última vez que alguém mexeu nessa história, sobrou para mim.",
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "id": "mail-boletim", "kind": "email", "box": "entrada", "from": "Boletim da Serra", "to": "Helena Prado", "subject": "Boletim nº 214 publicado", "date": "14/08/2003 19:01", "attachments": ["page-boletim"],
+      "id": "mail-boletim", "kind": "email", "box": "entrada", "from": "Boletim da Serra", "to": "Helena Prado", "subject": "Boletim nº 214 publicado", "date": "14/08/2025 19:01", "attachments": ["page-boletim"],
       "body": [
         "O boletim oficial de chuvas desta semana já está na página da rede.",
         "Responsável técnico: Otávio Reis.",
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "id": "mail-anselmo", "kind": "email", "box": "entrada", "from": "Anselmo Teles", "to": "Helena Prado", "subject": "o leite de quinta", "date": "13/08/2003 07:35",
+      "id": "mail-anselmo", "kind": "email", "box": "entrada", "from": "Anselmo Teles", "to": "Helena Prado", "subject": "o leite de quinta", "date": "13/08/2025 07:35",
       "body": [
         "Dona Helena,",
         "a estrada do leite está puro barro, mas o trator passa. Ela sobe por trás do morro e sai pertinho do abrigo velho, longe da trilha.",
@@ -407,11 +407,11 @@
       ]
     },
     {
-      "id": "mail-coral", "kind": "email", "box": "entrada", "from": "Coral da Vila", "to": "Lista de amigos", "subject": "Ensaio de quinta", "date": "12/08/2003 19:30",
+      "id": "mail-coral", "kind": "email", "box": "entrada", "from": "Coral da Vila", "to": "Lista de amigos", "subject": "Ensaio de quinta", "date": "12/08/2025 19:30",
       "body": ["Pessoal, o ensaio desta quinta está mantido, mesmo com chuva. Tragam a partitura e um guarda-chuva para o maestro, que perdeu o terceiro do mês."]
     },
     {
-      "id": "mail-lixo", "kind": "email", "box": "lixeira", "from": "Papelaria Cume", "to": "Helena Prado", "subject": "Seus cadernos chegaram", "date": "06/08/2003 10:21",
+      "id": "mail-lixo", "kind": "email", "box": "lixeira", "from": "Papelaria Cume", "to": "Helena Prado", "subject": "Seus cadernos chegaram", "date": "06/08/2025 10:21",
       "body": ["Os dois cadernos de capa dura e a caixa de lápis já podem ser retirados no balcão. Obrigado pela preferência."]
     },
     {
@@ -454,7 +454,7 @@
         "POSTO   CÓDIGO   ENVIA A CADA   SITUAÇÃO",
         "Leste    214     15 min         ativo",
         "Sul      305     30 min         ativo",
-        "Norte    [removido do catálogo em 12/2001]",
+        "Norte    [removido do catálogo em 12/2023]",
         "",
         "Vila do Vale: estação de rádio, sem telemetria."
       ],
@@ -514,7 +514,7 @@
     { "id": "ev-obra", "source": "page-obra", "title": "Contrato da Estrada do Mirante", "text": "Otávio Reis é consultor da obra e recebe na assinatura de sábado. Se a chuva passar do limite, perde o contrato e o pagamento.", "tags": ["Otávio", "chuva"] },
     { "id": "ev-estrada-leite", "source": "mail-anselmo", "title": "Estrada do leite", "text": "Existe outro caminho até o abrigo velho, por trás do morro, longe da trilha. O trator passa.", "tags": ["lugar"] },
     { "id": "ev-rascunho", "source": "doc-rascunho", "title": "Rascunhos da despedida", "text": "O primeiro rascunho falava de Helena em terceira pessoa. Alguém foi corrigindo até parecer escrito por ela.", "tags": ["despedida"] },
-    { "id": "ev-memorando", "source": "doc-memorando", "title": "Memorando de 2001", "text": "Otávio mandou desligar o Posto Norte porque as leituras de chuva atrasavam a estrada. Passou a estimar os números pessoalmente.", "tags": ["Otávio", "chuva"] }
+    { "id": "ev-memorando", "source": "doc-memorando", "title": "Memorando de 2023", "text": "Otávio mandou desligar o Posto Norte porque as leituras de chuva atrasavam a estrada. Passou a estimar os números pessoalmente.", "tags": ["Otávio", "chuva"] }
   ],
   "links": [
     {
@@ -657,7 +657,7 @@
         "O catálogo de postos, no navegador, confirma dois dos sinais pelo intervalo de envio.",
         "95° é quase leste. 200° passa um pouco do sul. 342° é quase uma volta inteira: aponta para o Posto Norte."
       ],
-      "reward": "O sinal de 11 minutos sai do Posto Norte, que oficialmente não funciona desde 2001. Marta tem algo a dizer."
+      "reward": "O sinal de 11 minutos sai do Posto Norte, que oficialmente não funciona desde 2023. Marta tem algo a dizer."
     },
     {
       "id": "caminhada", "title": "A caminhada",

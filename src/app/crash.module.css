@@ -1,6 +1,8 @@
-.crash { display: grid; align-content: center; justify-items: start; gap: 1.2rem; width: min(40rem, 100%); height: 100dvh; margin: 0 auto; padding: 1.5rem; overflow: auto; color: #f3fafb; }
-.crash h1 { margin-bottom: 0.6rem; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; }
-.crash button { min-height: 2.8rem; padding: 0 1.2rem; border: 1px solid var(--amber); border-radius: 2px; background: var(--petrol-900); color: #fff; }
+.crash { display: grid; align-content: center; justify-items: start; gap: 1.2rem; width: min(40rem, 100%); height: 100dvh; margin: 0 auto; padding: 1.5rem; overflow: auto; color: #fff; }
+/* Fundo azul de tela cheia, mesmo com a coluna de texto estreita. */
+.crash { box-shadow: 0 0 0 100vmax #0063b1; background: #0063b1; }
+.crash h1 { margin-bottom: 0.6rem; font: 300 clamp(1.7rem, 5vw, 2.4rem)/1.15 var(--title); }
+.crash button { min-height: 2.6rem; padding: 0 1.2rem; border: 2px solid #fff; background: none; color: #fff; }
 .crash details { width: 100%; }
 .crash summary { cursor: pointer; }
-.crash pre { max-height: 40dvh; margin: 0.6rem 0 0; padding: 0.8rem; overflow: auto; background: var(--petrol-900); font: 0.8125rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.crash pre { max-height: 40dvh; margin: 0.6rem 0 0; padding: 0.8rem; overflow: auto; background: #004e8c; font: 0.8125rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }

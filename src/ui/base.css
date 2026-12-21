@@ -1,42 +1,39 @@
 :root {
-  --petrol-900: #0c2833;
-  --petrol-800: #143c4a;
-  --petrol-700: #1b5062;
-  --petrol-600: #2a6b80;
-  --face: #c6dfe8;
-  --face-light: #e1f0f5;
-  --edge-light: #ffffff;
-  --edge-dark: #7ba6b5;
-  --paper: #fcfefd;
-  --ink: #12262e;
-  --ink-soft: #3f5f6a;
-  --amber: #ffb83d;
-  --amber-ink: #8a4300;
-  --amber-wash: #ffe9b5;
-  --coral: #e2583e;
-  --good: #14603c;
-  --bad: #a82a1c;
-  --sans: 'IBM Plex Sans', Tahoma, Verdana, sans-serif;
-  --mono: 'IBM Plex Mono', Consolas, monospace;
+  --accent: #0067c0;
+  --select: #cce8ff;
+  --dark: #1f1f1f;
+  --face: #f3f3f3;
+  --edge-dark: #e1e1e1;
+  --field: #7a7a7a;
+  --paper: #ffffff;
+  --ink: #000000;
+  --ink-soft: #595959;
+  --amber: #ffb900;
+  --good: #107c10;
+  --bad: #c42b1c;
+  /* Fonte do sistema quando existe; a IBM Plex cobre aparelhos que não a têm. */
+  --sans: 'Segoe UI', 'IBM Plex Sans', system-ui, sans-serif;
+  --title: 'Segoe UI', 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: Consolas, 'IBM Plex Mono', monospace;
   --quick: 140ms ease-out;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: calc(16px * var(--text-scale, 1)); color-scheme: light; }
 html, body, #root { height: 100%; }
-body { margin: 0; overflow: hidden; background: var(--petrol-700); color: var(--ink); font: 400 0.9375rem/1.5 var(--sans); }
+body { margin: 0; overflow: hidden; background: var(--dark); color: var(--ink); font: 400 0.9375rem/1.5 var(--sans); }
 h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid #0b5fa8; outline-offset: 1px; box-shadow: 0 0 0 4px #fff; }
+:focus-visible { outline: 2px solid #000; outline-offset: 1px; box-shadow: 0 0 0 4px #fff; }
 [hidden] { display: none !important; }
 
 .icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: round; }
 .icon .f { fill: currentColor; fill-opacity: 0.16; }
-.appicon { flex: none; stroke-linecap: round; }
+.appicon { flex: none; max-width: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Abaixo de 16px, o Safari do iPhone aproxima a tela ao tocar em um campo. */
