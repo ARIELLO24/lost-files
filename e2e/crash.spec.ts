@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { skipStartup } from './helpers'
 
 test('caso inválido mostra a falha em vez de uma tela vazia', async ({ page }) => {
   // Estraga uma referência do caso no pacote já compilado.
@@ -38,5 +39,6 @@ test('erro durante o jogo também é capturado e o progresso continua lá', asyn
   await page.evaluate(() => { sessionStorage.setItem('ok', '1') })
   await page.getByRole('button', { name: 'Tentar de novo' }).click()
   await page.getByRole('button', { name: 'Continuar' }).click()
+  await skipStartup(page)
   await expect(page.getByRole('navigation', { name: 'Barra de tarefas' })).toBeVisible()
 })

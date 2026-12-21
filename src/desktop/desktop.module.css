@@ -1,5 +1,6 @@
 /* clip, e não hidden: hidden ainda rola quando o foco vai para algo fora da tela. */
-.desktop { position: relative; height: 100dvh; overflow: clip; background: var(--graphite-700); }
+.desktop { position: relative; height: 100dvh; overflow: clip; background: var(--graphite-700); animation: wake 450ms ease-out; }
+@keyframes wake { from { opacity: 0; } }
 .wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; color: #4b5257; }
 .area { position: absolute; inset: 0 0 44px; overflow: clip; }
 .icons { position: absolute; top: 14px; left: 10px; display: grid; gap: 4px; }

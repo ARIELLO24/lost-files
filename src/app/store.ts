@@ -13,7 +13,9 @@ export const gameCase = loadCase()
 export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; open?: (() => void) | undefined }
 
 interface GameState {
-  phase: 'carregando' | 'menu' | 'jogando'
+  phase: 'carregando' | 'menu' | 'iniciando' | 'jogando'
+  /** Caso novo: a inicialização aparece inteira. Ao continuar, ela é mais curta. */
+  coldStart: boolean
   progress: Progress
   hasSave: boolean
   settings: Settings
@@ -28,6 +30,7 @@ interface GameState {
   boot: () => Promise<void>
   newGame: () => void
   resumeGame: () => Promise<void>
+  enterDesktop: () => void
   toMenu: () => void
   dispatch: (action: Action) => Outcome[]
   setSettings: (patch: Partial<Settings>) => void
@@ -95,16 +98,17 @@ export const useGame = create<GameState>()((set, get) => {
     }
   }
 
-  const enter = (progress: Progress) => {
+  const enter = (progress: Progress, coldStart = false) => {
     useDesktop.getState().reset()
-    set({ progress, phase: 'jogando', elsewhere: false, toasts: [], drafts: {}, orders: {} })
+    // A máquina só inicia para quem vem do menu; reiniciar ou importar durante o jogo não a desliga.
+    set({ progress, coldStart, phase: get().phase === 'jogando' ? 'jogando' : 'iniciando', elsewhere: false, toasts: [], drafts: {}, orders: {} })
     tabs?.postMessage('jogando')
   }
 
-  if (tabs) tabs.onmessage = () => { set(get().phase === 'jogando' ? { elsewhere: true } : { hasSave: true }) }
+  if (tabs) tabs.onmessage = () => { set(get().phase === 'jogando' || get().phase === 'iniciando' ? { elsewhere: true } : { hasSave: true }) }
 
   return {
-    elsewhere: false, phase: 'carregando', progress: createProgress(gameCase), hasSave: false, settings: defaultSettings,
+    elsewhere: false, phase: 'carregando', coldStart: false, progress: createProgress(gameCase), hasSave: false, settings: defaultSettings,
     notice: null, toasts: [], drafts: {}, orders: {},
 
     boot: async () => {
@@ -129,7 +133,7 @@ export const useGame = create<GameState>()((set, get) => {
     },
 
     newGame: () => {
-      enter(createProgress(gameCase))
+      enter(createProgress(gameCase), true)
       saveNow()
       openItem(gameCase.openingItem)
     },
@@ -142,6 +146,7 @@ export const useGame = create<GameState>()((set, get) => {
       } catch { /* sem armazenamento: segue com o que está na memória */ }
       enter(progress)
     },
+    enterDesktop: () => { if (get().phase === 'iniciando') set({ phase: 'jogando' }) },
     toMenu: () => { set({ phase: 'menu', toasts: [] }) },
 
     dispatch: (action) => {

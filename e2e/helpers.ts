@@ -2,10 +2,13 @@ import { expect, type Locator, type Page } from '@playwright/test'
 
 export const app = (page: Page, id: string): Locator => page.locator(`section[data-app="${id}"]`)
 
+export const skipStartup = (page: Page) => page.getByRole('button', { name: 'Pular' }).click()
+
 export async function newGame(page: Page) {
   await page.goto('./')
   await page.getByRole('button', { name: 'Novo caso' }).click()
   await page.getByRole('button', { name: 'Conectar ao computador' }).click()
+  await skipStartup(page)
   await expect(app(page, 'mensagens')).toBeVisible()
 }
 

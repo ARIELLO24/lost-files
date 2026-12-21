@@ -27,6 +27,7 @@ O ESLint impede `src/engine` de importar React, Zustand ou outras camadas e de u
 - **Liberação deriva de eventos.** Item citado por um efeito `unlock` começa fechado. Não há segunda lista de "itens liberados" para sair de sincronia.
 - **Hipóteses só em desfechos.** Podem ser desfeitas; se liberassem conteúdo, quebrariam a regra acima.
 - **Janelas fora do save.** Posição de janela não é progresso.
+- **Inicialização é só encenação.** A fase `iniciando` aparece depois que o progresso já foi carregado e salvo. Pular ou fechar a página nesse momento não perde nada. Ela não mostra data nem hora, para não virar pista falsa.
 - **Relógio fictício por progresso.** Nada depende de tempo real; os mesmos passos dão sempre o mesmo resultado.
 - **TypeScript 6.0.** Em 21/12/2026 o `typescript-eslint` 8.76 não aceita TypeScript 7.
 - **CSS Modules**, sem Tailwind: visual muito próprio, poucos componentes, uma dependência a menos.

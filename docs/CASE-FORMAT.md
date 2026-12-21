@@ -8,6 +8,7 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 
 | Campo | Conteúdo |
 |---|---|
+| `computer` | Dono (`user`) e lugar (`place`) mostrados quando o computador inicia |
 | `items` | O que se lê: `document`, `image`, `email`, `chat`, `page` |
 | `evidence` | Pista, com `source` apontando para um item |
 | `links` | Relação entre duas pistas; `pairs` lista os pares aceitos |

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { app, conclude, launch, markFiles, newGame, playToTheEnd, solveNotebook, truth, unlockConclusion } from './helpers'
+import { app, conclude, launch, markFiles, newGame, playToTheEnd, skipStartup, solveNotebook, truth, unlockConclusion } from './helpers'
 
 test.beforeEach(({ page }) => {
   page.on('pageerror', (e) => { throw e })
@@ -26,6 +26,7 @@ test('enigma resolvido libera arquivo e sobrevive ao recarregar', async ({ page 
 
   await page.reload()
   await page.getByRole('button', { name: 'Continuar' }).click()
+  await skipStartup(page)
   const again = await launch(page, 'Arquivos', 'arquivos')
   await again.getByRole('button', { name: /sinal_317/ }).click()
   await expect(again).toContainText('TELEMETRIA AUTOMÁTICA')
@@ -124,6 +125,8 @@ test('só com o teclado: do menu até guardar uma pista', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(page.getByRole('button', { name: 'Conectar ao computador' })).toBeFocused()
   await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: 'Pular' })).toBeFocused()
+  await page.keyboard.press('Enter')
   await expect(app(page, 'mensagens').getByRole('heading', { name: 'Mensagens', exact: true })).toBeFocused()
   await tabTo(/^Marcar como pista/)
   await page.keyboard.press('Enter')
@@ -198,6 +201,7 @@ test('duas abas: a antiga para de salvar e pode retomar sem perder o que foi fei
   const other = await context.newPage()
   await other.goto('./')
   await other.getByRole('button', { name: 'Continuar' }).click()
+  await skipStartup(other)
   const warning = page.getByRole('dialog', { name: 'Jogo aberto em outra aba' })
   await expect(warning).toBeVisible()
   await markFiles(other, ['receptor.log'])
@@ -248,6 +252,7 @@ test('save danificado: avisa e permite começar de novo', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Continuar' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Novo caso' }).click()
   await page.getByRole('button', { name: 'Conectar ao computador' }).click()
+  await skipStartup(page)
   await expect(app(page, 'mensagens')).toBeVisible()
 })
 
@@ -258,5 +263,6 @@ test('sem armazenamento, avisa e continua jogável', async ({ page }) => {
   await page.getByRole('button', { name: 'Entendi' }).click()
   await page.getByRole('button', { name: 'Novo caso' }).click()
   await page.getByRole('button', { name: 'Conectar ao computador' }).click()
+  await skipStartup(page)
   await expect(app(page, 'mensagens')).toBeVisible()
 })

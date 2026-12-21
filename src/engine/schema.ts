@@ -97,6 +97,8 @@ export const CaseManifestSchema = z.strictObject({
   tagline: z.string(),
   intro: Body,
   clock: z.strictObject({ date: z.string(), start: z.string().regex(/^\d\d:\d\d$/), minutesPerStep: z.number().int().positive() }),
+  /** Aparece quando o computador inicia. */
+  computer: z.strictObject({ user: z.string(), place: z.string() }),
   openingItem: Id,
   characters: z.array(z.strictObject({ id: Id, name: z.string(), role: z.string() })),
   items: z.array(ItemSchema),

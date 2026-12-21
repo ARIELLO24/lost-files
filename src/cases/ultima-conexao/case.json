@@ -9,6 +9,7 @@
     "Você recebeu acesso remoto ao computador dela. Leia, compare, desconfie dos horários e explique o que aconteceu."
   ],
   "clock": { "date": "15/08/2003", "start": "10:17", "minutesPerStep": 2 },
+  "computer": { "user": "Computador de Helena Prado", "place": "Estação Serra do Vento" },
   "openingItem": "chat-marta-1",
   "characters": [
     { "id": "helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
