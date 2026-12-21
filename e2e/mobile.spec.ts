@@ -13,6 +13,8 @@ test('celular: avisos não cobrem a janela nem a barra', async ({ page }) => {
   const toast = page.getByRole('status').locator('div').filter({ hasText: 'relacionar pares' })
   await expect(toast).toBeVisible()
   const panel = await launch(page, 'Painel', 'painel')
+  // A janela entra deslizando 5px: mede só depois que ela assenta.
+  await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished)))
   const edges = async (l: typeof toast) => { const b = await l.boundingBox(); return { top: Math.round(b?.y ?? NaN), bottom: Math.round((b?.y ?? NaN) + (b?.height ?? NaN)) } }
   const [win, tip, bar] = [await edges(panel), await edges(toast), await edges(page.getByRole('navigation', { name: 'Barra de tarefas' }))]
   expect(win.bottom).toBeLessThanOrEqual(tip.top)
