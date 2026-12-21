@@ -54,3 +54,5 @@ IDs duplicados, referências quebradas, respostas fora das opções, enigma de o
 ## Imagens
 
 Coloque o arquivo em `src/assets/case/`, registre em `src/apps/art.ts` e cite o nome em `asset`. `alt` é obrigatório, e tudo que for necessário para resolver um enigma deve estar também em `body`.
+
+Cada personagem também precisa de um retrato: um SVG quadrado na mesma pasta, registrado do mesmo jeito e citado em `portrait`. Ele é só decorativo, então não esconda pistas nele. O primeiro personagem do manifesto é quem aparece como dono do computador no menu Órbita.

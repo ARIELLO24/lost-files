@@ -13,7 +13,7 @@ test('capturas', async ({ page }) => {
   await shot('menu')
   // Imagem de compartilhamento: a mesma tela, sem botões, no formato das redes sociais.
   await page.setViewportSize({ width: 1200, height: 630 })
-  const extra = await page.addStyleTag({ content: 'main button { display: none !important } h1 { font-size: 88px !important } h1 small { font-size: 26px !important } main p { font-size: 28px !important } main > div { width: 900px !important }' })
+  const extra = await page.addStyleTag({ content: 'main button { display: none !important } h1 { font-size: 88px !important } h1 small { font-size: 26px !important } main p { font-size: 28px !important; max-width: 500px } main > div { width: 900px !important }' })
   await page.screenshot({ path: 'public/og.png' })
   await extra.evaluate((e) => { (e as Element).remove() })
   await page.setViewportSize({ width: 1366, height: 768 })

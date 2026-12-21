@@ -18,6 +18,7 @@
 - [x] Estudo de caso para o portfólio (`CASE-STUDY.md`)
 - [x] Clique do mouse: som ao apertar e ao soltar, no volume de "Efeitos"; toque e teclado não tocam
 - [x] Inicialização do Órbita 2003: verificação da máquina, abertura e boas-vindas (cerca de 8 s em caso novo, 4 s ao continuar), sempre com opção de pular
+- [x] Novo visual do Órbita 2003: papel de parede ilustrado, ícones coloridos, retratos dos contatos, notas do caso e gato na área de trabalho, mural de cortiça e prancheta da conclusão
 
 ## Pendente
 

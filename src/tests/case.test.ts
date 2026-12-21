@@ -15,6 +15,7 @@ test('o caso publicado não tem problemas e toda pista, enigma, relação, event
 test('toda imagem citada existe', () => {
   const files = readdirSync('src/assets/case').map((f) => f.replace('.svg', ''))
   for (const i of c.items) if (i.kind === 'image') expect(files).toContain(i.asset)
+  for (const p of c.characters) expect(files).toContain(p.portrait)
 })
 
 test('todo endereço de página é único', () => {

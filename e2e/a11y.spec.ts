@@ -5,7 +5,7 @@ import { conclude, launch, markFiles, newGame, openPuzzle, truth, unlockConclusi
 async function audit(page: Page, where: string) {
   // Espera as transições terminarem: opacidade parcial distorce a medida de contraste.
   await page.waitForTimeout(100)
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)))
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished)))
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(violations.map((v) => `${where}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([])
 }

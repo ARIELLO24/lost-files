@@ -16,14 +16,14 @@ export function Menu() {
 
   return (
     <main className={css.menu}>
-      <Wallpaper />
+      <Wallpaper dim />
       {view === 'inicio' && (
         <div className={css.start}>
           <h1><small>Lost Files</small>{gameCase.title}</h1>
           <p>{gameCase.tagline}</p>
           <div className={css.options}>
-            {hasSave && <Button primary className={css.big} onClick={begin(() => { void resumeGame() })}>{tr('Continuar')}</Button>}
-            <Button primary={!hasSave} className={hasSave ? '' : css.big} onClick={() => { if (hasSave) setAsk(true); else setView('intro') }}>{tr('Novo caso')}</Button>
+            {hasSave && <Button primary onClick={begin(() => { void resumeGame() })}>{tr('Continuar')}</Button>}
+            <Button primary={!hasSave} onClick={() => { if (hasSave) setAsk(true); else setView('intro') }}>{tr('Novo caso')}</Button>
             <Button onClick={() => { setView('opcoes') }}>{tr('Configurações')}</Button>
           </div>
         </div>

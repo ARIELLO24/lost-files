@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { gameCase, openItem, useGame } from '../app/store'
+import { art } from '../apps/art'
 import { Browser } from '../apps/Browser'
 import { Chat } from '../apps/Chat'
 import { Files } from '../apps/Files'
@@ -10,11 +11,13 @@ import { Terminal } from '../apps/terminal/Terminal'
 import { clockAt, isAvailable } from '../engine/engine'
 import { useIsMobile } from '../ui/hooks'
 import { tr } from '../ui/i18n'
+import { AppIcon } from '../ui/AppIcon'
 import { Icon } from '../ui/Icon'
 import { play } from '../ui/sound'
 import css from './desktop.module.css'
 import { activeWindow, APP_IDS, useDesktop, type AppId } from './store'
 import { Wallpaper } from './Wallpaper'
+import { Cat, Notepad } from './Widgets'
 import { Window } from './Window'
 
 const apps: Record<AppId, { title: string; view: ComponentType }> = {
@@ -27,6 +30,9 @@ const apps: Record<AppId, { title: string; view: ComponentType }> = {
   config: { title: 'Configurações', view: SettingsApp },
 }
 
+/** Dona do computador: a primeira pessoa do manifesto. */
+const owner = gameCase.characters[0]
+
 function useUnread(): Partial<Record<AppId, number>> {
   const progress = useGame((s) => s.progress)
   const count = (kind: 'chat' | 'email') =>
@@ -37,7 +43,7 @@ function useUnread(): Partial<Record<AppId, number>> {
 function Popover({ label, side, onClose, children }: { label: string; side: 'left' | 'right'; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    ref.current?.querySelector<HTMLElement>('button, h2')?.focus()
+    ref.current?.querySelector<HTMLElement>('button, h2[tabindex]')?.focus()
     const outside = (e: PointerEvent) => {
       const el = e.target as Element
       if (!ref.current?.contains(el) && !el.closest('[aria-expanded="true"]')) onClose()
@@ -91,7 +97,7 @@ export function Desktop() {
         else if (win) focus(id)
         else launch(id)
       }}>
-        <Icon name={id} /><span>{tr(apps[id].title)}</span>
+        <AppIcon name={id} size={22} /><span>{tr(apps[id].title)}</span>
         {n > 0 && <span className={css.badge}>{n}<span className="sr"> {tr('não lidos')}</span></span>}
       </button>
     )
@@ -103,8 +109,9 @@ export function Desktop() {
       <Wallpaper />
       <div className={css.area}>
         <nav className={css.icons} aria-label={tr('Aplicativos')}>
-          {APP_IDS.map((id) => <button key={id} type="button" onClick={() => { launch(id) }}><Icon name={id} size={34} />{tr(apps[id].title)}</button>)}
+          {APP_IDS.map((id) => <button key={id} type="button" onClick={() => { launch(id) }}><AppIcon name={id} size={42} /><span>{tr(apps[id].title)}</span></button>)}
         </nav>
+        {!mobile && <><Notepad onOpen={() => { play('abrir'); open('painel', 'pistas') }} /><Cat /></>}
         {windows.map((w) => {
           const View = apps[w.id].view
           return <Window key={w.id} win={w} title={tr(apps[w.id].title)} active={active?.id === w.id}><View /></Window>
@@ -134,8 +141,8 @@ export function Desktop() {
 
       {pop === 'inicio' && (
         <Popover label={tr('Menu Órbita')} side="left" onClose={closePop}>
-          <h2>Órbita 2003</h2>
-          {APP_IDS.map((id) => <button key={id} type="button" onClick={() => { launch(id) }}><Icon name={id} />{tr(apps[id].title)}</button>)}
+          <header className={css.owner}><img src={art[owner?.portrait ?? '']} alt="" width={44} height={44} /><div><h2>Órbita 2003</h2><p>{gameCase.computer.user}</p></div></header>
+          {APP_IDS.map((id) => <button key={id} type="button" onClick={() => { launch(id) }}><AppIcon name={id} size={26} />{tr(apps[id].title)}</button>)}
           <hr />
           <button type="button" onClick={() => { minimizeAll(); setPop(null) }}>{tr('Mostrar área de trabalho')}</button>
           <button type="button" onClick={toMenu}>{tr('Sair para o menu inicial')}</button>

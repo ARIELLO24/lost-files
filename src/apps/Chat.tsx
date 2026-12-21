@@ -5,6 +5,7 @@ import { isAvailable } from '../engine/engine'
 import type { ItemOf } from '../engine/schema'
 import { Empty, MarkFooter, Row, Split } from '../ui/controls'
 import { tr } from '../ui/i18n'
+import { art } from './art'
 import css from './apps.module.css'
 
 export function Chat() {
@@ -23,13 +24,12 @@ export function Chat() {
   }, [unreadIds, dispatch])
 
   const list = contacts.map((c) => (
-    <Row key={c.id} current={c.id === contact?.id} title={c.name} sub={c.role}
+    <Row key={c.id} current={c.id === contact?.id} title={c.name} sub={c.role} icon={<img className={css.face} src={art[c.portrait]} alt="" width={38} height={38} />}
       unread={threads.some((t) => t.contact === c.id && !progress.read.includes(t.id))} onClick={() => { setTarget('mensagens', c.id) }} />
   ))
   const detail = contact ? (
     <article className={css.doc}>
-      <h3>{contact.name}</h3>
-      <p className={css.meta}>{contact.role}</p>
+      <header className={css.person}><img className={css.face} src={art[contact.portrait]} alt="" width={64} height={64} /><div><h3>{contact.name}</h3><p>{contact.role}</p></div></header>
       <ol className={css.chat}>
         {own.flatMap((t) => t.messages.map((m, i) => (
           <li key={`${t.id}-${i}`} className={`${css.msg} ${m.from === 'voce' ? css.mine : ''}`}>

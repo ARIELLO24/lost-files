@@ -266,3 +266,21 @@ test('sem armazenamento, avisa e continua jogável', async ({ page }) => {
   await skipStartup(page)
   await expect(app(page, 'mensagens')).toBeVisible()
 })
+
+test('área de trabalho: notas do caso acompanham o progresso, alfinetes ficam nos papéis e Esc fecha o menu', async ({ page }) => {
+  await newGame(page)
+  const notes = page.getByRole('complementary', { name: 'Notas do caso' })
+  await expect(notes).toContainText('0/27')
+  await markFiles(page, ['caderno_de_campo'])
+  await expect(notes).toContainText('1/27')
+  for (const id of ['mensagens', 'arquivos']) await app(page, id).getByRole('button', { name: 'Fechar' }).click()
+  await page.getByRole('button', { name: 'Acordar o gato' }).click()
+  await expect(page.getByText('Miau.')).toBeVisible()
+  await notes.getByRole('button', { name: 'Abrir o quadro' }).click()
+  const card = app(page, 'painel').getByRole('button', { name: /^Caderno de campo/ })
+  const [paper, pin] = [await card.boundingBox(), await app(page, 'painel').locator('svg circle[fill="#d6402b"][r="0.34"]').boundingBox()]
+  expect(Math.abs((pin?.y ?? NaN) - (paper?.y ?? NaN))).toBeLessThan(12)
+  await page.getByRole('button', { name: 'Órbita' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('region', { name: 'Menu Órbita' })).toHaveCount(0)
+})

@@ -5,7 +5,7 @@ import { isAvailable } from '../engine/engine'
 import type { ItemOf } from '../engine/schema'
 import { Empty, MarkFooter, Row, Split } from '../ui/controls'
 import { tr } from '../ui/i18n'
-import { Icon } from '../ui/Icon'
+import { AppIcon } from '../ui/AppIcon'
 import css from './apps.module.css'
 import { Body } from './Body'
 
@@ -28,7 +28,7 @@ export function Mail() {
     <section key={box}>
       <h3 className={css.group}>{tr(label)}</h3>
       {mails.filter((m) => m.box === box).map((m) => (
-        <Row key={m.id} current={m.id === id} unread={!progress.read.includes(m.id)} title={m.subject}
+        <Row key={m.id} current={m.id === id} unread={!progress.read.includes(m.id)} title={m.subject} icon={<AppIcon name="correio" size={24} />}
           sub={`${box === 'enviados' ? tr('Para') + ' ' + m.to : m.from}, ${m.date.slice(0, 5)}`} onClick={() => { setTarget('correio', m.id) }} />
       ))}
     </section>
@@ -47,7 +47,7 @@ export function Mail() {
           <h4>{tr('Anexos')}</h4>
           <ul>{attached.map((i) => {
             const label = i.kind === 'page' ? i.title : i.kind === 'document' || i.kind === 'image' ? i.name : i.id
-            return <li key={i.id}><button type="button" className={css.linkbtn} onClick={() => { openItem(i.id) }}><Icon name={i.kind === 'image' ? 'imagem' : i.kind === 'page' ? 'navegador' : 'documento'} size={16} /> {label}</button></li>
+            return <li key={i.id}><button type="button" className={css.linkbtn} onClick={() => { openItem(i.id) }}><AppIcon name={i.kind === 'image' ? 'imagem' : i.kind === 'page' ? 'navegador' : 'documento'} size={20} /> {label}</button></li>
           })}</ul>
         </section>
       )}

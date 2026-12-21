@@ -12,11 +12,11 @@
   "computer": { "user": "Computador de Helena Prado", "place": "Estação Serra do Vento" },
   "openingItem": "chat-marta-1",
   "characters": [
-    { "id": "helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
-    { "id": "marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale" },
-    { "id": "davi", "name": "Davi Sarmento", "role": "Técnico de manutenção" },
-    { "id": "livia", "name": "Lívia Prado", "role": "Irmã de Helena" },
-    { "id": "otavio", "name": "Otávio Reis", "role": "Coordenador da estação" }
+    { "id": "helena", "portrait": "rosto-helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
+    { "id": "marta", "portrait": "rosto-marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale" },
+    { "id": "davi", "portrait": "rosto-davi", "name": "Davi Sarmento", "role": "Técnico de manutenção" },
+    { "id": "livia", "portrait": "rosto-livia", "name": "Lívia Prado", "role": "Irmã de Helena" },
+    { "id": "otavio", "portrait": "rosto-otavio", "name": "Otávio Reis", "role": "Coordenador da estação" }
   ],
   "items": [
     {

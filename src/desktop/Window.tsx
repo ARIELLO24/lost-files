@@ -1,4 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { AppIcon } from '../ui/AppIcon'
 import { Icon } from '../ui/Icon'
 import { useIsMobile } from '../ui/hooks'
 import { tr } from '../ui/i18n'
@@ -53,7 +54,7 @@ export function Window({ win, title, active, children }: { win: Win; title: stri
           onPointerDown={(e) => { start(e, win.x, win.y) }} onPointerMove={(e) => { move(e, ['x', 'y']) }} onPointerUp={stop} onPointerCancel={stop}
           onDoubleClick={() => { if (!mobile) toggleMax(id) }}
         >
-          <Icon name={id} />{title}
+          <AppIcon name={id} />{title}
         </h2>
         <button type="button" aria-label={tr('Minimizar')} onClick={() => { minimize(id) }}><Icon name="minimizar" size={14} /></button>
         {!mobile && (
@@ -61,7 +62,7 @@ export function Window({ win, title, active, children }: { win: Win; title: stri
             <Icon name={win.max ? 'restaurar' : 'maximizar'} size={14} />
           </button>
         )}
-        <button type="button" aria-label={tr('Fechar')} onClick={() => { close(id) }}><Icon name="fechar" size={14} /></button>
+        <button type="button" className={css.close} aria-label={tr('Fechar')} onClick={() => { close(id) }}><Icon name="fechar" size={14} /></button>
       </header>
       <div className={css.body}>{children}</div>
       {!mobile && !win.max && (

@@ -1,15 +1,20 @@
 import { useState } from 'react'
 import { gameCase, openItem, useGame } from '../../app/store'
-import type { Evidence } from '../../engine/schema'
+import type { Evidence, Item } from '../../engine/schema'
 import { Button, Empty } from '../../ui/controls'
 import { useIsMobile } from '../../ui/hooks'
 import { tr } from '../../ui/i18n'
+import { AppIcon, type AppIconName } from '../../ui/AppIcon'
 import appCss from '../apps.module.css'
+import { art } from '../art'
 import css from './panel.module.css'
 
 // Medidas do quadro em rem, para acompanhar o tamanho de texto escolhido.
 const COLS = 4
-const CARD = { w: 12.5, h: 6.2, gx: 1.4, gy: 1.5, pad: 1 }
+const CARD = { w: 12.5, h: 7.4, gx: 1.4, gy: 1.6, pad: 1.2 }
+/** Inclinação de cada papel, em graus: parece preso à mão, mas nunca muda de lugar. */
+const TILT = [-1.4, 0.9, -0.6, 1.5, 0.7, -1.1, 1.2]
+const KIND: Record<Item['kind'], AppIconName> = { document: 'documento', image: 'imagem', email: 'correio', chat: 'mensagens', page: 'navegador' }
 const spot = (i: number) => ({ x: CARD.pad + (i % COLS) * (CARD.w + CARD.gx), y: CARD.pad + Math.floor(i / COLS) * (CARD.h + CARD.gy) })
 
 export function EvidenceTab() {
@@ -37,13 +42,18 @@ export function EvidenceTab() {
   const center = (id: string) => {
     const i = evidence.indexOf(id)
     const p = spot(i)
-    return i < 0 ? null : { x: p.x + CARD.w / 2, y: p.y + CARD.h / 2 }
+    return i < 0 ? null : { x: p.x + CARD.w / 2, y: p.y + 0.45 }
   }
-  const card = (e: Evidence, className: string | undefined, style?: { left: string; top: string; width: string; height: string }) => (
+  const trial = picked.map(center)
+  const card = (e: Evidence, className: string | undefined, style?: { left: string; top: string; width: string; height: string; rotate: string }) => {
+    const source = gameCase.items.find((i) => i.id === e.source)
+    return (
     <button key={e.id} type="button" className={className} style={style} aria-pressed={picked.includes(e.id)} onClick={() => { toggle(e.id) }}>
-      <strong>{e.title}</strong>{style ? <small>{e.tags.join(', ')}</small> : <span>{e.text}</span>}
+      {source?.kind === 'image' ? <img src={art[source.asset]} alt="" /> : source && <AppIcon name={KIND[source.kind]} size={30} />}
+      <span><strong>{e.title}</strong>{style ? <small>{e.tags.join(', ')}</small> : <span>{e.text}</span>}</span>
     </button>
-  )
+    )
+  }
 
   return (
     <div className={css.evidence}>
@@ -53,20 +63,22 @@ export function EvidenceTab() {
           {(['quadro', 'lista'] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v) }}>{v === 'quadro' ? tr('Quadro') : tr('Lista')}</button>)}
         </div>
       </div>
-      <div className={css.scroll} tabIndex={0} role="region" aria-label={tr('Pistas guardadas')}>
+      <div key={view} className={css.scroll} tabIndex={0} role="region" aria-label={tr('Pistas guardadas')}>
         {known.length > 0 && view === 'lista' && <Relations />}
         {view === 'lista'
           ? <div className={css.items}>{found.map((e) => card(e, css.item))}</div>
           : <div className={css.board} style={{ width: `${size.w}rem`, height: `${size.h}rem` }}>
-              <svg viewBox={`0 0 ${size.w} ${size.h}`} width="100%" height="100%" aria-hidden="true">
+              {found.map((e, i) => { const p = spot(i); return card(e, css.card, { left: `${p.x}rem`, top: `${p.y}rem`, width: `${CARD.w}rem`, height: `${CARD.h}rem`, rotate: `${TILT[i % TILT.length]}deg` }) })}
+              <svg viewBox={`0 0 ${size.w} ${size.h}`} style={{ width: `${size.w}rem`, height: `${size.h}rem` }} aria-hidden="true">
                 {known.map((l) => {
                   const pair = l.pairs.find(([a, b]) => evidence.includes(a) && evidence.includes(b))
                   const a = pair && center(pair[0])
                   const b = pair && center(pair[1])
-                  return a && b && <line key={l.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#7c4a00" strokeWidth={0.18} />
+                  return a && b && <line key={l.id} style={{ mixBlendMode: 'multiply' }} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#c8321f" strokeWidth={0.17} />
                 })}
+                {trial[0] && trial[1] && <line x1={trial[0].x} y1={trial[0].y} x2={trial[1].x} y2={trial[1].y} stroke="#c8321f" strokeWidth={0.14} strokeDasharray="0.5 0.4" />}
+                {found.map((e) => { const c = center(e.id); return c && <g key={e.id}><circle cx={c.x + 0.08} cy={c.y + 0.12} r={0.34} fill="#0005" /><circle cx={c.x} cy={c.y} r={0.34} fill="#d6402b" /><circle cx={c.x - 0.1} cy={c.y - 0.1} r={0.1} fill="#ffc9b8" /></g> })}
               </svg>
-              {found.map((e, i) => { const p = spot(i); return card(e, css.card, { left: `${p.x}rem`, top: `${p.y}rem`, width: `${CARD.w}rem`, height: `${CARD.h}rem` }) })}
             </div>}
         {known.length > 0 && view === 'quadro' && <div style={{ paddingTop: '0.9rem' }}><Relations /></div>}
       </div>

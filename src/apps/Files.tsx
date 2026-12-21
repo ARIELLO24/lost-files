@@ -5,7 +5,7 @@ import { visibleItems } from '../engine/engine'
 import type { ItemOf } from '../engine/schema'
 import { Button, Empty, MarkFooter, Row, Split } from '../ui/controls'
 import { tr } from '../ui/i18n'
-import { Icon } from '../ui/Icon'
+import { AppIcon } from '../ui/AppIcon'
 import css from './apps.module.css'
 import { art } from './art'
 import { Body } from './Body'
@@ -40,11 +40,11 @@ export function Files() {
         const inside = found.filter((f) => f.item.folder === folder)
         return inside.length > 0 && (
           <details key={folder} className={css.folder} open>
-            <summary>{folder}</summary>
+            <summary><AppIcon name="arquivos" />{folder}</summary>
             {inside.map(({ item, locked }) => (
               <Row key={item.id} current={item.id === target} title={item.name} {...(locked ? { sub: tr('trancado') } : {})}
                 unread={!locked && !progress.read.includes(item.id)}
-                icon={<Icon name={locked ? 'cadeado' : item.kind === 'image' ? 'imagem' : 'documento'} />}
+                icon={<AppIcon size={24} name={locked ? 'cadeado' : item.kind === 'image' ? 'imagem' : 'documento'} />}
                 onClick={() => { setTarget('arquivos', item.id) }} />
             ))}
           </details>
@@ -61,7 +61,7 @@ export function Files() {
         <h3>{item.name}</h3>
         <p className={css.meta}>{item.folder} · {tr('modificado em')} {item.modified}</p>
         {locked
-          ? <div className={css.locked}><Icon name="cadeado" size={40} /><p>{item.lockedNote}</p><Button onClick={() => { open('painel', 'enigmas') }}>{tr('Ver enigmas no Painel')}</Button></div>
+          ? <div className={css.locked}><AppIcon name="cadeado" size={52} /><p>{item.lockedNote}</p><Button onClick={() => { open('painel', 'enigmas') }}>{tr('Ver enigmas no Painel')}</Button></div>
           : <>
               {item.kind === 'image' && <figure className={css.photo}><img src={art[item.asset]} alt={item.alt} /></figure>}
               <Body lines={item.body} mono={item.kind === 'document' && item.mono} />
