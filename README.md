@@ -51,6 +51,7 @@ flowchart LR
 - [Formato dos casos](docs/CASE-FORMAT.md)
 - [Design do jogo (contém a solução)](docs/GAME-DESIGN.md)
 - [Testes e resultados](docs/TESTING.md)
+- [Roteiro de playtest (contém spoilers)](docs/PLAYTEST.md)
 - [Andamento](docs/PROGRESS.md)
 
 ## Créditos

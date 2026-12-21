@@ -14,7 +14,7 @@
 
 ## Pendente
 
-- [ ] Playtest com 3 a 5 pessoas (perguntas em `GAME-DESIGN.md`)
+- [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`)
 - [ ] Ouvir e ajustar os sons
 - [ ] Testar em Firefox, Safari, celular físico e leitor de tela
 - [x] Commit inicial
