@@ -1,0 +1,138 @@
+import { expect, type Locator, type Page } from '@playwright/test'
+
+export const app = (page: Page, id: string): Locator => page.locator(`section[data-app="${id}"]`)
+
+export async function newGame(page: Page) {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Novo caso' }).click()
+  await page.getByRole('button', { name: 'Conectar ao computador' }).click()
+  await expect(app(page, 'mensagens')).toBeVisible()
+}
+
+/** Abre pelo menu Órbita, que existe em qualquer tamanho de tela. */
+export async function launch(page: Page, title: string, id: string) {
+  await page.getByRole('button', { name: 'Órbita' }).click()
+  await page.getByRole('region', { name: 'Menu Órbita' }).getByRole('button', { name: title }).click()
+  await expect(app(page, id)).toBeVisible()
+  return app(page, id)
+}
+
+async function backIfNarrow(win: Locator) {
+  const back = win.getByRole('button', { name: 'Voltar à lista' })
+  if (await back.isVisible()) await back.click()
+}
+
+async function mark(win: Locator) {
+  await win.getByRole('button', { name: 'Marcar como pista' }).click()
+}
+
+export async function markFiles(page: Page, names: string[]) {
+  const win = await launch(page, 'Arquivos', 'arquivos')
+  for (const name of names) {
+    await backIfNarrow(win)
+    await win.getByRole('button', { name }).click()
+    await mark(win)
+    await expect(win.getByText('Guardado no painel')).toBeVisible()
+  }
+}
+
+export async function markMails(page: Page, subjects: string[]) {
+  const win = await launch(page, 'Correio', 'correio')
+  for (const s of subjects) {
+    await backIfNarrow(win)
+    await win.getByRole('button', { name: s }).click()
+    await mark(win)
+  }
+}
+
+export async function markStatements(page: Page) {
+  const win = await launch(page, 'Mensagens', 'mensagens')
+  for (const who of ['Davi Sarmento', 'Marta Quintela', 'Otávio Reis']) {
+    await backIfNarrow(win)
+    await win.getByRole('button', { name: who }).click()
+    await mark(win)
+    await expect(win.getByText('Guardado no painel')).toBeVisible()
+  }
+}
+
+export async function markPages(page: Page) {
+  const win = await launch(page, 'Navegador', 'navegador')
+  await win.getByRole('button', { name: 'Boletim oficial de chuvas' }).click()
+  await mark(win)
+  await win.getByRole('button', { name: 'Voltar ao início' }).click()
+  await win.getByRole('button', { name: 'Página da Vila do Vale' }).click()
+  await win.getByRole('button', { name: /Diário do rádio/ }).click()
+  await mark(win)
+}
+
+export async function openPuzzle(page: Page, title: string) {
+  const win = await launch(page, 'Painel', 'painel')
+  await win.getByRole('tab', { name: 'Enigmas' }).click()
+  await backIfNarrow(win)
+  await win.getByRole('button', { name: title }).click()
+  return win
+}
+
+export async function solveFields(page: Page, title: string, answers: Record<string, string>) {
+  const win = await openPuzzle(page, title)
+  for (const [label, value] of Object.entries(answers)) {
+    const field = win.getByLabel(label)
+    if (await field.evaluate((e) => e.tagName === 'SELECT')) await field.selectOption({ label: value })
+    else await field.fill(value)
+  }
+  await win.getByRole('button', { name: 'Conferir' }).click()
+  await expect(win.getByRole('button', { name: 'Conferir' })).toHaveCount(0)
+}
+
+export async function solveNight(page: Page) {
+  const title = 'A última noite'
+  const win = await openPuzzle(page, title)
+  const target = ['Davi sai da estação', 'Helena salva a última nota', 'Helena sai da estação', 'Estrondo na encosta norte', 'Otávio entra na estação pela primeira vez', 'O e-mail de despedida é enviado']
+  const rows = win.locator('form ol li')
+  for (const [i, label] of target.entries()) {
+    for (;;) {
+      const at = (await rows.allInnerTexts()).findIndex((t) => t.includes(label))
+      if (at <= i) break
+      await win.getByRole('button', { name: `Subir: ${label}` }).click()
+    }
+  }
+  await win.getByRole('button', { name: 'Conferir' }).click()
+  await expect(win.getByRole('button', { name: 'Conferir' })).toHaveCount(0)
+}
+
+export async function relate(page: Page, a: string, b: string, result: string) {
+  const win = await launch(page, 'Painel', 'painel')
+  await win.getByRole('tab', { name: 'Pistas' }).click()
+  await win.getByRole('button', { name: 'Lista', exact: true }).click()
+  for (const name of [a, b]) await win.getByRole('button', { name: new RegExp(`^${name}`) }).click()
+  await win.getByRole('button', { name: 'Relacionar' }).click()
+  await expect(win.getByRole('listitem').filter({ hasText: result })).toBeVisible()
+}
+
+export async function conclude(page: Page, options: string[]) {
+  const win = await launch(page, 'Painel', 'painel')
+  await win.getByRole('tab', { name: 'Conclusão' }).click()
+  for (const o of options) await win.getByRole('radio', { name: o }).check()
+  await win.getByRole('button', { name: 'Enviar conclusão' }).click()
+  return page.getByRole('dialog')
+}
+
+export const truth = ['No Posto Norte, sem caminho de volta', 'Otávio Reis', 'Telemetria do Posto Norte', 'Para esconder dados de chuva adulterados']
+
+export async function playToTheEnd(page: Page) {
+  await newGame(page)
+  await markFiles(page, ['caderno_de_campo', 'varredura_antena', 'mapa_dos_postos', 'ultima_nota', 'receptor.log', 'portaria.log'])
+  await markMails(page, ['Comunicado de afastamento', 'sábado!!'])
+  await markPages(page)
+  await markStatements(page)
+  await solveFields(page, 'Caderno de campo', { Triângulo: 'Velocidade do vento', Losango: 'Temperatura', Círculo: 'Código de identificação', Quadrado: 'Chuva acumulada' })
+  await solveFields(page, 'O relógio que mente', { 'Diferença em minutos': '47', 'O computador está': 'adiantado' })
+  await solveNight(page)
+  await solveFields(page, 'Quem mentiu?', { 'Quem mentiu': 'Otávio', 'A frase falsa': '“Só pisei na estação depois das dez da noite”', 'O registro que desmente': 'Registro da portaria' })
+  await solveFields(page, 'A origem do sinal', { 'Sinal A': 'Posto Leste', 'Sinal B': 'Posto Sul', 'Sinal C': 'Posto Norte' })
+  await markFiles(page, ['sinal_317_decodificado'])
+  await relate(page, 'E-mail de despedida', 'O jeito de Helena escrever', 'A despedida é falsa')
+  await relate(page, 'Boletim oficial de chuvas', 'Sinal 317 decodificado', 'A chuva que o boletim escondeu')
+  await relate(page, 'Última nota de Helena', 'Diário do rádio da Vila', 'O caminho se fechou atrás dela')
+  return conclude(page, truth)
+}

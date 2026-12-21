@@ -1,0 +1,67 @@
+/* clip, e não hidden: hidden ainda rola quando o foco vai para algo fora da tela. */
+.desktop { position: relative; height: 100dvh; overflow: clip; background: var(--graphite-700); }
+.wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; color: #4b5257; }
+.area { position: absolute; inset: 0 0 44px; overflow: clip; }
+.icons { position: absolute; top: 14px; left: 10px; display: grid; gap: 4px; }
+.icons button {
+  display: grid; justify-items: center; gap: 4px; width: 6.4rem; padding: 0.5rem 0.25rem; border: 1px solid transparent;
+  background: none; color: #f2f2ee; font-size: 0.8125rem; line-height: 1.2;
+}
+.icons button:hover { background: #ffffff14; border-color: #ffffff30; }
+
+.window {
+  position: absolute; display: flex; flex-direction: column; border: 1px solid var(--graphite-900);
+  background: var(--face); box-shadow: 0 8px 26px #0006; animation: appear 130ms ease-out;
+}
+@keyframes appear { from { opacity: 0; transform: translateY(5px); } }
+.bar { display: flex; align-items: center; min-height: 34px; background: #62686c; color: #fff; user-select: none; }
+.active .bar { background: var(--graphite-800); box-shadow: inset 4px 0 0 var(--amber); }
+.title { display: flex; align-items: center; gap: 0.5rem; flex: 1; align-self: stretch; min-width: 0; padding: 0 0.8rem; font-size: 0.875rem; font-weight: 600; touch-action: none; cursor: default; }
+.title:focus-visible { outline: 2px solid #fff; outline-offset: -4px; box-shadow: none; }
+.bar button { display: grid; place-items: center; width: 26px; height: 24px; margin-right: 4px; padding: 0; border: 1px solid var(--graphite-900); background: var(--face); color: var(--ink); box-shadow: var(--bevel); }
+.bar button:hover { background: #fff; }
+.body { flex: 1; min-height: 0; overflow: hidden; }
+.grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, var(--edge-dark) 50% 60%, transparent 60% 72%, var(--edge-dark) 72% 82%, transparent 82%); }
+
+.taskbar { position: absolute; inset: auto 0 0; z-index: 9000; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 6px; background: var(--face); box-shadow: inset 0 1px 0 var(--edge-light), 0 -1px 0 var(--graphite-900); }
+.task { position: relative; display: flex; align-items: center; gap: 0.4rem; min-width: 0; height: 32px; padding: 0 0.7rem; border: 1px solid var(--graphite-600); background: var(--face-light); box-shadow: var(--bevel); font-size: 0.8125rem; white-space: nowrap; }
+.task span:first-of-type { overflow: hidden; text-overflow: ellipsis; }
+.task[aria-pressed='true'] { background: var(--paper); box-shadow: var(--sunken); font-weight: 600; }
+.start { font-weight: 600; }
+.tasks { display: flex; flex: 1; gap: 4px; min-width: 0; }
+.badge { min-width: 1.2rem; padding: 0 0.3rem; background: var(--amber-ink); color: #fff; font-size: 0.6875rem; font-weight: 600; line-height: 1.2rem; text-align: center; }
+.clock { padding: 0 0.6rem; font: 0.8125rem/1.2 var(--mono); text-align: right; white-space: nowrap; }
+.clock small { display: block; font-size: 0.6875rem; color: #40464a; }
+.pop { position: absolute; bottom: 46px; z-index: 9100; width: 19rem; max-width: calc(100vw - 12px); max-height: 70dvh; overflow: auto; border: 1px solid var(--graphite-900); background: var(--face-light); box-shadow: var(--bevel), 0 8px 26px #0006; }
+.pop h2 { padding: 0.5rem 0.8rem; background: var(--graphite-800); color: #fff; font-size: 0.875rem; }
+.pop button { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 2.4rem; padding: 0.35rem 0.8rem; border: 0; background: none; text-align: left; }
+.pop button:hover { background: var(--amber-wash); }
+.pop hr { margin: 4px 8px; border: 0; border-top: 1px solid var(--edge-dark); }
+
+.toasts { position: absolute; right: 12px; bottom: 56px; z-index: 9050; display: grid; gap: 8px; width: min(21rem, calc(100vw - 24px)); }
+.toast { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.4rem 0.6rem 0.8rem; border: 1px solid var(--graphite-900); border-left: 5px solid var(--graphite-600); background: var(--paper); box-shadow: 0 6px 18px #0005; font-size: 0.875rem; animation: appear 160ms ease-out; }
+.toast p { flex: 1; }
+.toast[data-tone='bom'] { border-left-color: var(--good); }
+.toast[data-tone='info'] { border-left-color: var(--amber); }
+.toast button { min-height: 1.9rem; border: 0; background: none; padding: 0 0.4rem; font-weight: 600; text-decoration: underline; }
+
+.notice { position: absolute; inset: 0 0 auto; z-index: 9200; display: flex; align-items: center; gap: 1rem; padding: 0.6rem 1rem; background: var(--amber-wash); border-bottom: 1px solid var(--amber-ink); }
+.notice p { flex: 1; }
+
+@media (max-width: 760px) {
+  .area { inset: 0 0 60px; }
+  .icons { left: 0; right: 0; grid-template-columns: repeat(3, 1fr); padding: 0 8px; }
+  .icons button { width: auto; min-height: 5.5rem; align-content: center; }
+  .window { inset: 0; width: auto !important; height: auto !important; border-width: 0 0 1px; }
+  .bar { min-height: 44px; }
+  .bar button { width: 40px; height: 34px; }
+  .taskbar { height: 60px; gap: 2px; padding: 0 2px; overflow-x: auto; }
+  .tasks { flex: none; gap: 2px; }
+  .task { flex-direction: column; justify-content: center; gap: 1px; min-width: 66px; height: 54px; padding: 0 4px; font-size: 0.6875rem; }
+  .task .badge { position: absolute; top: 2px; right: 6px; }
+  .clock { display: none; }
+  .pop { bottom: 62px; }
+  /* No topo e um por vez, para não cobrir as ações do rodapé. */
+  .toasts { inset: 4px 6px auto; width: auto; }
+  .toast:not(:last-child) { display: none; }
+}

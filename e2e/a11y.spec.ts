@@ -1,0 +1,48 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { conclude, launch, markFiles, newGame, openPuzzle, truth } from './helpers'
+
+async function audit(page: Page, where: string) {
+  await page.waitForTimeout(600)
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(violations.map((v) => `${where}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([])
+}
+
+test('axe: telas principais sem violações WCAG A/AA', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.goto('./')
+  await expect(page.getByRole('button', { name: 'Novo caso' })).toBeVisible()
+  await audit(page, 'menu')
+  await newGame(page)
+  await audit(page, 'mensagens')
+  await markFiles(page, ['portaria.log', 'caderno_de_campo'])
+  await audit(page, 'arquivos')
+  for (const [title, id] of [['Correio', 'correio'], ['Navegador', 'navegador'], ['Terminal', 'terminal'], ['Configurações', 'config'], ['Painel', 'painel']] as const) {
+    await launch(page, title, id)
+    await audit(page, title)
+  }
+  await openPuzzle(page, 'Caderno de campo')
+  await audit(page, 'enigma')
+  await conclude(page, truth)
+  await audit(page, 'desfecho')
+})
+
+test('movimento reduzido desliga animações, pelo sistema ou pela opção', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await newGame(page)
+  const name = () => page.locator('section[data-app="mensagens"]').evaluate((e) => getComputedStyle(e).animationName)
+  expect(await name()).toBe('none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  expect(await name()).not.toBe('none')
+  const cfg = await launch(page, 'Configurações', 'config')
+  await cfg.getByLabel('Reduzir movimento').check()
+  expect(await name()).toBe('none')
+})
+
+test('texto a 150% continua utilizável', async ({ page }) => {
+  await newGame(page)
+  const cfg = await launch(page, 'Configurações', 'config')
+  await cfg.getByLabel(/Tamanho do texto/).fill('1.5')
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('24px')
+  await markFiles(page, ['caderno_de_campo'])
+})

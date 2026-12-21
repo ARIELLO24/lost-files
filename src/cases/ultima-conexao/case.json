@@ -1,0 +1,659 @@
+{
+  "id": "ultima-conexao",
+  "version": 1,
+  "title": "Última Conexão",
+  "tagline": "Um sinal a cada 11 minutos. Uma pesquisadora que parou de responder.",
+  "intro": [
+    "Sexta-feira, 15 de agosto de 2003. Helena Prado, pesquisadora da Estação Serra do Vento, não responde desde ontem à noite.",
+    "Um e-mail de despedida diz que ela foi embora por vontade própria. Quem a conhece não acredita.",
+    "Você recebeu acesso remoto ao computador dela. Leia, compare, desconfie dos horários e explique o que aconteceu."
+  ],
+  "clock": { "date": "15/08/2003", "start": "10:17", "minutesPerStep": 2 },
+  "openingItem": "chat-marta-1",
+  "characters": [
+    { "id": "helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
+    { "id": "marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale" },
+    { "id": "davi", "name": "Davi Sarmento", "role": "Técnico de manutenção" },
+    { "id": "otavio", "name": "Otávio Reis", "role": "Coordenador da estação" }
+  ],
+  "items": [
+    {
+      "id": "chat-marta-1", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "contato", "time": "10:14", "text": "Bom dia. Marta, do rádio da Vila. Você é a pessoa que vai examinar o computador da Helena, certo?" },
+        { "from": "voce", "time": "10:15", "text": "Isso. Acabei de conectar. O que já se sabe?" },
+        { "from": "contato", "time": "10:15", "text": "Pouco. Ela fala comigo no rádio toda noite, às nove. Ontem não falou. Hoje cedo o Otávio mostrou um e-mail de despedida e disse para ninguém perder tempo procurando." },
+        { "from": "contato", "time": "10:16", "text": "Só que a Helena andava animada com um sinal estranho, que aparecia a cada 11 minutos. Ninguém larga um mistério desses no meio." },
+        { "from": "contato", "time": "10:16", "text": "Pedi que cada um mandasse por escrito o que lembra. Está tudo nas mensagens. Comece pela pasta “Sinal”, nos documentos dela. Ah, e corra: são nove e meia da manhã e o tempo vai fechar de novo à tarde." }
+      ]
+    },
+    {
+      "id": "chat-marta-dep", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "contato", "time": "10:17", "text": "O meu relato, para ficar justo com os outros: ontem ouvi um estrondo forte vindo da encosta norte às 19h42. Anotei na hora, como anoto tudo. O diário do rádio está na página da Vila." }
+      ]
+    },
+    {
+      "id": "chat-davi-dep", "kind": "chat", "contact": "davi",
+      "messages": [
+        { "from": "contato", "time": "10:02", "text": "Saí antes das sete e a Helena ficou trabalhando. Estava bem, só com pressa. Falou que ia “conferir uma coisa com os próprios olhos”." },
+        { "from": "contato", "time": "10:03", "text": "Levei o rádio portátil comigo, sim. Sei que estão falando disso. Tinha motivo e tem papel provando." },
+        { "from": "contato", "time": "10:04", "text": "Sobre o resto prefiro não escrever. Não por este sistema." }
+      ]
+    },
+    {
+      "id": "chat-otavio-dep", "kind": "chat", "contact": "otavio",
+      "messages": [
+        { "from": "contato", "time": "09:51", "text": "Prezado(a), segue meu relato. Passei o dia na Vila, em reunião. Só pisei na estação depois das dez da noite, preocupado, e encontrei tudo apagado." },
+        { "from": "contato", "time": "09:52", "text": "Às 21h02 recebi o e-mail de Helena, enviado do computador da estação. Portanto, às 21h02 ela ainda estava aí e saiu por conta própria depois disso." },
+        { "from": "contato", "time": "09:54", "text": "Lamento muito, mas é uma decisão pessoal. Sugiro também averiguar o sumiço do rádio portátil, que estava com o Davi. Atenciosamente, Otávio Reis." }
+      ]
+    },
+    {
+      "id": "chat-marta-relogio", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "voce", "time": "hoje", "text": "O relógio deste computador está 47 minutos adiantado." },
+        { "from": "contato", "time": "hoje", "text": "Então foi por isso que ela apareceu no rádio antes da hora na quarta-feira! Faltou luz aí na terça. O relógio deve ter voltado errado." },
+        { "from": "contato", "time": "hoje", "text": "A portaria e o meu diário se acertam sozinhos pela Rádio Padrão. Nesses você pode confiar. No que esse computador carimbou, desconte a diferença." }
+      ]
+    },
+    {
+      "id": "chat-otavio-pressao", "kind": "chat", "contact": "otavio",
+      "messages": [
+        { "from": "contato", "time": "hoje", "text": "Prezado(a), soube que ainda há arquivos da estação sendo abertos. Reforço que o caso está encerrado." },
+        { "from": "contato", "time": "hoje", "text": "Registros de porta e de computador falham com frequência. Eu não basearia nada neles. Atenciosamente, Otávio Reis." }
+      ]
+    },
+    {
+      "id": "chat-davi-2", "kind": "chat", "contact": "davi",
+      "messages": [
+        { "from": "voce", "time": "hoje", "text": "A portaria mostra que Otávio esteve aqui às 19h58. Ele mentiu." },
+        { "from": "contato", "time": "hoje", "text": "Então chega. Em 2001 ele me mandou desligar o Posto Norte e assinar que os sensores tinham queimado. Não tinham. Guardei uma cópia do memorando. Pus na pasta “Recuperados”." },
+        { "from": "contato", "time": "hoje", "text": "Eu cortei o cabo da estação, mas deixei o painel solar ligado. Não tive coragem de matar o posto. Quando a Helena trocou a antena, dia 10, deve ter voltado a escutar." }
+      ]
+    },
+    {
+      "id": "chat-marta-luz", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "voce", "time": "hoje", "text": "O sinal vem do Posto Norte." },
+        { "from": "contato", "time": "hoje", "text": "O Posto Norte? Esse está fechado há quase dois anos! Mas espera: seu Anselmo viu uma luz piscando no alto da encosta de madrugada. Todo mundo achou que era relâmpago." },
+        { "from": "contato", "time": "hoje", "text": "Tem o caminho velho, pela estrada do leite, que não passa pela trilha. Se você me explicar direito o que houve, eu convenço a equipe a subir. Monte a conclusão e me mande." }
+      ]
+    },
+    {
+      "id": "doc-leiame", "kind": "document", "folder": "Área de Trabalho", "name": "leia-me.txt", "modified": "15/08/2003 10:10",
+      "body": [
+        "ACESSO REMOTO: COMO INVESTIGAR",
+        "1. Abra arquivos, e-mails, mensagens e páginas. Nem tudo importa.",
+        "2. Achou algo que ajuda a explicar o caso? Use “Marcar como pista”.",
+        "3. No Painel, relacione duas pistas que, juntas, dizem algo novo.",
+        "4. Ainda no Painel, resolva os enigmas. Cada um tem três dicas opcionais, da mais leve à mais direta.",
+        "5. Quando tiver uma explicação, preencha a Conclusão. Dá para errar, voltar e tentar de novo.",
+        "O progresso é salvo sozinho."
+      ]
+    },
+    {
+      "id": "doc-caderno", "kind": "image", "folder": "Meus Documentos/Sinal", "name": "caderno_de_campo.jpg", "modified": "13/08/2003 23:20",
+      "asset": "caderno",
+      "alt": "Página de caderno com quatro símbolos desenhados à mão, na ordem: triângulo, losango, círculo e quadrado, cada um com uma linha de anotações ao lado.",
+      "body": [
+        "Transcrição da página:",
+        "“O sinal tem quatro blocos, sempre na mesma ordem. Desenhei um símbolo para cada um.”",
+        "▲ Triângulo: às 14h dobrou de valor, bem quando a ventania sacudiu a janela. À noite, com tudo parado, foi quase a zero.",
+        "◆ Losango: cai de madrugada, sobe com o sol, cai de novo. Ontem, com céu limpo, fez uma curva perfeita.",
+        "● Círculo: nunca muda. É sempre 3-1-7. Não parece medida, parece assinatura.",
+        "■ Quadrado: só cresce. Fica parado quando o céu abre e volta a subir assim que as telhas fazem barulho.",
+        "“Isso não é interferência. Alguém, ou alguma coisa, está me contando como está o tempo.”"
+      ]
+    },
+    {
+      "id": "doc-antena", "kind": "document", "folder": "Meus Documentos/Sinal", "name": "varredura_antena.txt", "modified": "14/08/2003 11:32", "mono": true,
+      "body": [
+        "VARREDURA DA ANTENA NOVA (instalada em 10/08)",
+        "Azimute contado a partir do norte, no sentido horário.",
+        "",
+        "SINAL   AZIMUTE   REPETE A CADA   FORÇA",
+        "A         95°     15 min          forte",
+        "B        200°     30 min          média",
+        "C        342°     11 min          fraca",
+        "",
+        "Nota: A e B estão na lista de postos ativos.",
+        "C não está em lista nenhuma.",
+        "A antena antiga não alcançava essa faixa."
+      ]
+    },
+    {
+      "id": "doc-mapa", "kind": "image", "folder": "Meus Documentos/Sinal", "name": "mapa_dos_postos.png", "modified": "14/08/2003 11:50",
+      "asset": "mapa",
+      "alt": "Mapa com a Estação Serra do Vento no centro e quatro pontos ao redor: Posto Norte em cima, um pouco à esquerda; Posto Leste à direita; Posto Sul embaixo, um pouco à esquerda; Vila do Vale à esquerda.",
+      "body": [
+        "Direções a partir da estação, no centro do mapa:",
+        "Posto Norte: quase ao norte, um pouco para oeste. Marcado como “desativado”.",
+        "Posto Leste: a leste, um tantinho para o sul.",
+        "Posto Sul: ao sul, inclinado para oeste.",
+        "Vila do Vale: a oeste. Tem só o rádio da Marta, sem sensores.",
+        "Uma trilha tracejada liga a estação ao Posto Norte e atravessa a encosta."
+      ]
+    },
+    {
+      "id": "doc-telemetria", "kind": "document", "folder": "Meus Documentos/Sinal", "name": "sinal_317_decodificado.txt", "modified": "15/08/2003 09:58", "mono": true,
+      "lockedNote": "Bloco codificado. Só dá para ler sabendo o que cada símbolo do caderno representa.",
+      "body": [
+        "ORIGEM 317 | TELEMETRIA AUTOMÁTICA",
+        "RELÓGIO PRÓPRIO, ACERTADO POR RÁDIO",
+        "",
+        "DATA   HORA   VENTO    TEMP   CHUVA 72H  PORTA",
+        "14/08  18:43  22 km/h  9,1°   171 mm     fechada",
+        "14/08  19:38  31 km/h  8,4°   178 mm     fechada",
+        "14/08  20:33  35 km/h  8,0°   181 mm     fechada",
+        "14/08  20:44  34 km/h  7,9°   181 mm     ABERTA",
+        "14/08  20:55  34 km/h  7,9°   182 mm     fechada",
+        "15/08  07:55  12 km/h  8,8°   186 mm     fechada",
+        "15/08  08:06  12 km/h  8,9°   186 mm     ABERTA",
+        "15/08  08:17  11 km/h  9,0°   186 mm     fechada",
+        "",
+        "Linhas iguais às anteriores foram omitidas."
+      ]
+    },
+    {
+      "id": "doc-ultima-nota", "kind": "document", "folder": "Meus Documentos/Sinal", "name": "ultima_nota.txt", "modified": "14/08/2003 19:43",
+      "body": [
+        "Se eu perguntar de novo, vão me responder de novo que é interferência. Então vou até onde o sinal nasce, pela trilha, e trago o registrador na mochila.",
+        "Lanterna: ok. Comida para dois dias: ok. Chave antiga: ok. Rádio portátil: no conserto, paciência.",
+        "Volto antes de sábado, que é quando o relatório da estrada vai ser assinado. Esse papel não pode ser assinado com o número errado.",
+        "Barômetro tem ração até domingo.",
+        "H."
+      ]
+    },
+    {
+      "id": "doc-radio", "kind": "document", "folder": "Meus Documentos/Estação", "name": "inventario_agosto.txt", "modified": "14/08/2003 19:36", "mono": true,
+      "body": [
+        "INVENTÁRIO DE EQUIPAMENTOS | AGOSTO",
+        "",
+        "Lanterna de cabeça (2) ... no armário",
+        "Corda 30 m ............... no armário",
+        "Rádio portátil ........... NÃO ESTÁ",
+        "   última retirada: D. Sarmento, 14/08",
+        "Primeiros socorros ....... no armário",
+        "Capas de chuva (3) ....... no armário",
+        "Bule de café ............. rachado, ainda funciona"
+      ]
+    },
+    {
+      "id": "doc-ordem", "kind": "document", "folder": "Meus Documentos/Estação", "name": "ordem_servico_088.txt", "modified": "14/08/2003 17:55",
+      "body": [
+        "ORDEM DE SERVIÇO 088",
+        "Equipamento: rádio portátil. Defeito: bateria não segura carga.",
+        "Pedido por: Helena Prado. Responsável: Davi Sarmento.",
+        "Observação de Helena: “Davi, leve hoje mesmo, por favor. Se der para devolver amanhã cedo, melhor ainda.”",
+        "Assinado pelos dois em 14/08."
+      ]
+    },
+    {
+      "id": "doc-pluviometro", "kind": "document", "folder": "Meus Documentos/Estação", "name": "manual_pluviometro.txt", "modified": "02/03/2002 14:10",
+      "body": [
+        "MANUAL RÁPIDO DO PLUVIÔMETRO",
+        "Um milímetro de chuva é um litro de água sobre um metro quadrado.",
+        "Esvazie o coletor todos os dias às 9h. Retire folhas, insetos e, se for o caso, o gato."
+      ]
+    },
+    {
+      "id": "doc-solo", "kind": "document", "folder": "Meus Documentos/Estação", "name": "limites_de_seguranca.txt", "modified": "20/05/2003 10:02",
+      "body": [
+        "LIMITES DE SEGURANÇA DA ENCOSTA NORTE",
+        "Até 60 mm em 72 horas: obras e trilha liberadas.",
+        "De 60 a 120 mm: atenção, suspender máquinas.",
+        "Acima de 120 mm: risco de deslizamento. Fechar a trilha e proibir qualquer obra na Estrada do Mirante."
+      ]
+    },
+    {
+      "id": "doc-cardapio", "kind": "document", "folder": "Pessoal", "name": "cardapio_da_semana.txt", "modified": "11/08/2003 08:15",
+      "body": [
+        "Segunda: sopa. Terça: sopa de novo. Quarta: macarrão. Quinta: sanduíche.",
+        "Sexta: o que sobrar. Sábado: almoço na Vila com a Lívia, se a chuva deixar!"
+      ]
+    },
+    {
+      "id": "doc-cafe", "kind": "document", "folder": "Pessoal", "name": "receita_cafe_da_serra.txt", "modified": "30/06/2003 07:40",
+      "body": [
+        "Água quase fervendo, três colheres cheias, uma pitada de canela.",
+        "Segredo: aquecer a caneca antes. Aqui em cima, café frio é questão de quatro minutos. Eu medi."
+      ]
+    },
+    {
+      "id": "img-relogio", "kind": "image", "folder": "Fotos", "name": "parede_nova.jpg", "modified": "13/08/2003 09:57",
+      "asset": "relogio",
+      "alt": "Fotografia de uma parede recém-pintada com um relógio redondo de ponteiros marcando nove horas e dez minutos. Embaixo dele há uma plaqueta: acertado por rádio.",
+      "body": [
+        "Legenda de Helena: “Parede pintada! Sol da manhã entrando pela janela.”",
+        "No relógio da parede: 9h10. Plaqueta: “Acertado por rádio”.",
+        "Data do arquivo, carimbada por este computador: 13/08/2003 09:57."
+      ]
+    },
+    {
+      "id": "img-gato", "kind": "image", "folder": "Fotos", "name": "barometro.jpg", "modified": "28/07/2003 16:31",
+      "asset": "gato",
+      "alt": "Fotografia de um gato cinza enrolado, dormindo em cima de um monitor de tubo.",
+      "body": ["Legenda de Helena: “Barômetro, chefe da estação. Quando ele dorme no monitor, vem frente fria. Acerta mais que o boletim.”"]
+    },
+    {
+      "id": "img-posto", "kind": "image", "folder": "Fotos", "name": "posto_antigo_2000.jpg", "modified": "19/01/2000 15:05",
+      "asset": "posto",
+      "alt": "Fotografia antiga de um pequeno abrigo de madeira no alto de um morro, com um painel solar no telhado, um mastro com anemômetro e uma porta fechada.",
+      "body": ["Legenda de Helena: “Meu primeiro verão aqui. O abrigo tem fogareiro, cobertor e a melhor vista da serra. Pena que fecharam.”"]
+    },
+    {
+      "id": "log-receptor", "kind": "document", "folder": "Registros", "name": "receptor.log", "modified": "14/08/2003 21:10", "mono": true,
+      "body": [
+        "RECEPTOR DE RÁDIO",
+        "HORA CARIMBADA POR ESTE COMPUTADOR",
+        "",
+        "12/08 15:20:11  sistema religado (queda de energia)",
+        "14/08 11:30:02  varredura da antena concluída",
+        "14/08 12:47:00  RÁDIO PADRÃO: “meio-dia em ponto”",
+        "14/08 12:54:00  sinal C recebido",
+        "14/08 13:05:00  sinal C recebido",
+        "14/08 13:16:00  sinal C recebido",
+        "14/08 21:09:55  comando: apagar registros do sinal C",
+        "14/08 21:09:57  ERRO: cópia protegida por H. Prado"
+      ]
+    },
+    {
+      "id": "log-portaria", "kind": "document", "folder": "Registros", "name": "portaria.log", "modified": "14/08/2003 23:12", "mono": true,
+      "body": [
+        "PORTA PRINCIPAL",
+        "RELÓGIO PRÓPRIO, ACERTADO PELA RÁDIO PADRÃO",
+        "",
+        "14/08 07:58   entrada   D. Sarmento",
+        "14/08 18:32   saída     D. Sarmento",
+        "14/08 19:05   saída     H. Prado",
+        "14/08 19:58   entrada   O. Reis",
+        "14/08 20:31   saída     O. Reis",
+        "14/08 22:10   entrada   O. Reis",
+        "14/08 22:25   saída     O. Reis"
+      ]
+    },
+    {
+      "id": "log-energia", "kind": "document", "folder": "Registros", "name": "energia.log", "modified": "15/08/2003 08:00", "mono": true,
+      "body": [
+        "NO-BREAK | EVENTOS",
+        "12/08   falta de energia, 38 min",
+        "12/08   bateria do relógio interno: FRACA",
+        "        confira a hora ao religar",
+        "13/08   normal",
+        "14/08   normal",
+        "15/08   normal"
+      ]
+    },
+    {
+      "id": "doc-rascunho", "kind": "document", "folder": "Registros/Recuperados", "name": "rascunhos_correio.txt", "modified": "14/08/2003 21:02",
+      "lockedNote": "Recuperação incompleta. O sistema precisa saber quem usava o computador naquela noite para remontar o arquivo.",
+      "body": [
+        "FRAGMENTOS SALVOS AUTOMATICAMENTE PELO CORREIO (hora deste computador)",
+        "20:52: “Prezados, comunico que a pesquisadora Helena decidiu se afastar...”",
+        "20:55: “Prezados, comunico que eu, Helena, decidi me afastar...”",
+        "20:59: “Prezados, comunico que decidi me afastar da estação por motivos pessoais...”",
+        "21:02: mensagem enviada."
+      ]
+    },
+    {
+      "id": "doc-memorando", "kind": "document", "folder": "Registros/Recuperados", "name": "memorando_2001.txt", "modified": "15/08/2003 10:12",
+      "lockedNote": "Arquivo de Davi Sarmento. Davi ainda não autorizou a leitura.",
+      "body": [
+        "MEMORANDO INTERNO | 03/12/2001",
+        "De: Otávio Reis. Para: Davi Sarmento.",
+        "Desligue o Posto Norte e registre “sensores queimados”. As leituras de chuva de lá estão atrasando a aprovação da Estrada do Mirante.",
+        "De agora em diante, os números da encosta norte serão estimados por mim.",
+        "Não comente com a equipe. Lembro que seu contrato é renovado todo ano."
+      ]
+    },
+    {
+      "id": "mail-despedida", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Otávio Reis; Marta Quintela", "subject": "Comunicado de afastamento", "date": "14/08/2003 21:02",
+      "body": [
+        "Prezados,",
+        "Comunico que decidi me afastar da estação por motivos pessoais. Estou deixando a região ainda esta noite.",
+        "Peço que não me procurem. O sinal que relatei era apenas interferência e os registros podem ser apagados.",
+        "Atenciosamente,",
+        "Helena Prado"
+      ]
+    },
+    {
+      "id": "mail-livia", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Lívia Prado", "subject": "sábado!!", "date": "13/08/2003 22:48",
+      "body": [
+        "Lili,",
+        "sábado de pé! Levo o doce, você leva a paciência com as minhas histórias de antena.",
+        "E não, não vou escrever “tchau” no fim. Você sabe a regra da mãe: despedida por escrito dá azar. Nesta família a gente assina e pronto.",
+        "H."
+      ]
+    },
+    {
+      "id": "mail-otavio-1", "kind": "email", "box": "entrada", "from": "Otávio Reis", "to": "Helena Prado", "subject": "Re: sinal de 11 minutos", "date": "14/08/2003 16:40",
+      "body": [
+        "Prezada Helena,",
+        "Já respondi que se trata de interferência. Peço que apague os registros desse sinal ainda hoje e se concentre no fechamento do boletim.",
+        "O relatório da Estrada do Mirante será assinado no sábado e não quero ruído até lá.",
+        "Atenciosamente,",
+        "Otávio Reis"
+      ]
+    },
+    {
+      "id": "mail-davi", "kind": "email", "box": "entrada", "from": "Davi Sarmento", "to": "Helena Prado", "subject": "esquece isso", "date": "14/08/2003 09:12",
+      "body": [
+        "Helena,",
+        "esquece esse sinal. Sério. Da última vez que alguém mexeu nessa história, sobrou para mim.",
+        "Não estou te ameaçando, estou te avisando.",
+        "Davi"
+      ]
+    },
+    {
+      "id": "mail-boletim", "kind": "email", "box": "entrada", "from": "Boletim da Serra", "to": "Helena Prado", "subject": "Boletim nº 214 publicado", "date": "14/08/2003 19:01",
+      "body": [
+        "O boletim oficial de chuvas desta semana já está na página da rede.",
+        "Responsável técnico: Otávio Reis.",
+        "Mensagem automática, não responda."
+      ]
+    },
+    {
+      "id": "mail-coral", "kind": "email", "box": "entrada", "from": "Coral da Vila", "to": "Lista de amigos", "subject": "Ensaio de quinta", "date": "12/08/2003 19:30",
+      "body": ["Pessoal, o ensaio desta quinta está mantido, mesmo com chuva. Tragam a partitura e um guarda-chuva para o maestro, que perdeu o terceiro do mês."]
+    },
+    {
+      "id": "mail-lixo", "kind": "email", "box": "lixeira", "from": "Papelaria Cume", "to": "Helena Prado", "subject": "Seus cadernos chegaram", "date": "06/08/2003 10:21",
+      "body": ["Os dois cadernos de capa dura e a caixa de lápis já podem ser retirados no balcão. Obrigado pela preferência."]
+    },
+    {
+      "id": "page-inicio", "kind": "page", "url": "rede://inicio", "title": "Página inicial da rede", "favorite": true,
+      "body": ["Rede interna da Serra do Vento.", "Aviso: o tempo volta a fechar na sexta à tarde. Evite as trilhas."],
+      "links": [
+        { "label": "Boletim oficial de chuvas", "to": "page-boletim" },
+        { "label": "Catálogo de postos", "to": "page-catalogo" },
+        { "label": "Página da Vila do Vale", "to": "page-vila" }
+      ]
+    },
+    {
+      "id": "page-boletim", "kind": "page", "url": "rede://boletim/214", "title": "Boletim de chuvas nº 214", "favorite": true, "mono": true,
+      "body": [
+        "ACUMULADO DE 72 HORAS ATÉ 14/08, 18H",
+        "",
+        "Posto Leste ........ 164 mm   (medido)",
+        "Posto Sul .......... 158 mm   (medido)",
+        "Encosta norte ......  41 mm   (estimado)",
+        "",
+        "Estrada do Mirante (encosta norte): OBRA LIBERADA",
+        "Responsável técnico: Otávio Reis"
+      ],
+      "links": [{ "label": "Voltar ao início", "to": "page-inicio" }]
+    },
+    {
+      "id": "page-catalogo", "kind": "page", "url": "rede://postos", "title": "Catálogo de postos", "mono": true,
+      "body": [
+        "POSTO   CÓDIGO   ENVIA A CADA   SITUAÇÃO",
+        "Leste    214     15 min         ativo",
+        "Sul      305     30 min         ativo",
+        "Norte    [removido do catálogo em 12/2001]",
+        "",
+        "Vila do Vale: estação de rádio, sem telemetria."
+      ],
+      "links": [{ "label": "Voltar ao início", "to": "page-inicio" }]
+    },
+    {
+      "id": "page-vila", "kind": "page", "url": "rede://vila", "title": "Vila do Vale",
+      "body": ["População: 812 pessoas e um maestro distraído.", "Festa do Pinhão adiada por causa da chuva. Nova data a combinar."],
+      "links": [
+        { "label": "Diário do rádio, por Marta Quintela", "to": "page-diario" },
+        { "label": "Horários do ônibus", "to": "page-onibus" },
+        { "label": "Voltar ao início", "to": "page-inicio" }
+      ]
+    },
+    {
+      "id": "page-diario", "kind": "page", "url": "rede://vila/radio", "title": "Diário do rádio, 14 de agosto",
+      "body": [
+        "Relógio conferido todo dia pela Rádio Padrão.",
+        "12h00: sinal de meio-dia, tudo certo.",
+        "19h42: estrondo longo vindo da encosta norte. Parece barranco descendo na trilha, perto da curva do Mirante.",
+        "19h50: aviso de trilha interditada a quem estiver na escuta.",
+        "21h00: chamei Helena. Sem resposta.",
+        "21h15, 21h30, 22h00: sem resposta."
+      ],
+      "links": [{ "label": "Voltar à Vila", "to": "page-vila" }]
+    },
+    {
+      "id": "page-onibus", "kind": "page", "url": "rede://vila/onibus", "title": "Horários do ônibus",
+      "body": ["Vila do Vale para a cidade: 6h10 e 13h40.", "Aviso de 14/08: estrada alagada. Nenhum ônibus sai da Vila desde as 13h40 de quinta."],
+      "links": [{ "label": "Voltar à Vila", "to": "page-vila" }]
+    }
+  ],
+  "evidence": [
+    { "id": "ev-hora-padrao", "source": "log-receptor", "title": "Registro do receptor", "text": "O receptor registrou o aviso de “meio-dia em ponto” às 12:47 pelo relógio deste computador. Mais tarde, às 21:09, alguém tentou apagar os registros do sinal C.", "tags": ["horário", "sinal"] },
+    { "id": "ev-relogio-parede", "source": "img-relogio", "title": "Relógio da parede", "text": "Na foto, o relógio acertado por rádio marca 9h10. O computador carimbou o arquivo às 09:57.", "tags": ["horário"] },
+    { "id": "ev-portaria", "source": "log-portaria", "title": "Registro da portaria", "text": "Davi saiu às 18:32. Helena saiu às 19:05 e não voltou. Otávio entrou às 19:58, saiu às 20:31 e voltou às 22:10. O relógio da porta é acertado por rádio.", "tags": ["horário", "Otávio", "Helena"] },
+    { "id": "ev-despedida", "source": "mail-despedida", "title": "E-mail de despedida", "text": "Enviado às 21:02 (hora do computador). Começa com “Prezados” e termina com “Atenciosamente, Helena Prado”.", "tags": ["despedida"] },
+    { "id": "ev-estilo", "source": "mail-livia", "title": "O jeito de Helena escrever", "text": "Para a irmã, Helena diz que nunca se despede por escrito. Ela assina só “H.”.", "tags": ["despedida", "Helena"] },
+    { "id": "ev-caderno", "source": "doc-caderno", "title": "Caderno de campo", "text": "O sinal tem quatro blocos (▲ ◆ ● ■), cada um com um comportamento diferente. O círculo é sempre 3-1-7.", "tags": ["sinal"] },
+    { "id": "ev-antena", "source": "doc-antena", "title": "Varredura da antena", "text": "Três sinais: A a 95°, B a 200° e C a 342°. O C se repete a cada 11 minutos e não está em lista nenhuma.", "tags": ["sinal"] },
+    { "id": "ev-mapa", "source": "doc-mapa", "title": "Mapa dos postos", "text": "Mostra a direção de cada posto a partir da estação. Uma trilha leva ao Posto Norte pela encosta.", "tags": ["sinal", "lugar"] },
+    { "id": "ev-telemetria", "source": "doc-telemetria", "title": "Sinal 317 decodificado", "text": "Telemetria real: 186 mm de chuva em 72 horas. Uma porta abriu às 20:44 de ontem e de novo às 08:06 de hoje.", "tags": ["sinal", "chuva", "lugar"] },
+    { "id": "ev-nota", "source": "doc-ultima-nota", "title": "Última nota de Helena", "text": "Salva às 19:43 (hora do computador). Ela ia “até onde o sinal nasce”, pela trilha, com comida para dois dias, e pretendia voltar antes de sábado.", "tags": ["Helena", "lugar"] },
+    { "id": "ev-diario", "source": "page-diario", "title": "Diário do rádio da Vila", "text": "Às 19h42, estrondo na encosta norte: parece barranco descendo na trilha. O relógio é conferido todo dia.", "tags": ["horário", "lugar"] },
+    { "id": "ev-boletim", "source": "page-boletim", "title": "Boletim oficial de chuvas", "text": "Encosta norte com 41 mm “estimados”, enquanto os outros postos mediram cerca de 160 mm. Obra liberada. Assinado por Otávio Reis.", "tags": ["chuva", "Otávio"] },
+    { "id": "ev-inventario", "source": "doc-radio", "title": "Rádio portátil ausente", "text": "O inventário mostra que Davi retirou o rádio portátil no dia 14.", "tags": ["rádio", "Davi"] },
+    { "id": "ev-ordem", "source": "doc-ordem", "title": "Ordem de serviço 088", "text": "Helena pediu que Davi levasse o rádio portátil para conserto. Os dois assinaram.", "tags": ["rádio", "Davi"] },
+    { "id": "ev-aviso", "source": "mail-davi", "title": "Aviso de Davi", "text": "Davi pediu que Helena esquecesse o sinal: “da última vez, sobrou para mim”.", "tags": ["Davi", "sinal"] },
+    { "id": "ev-ordem-apagar", "source": "mail-otavio-1", "title": "Ordem para apagar o sinal", "text": "Otávio mandou Helena apagar os registros antes da assinatura do relatório da Estrada do Mirante, no sábado.", "tags": ["Otávio", "sinal"] },
+    { "id": "ev-limites", "source": "doc-solo", "title": "Limites da encosta norte", "text": "Acima de 120 mm em 72 horas há risco de deslizamento: trilha fechada e obra proibida.", "tags": ["chuva", "lugar"] },
+    { "id": "ev-dep-davi", "source": "chat-davi-dep", "title": "Relato de Davi", "text": "“Saí antes das sete e a Helena ficou trabalhando.” Admite que levou o rádio portátil.", "tags": ["relato", "Davi"] },
+    { "id": "ev-dep-marta", "source": "chat-marta-dep", "title": "Relato de Marta", "text": "“Ouvi um estrondo forte vindo da encosta norte às 19h42.”", "tags": ["relato", "lugar"] },
+    { "id": "ev-dep-otavio", "source": "chat-otavio-dep", "title": "Relato de Otávio", "text": "“Só pisei na estação depois das dez da noite.” Diz que Helena ainda estava lá às 21h02.", "tags": ["relato", "Otávio"] },
+    { "id": "ev-rascunho", "source": "doc-rascunho", "title": "Rascunhos da despedida", "text": "O primeiro rascunho falava de Helena em terceira pessoa. Alguém foi corrigindo até parecer escrito por ela.", "tags": ["despedida"] },
+    { "id": "ev-memorando", "source": "doc-memorando", "title": "Memorando de 2001", "text": "Otávio mandou desligar o Posto Norte porque as leituras de chuva atrasavam a estrada. Passou a estimar os números pessoalmente.", "tags": ["Otávio", "chuva"] }
+  ],
+  "links": [
+    {
+      "id": "link-forjada", "title": "A despedida é falsa",
+      "text": "Quem escreveu a despedida não era Helena. O estilo, a assinatura e os registros daquela noite não combinam com ela.",
+      "pairs": [["ev-despedida", "ev-estilo"], ["ev-despedida", "ev-rascunho"], ["ev-despedida", "ev-portaria"], ["ev-estilo", "ev-rascunho"]]
+    },
+    {
+      "id": "link-fraude", "title": "A chuva que o boletim escondeu",
+      "text": "O número oficial da encosta norte não foi medido e é muito menor que o real. Com o valor verdadeiro, a obra teria de parar.",
+      "pairs": [["ev-boletim", "ev-telemetria"], ["ev-boletim", "ev-memorando"], ["ev-telemetria", "ev-memorando"], ["ev-telemetria", "ev-limites"]]
+    },
+    {
+      "id": "link-trilha", "title": "O caminho se fechou atrás dela",
+      "text": "Helena saiu às 19:05 pela trilha da encosta norte. Às 19:42 o barranco desceu. Se ela já tinha passado da curva, seguiu até o destino, mas ficou sem caminho de volta.",
+      "pairs": [["ev-nota", "ev-diario"], ["ev-portaria", "ev-diario"], ["ev-mapa", "ev-diario"], ["ev-diario", "ev-telemetria"], ["ev-nota", "ev-dep-marta"], ["ev-portaria", "ev-dep-marta"]]
+    },
+    {
+      "id": "link-davi", "title": "Davi não tinha o que esconder",
+      "text": "O rádio saiu a pedido da própria Helena. O medo de Davi vinha de outra pessoa, não de culpa.",
+      "pairs": [["ev-inventario", "ev-ordem"], ["ev-dep-davi", "ev-ordem"], ["ev-aviso", "ev-memorando"]]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "caderno", "title": "Caderno de campo",
+      "question": "O que cada símbolo do caderno de Helena representa no sinal?",
+      "requires": { "type": "evidence", "id": "ev-caderno" },
+      "requiresNote": "Você ainda não tem as anotações de Helena sobre o sinal.",
+      "rule": {
+        "type": "fields",
+        "fields": [
+          { "input": "select", "id": "triangulo", "label": "▲ Triângulo", "answer": "vento", "options": [{ "id": "chuva", "label": "Chuva acumulada" }, { "id": "codigo", "label": "Código de identificação" }, { "id": "temperatura", "label": "Temperatura" }, { "id": "vento", "label": "Velocidade do vento" }] },
+          { "input": "select", "id": "losango", "label": "◆ Losango", "answer": "temperatura", "options": [{ "id": "chuva", "label": "Chuva acumulada" }, { "id": "codigo", "label": "Código de identificação" }, { "id": "temperatura", "label": "Temperatura" }, { "id": "vento", "label": "Velocidade do vento" }] },
+          { "input": "select", "id": "circulo", "label": "● Círculo", "answer": "codigo", "options": [{ "id": "chuva", "label": "Chuva acumulada" }, { "id": "codigo", "label": "Código de identificação" }, { "id": "temperatura", "label": "Temperatura" }, { "id": "vento", "label": "Velocidade do vento" }] },
+          { "input": "select", "id": "quadrado", "label": "■ Quadrado", "answer": "chuva", "options": [{ "id": "chuva", "label": "Chuva acumulada" }, { "id": "codigo", "label": "Código de identificação" }, { "id": "temperatura", "label": "Temperatura" }, { "id": "vento", "label": "Velocidade do vento" }] }
+        ]
+      },
+      "wrongText": "Ainda não encaixa com todas as anotações da página.",
+      "hints": [
+        "Helena anotou o que acontecia do lado de fora sempre que cada símbolo mudava.",
+        "Uma medida que acompanha o sol é bem diferente de uma que só cresce quando “as telhas fazem barulho”.",
+        "Triângulo é vento. Círculo, que nunca muda, é código. Restam temperatura (sobe com o sol) e chuva (só acumula)."
+      ],
+      "reward": "O sinal é um boletim do tempo automático, assinado por uma origem de código 317. O arquivo decodificado foi liberado na pasta “Sinal”."
+    },
+    {
+      "id": "relogio", "title": "O relógio que mente",
+      "question": "A hora deste computador não bate com a hora certa. Qual é a diferença?",
+      "requires": { "type": "any", "of": [{ "type": "evidence", "id": "ev-hora-padrao" }, { "type": "evidence", "id": "ev-relogio-parede" }] },
+      "requiresNote": "Procure algo que mostre, ao mesmo tempo, a hora do computador e uma hora confiável.",
+      "rule": {
+        "type": "fields",
+        "fields": [
+          { "input": "number", "id": "minutos", "label": "Diferença em minutos", "answer": 47 },
+          { "input": "select", "id": "direcao", "label": "O computador está", "answer": "adiantado", "options": [{ "id": "adiantado", "label": "adiantado" }, { "id": "atrasado", "label": "atrasado" }] }
+        ]
+      },
+      "wrongText": "A conta não fecha com as pistas que você tem.",
+      "hints": [
+        "Este computador carimba arquivos e registros com a hora dele. Procure um relógio acertado por rádio que apareça ao lado de um desses carimbos.",
+        "O receptor ouviu “meio-dia em ponto” e carimbou outra hora. A foto da parede nova mostra a mesma diferença.",
+        "O meio-dia aconteceu às 12:47 deste computador. Ele está, portanto, 47 minutos à frente."
+      ],
+      "reward": "Tudo que este computador carimbou desde terça-feira aconteceu 47 minutos antes. A portaria e o diário de Marta usam a hora certa."
+    },
+    {
+      "id": "noite", "title": "A última noite",
+      "question": "Coloque os acontecimentos de 14 de agosto na ordem em que realmente ocorreram.",
+      "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "relogio" }, { "type": "evidence", "id": "ev-portaria" }, { "type": "evidence", "id": "ev-nota" }, { "type": "evidence", "id": "ev-despedida" }, { "type": "evidence", "id": "ev-diario" }] },
+      "requiresNote": "Você precisa saber em qual relógio confiar e ter registros da porta, da última nota, da despedida e do rádio da Vila.",
+      "rule": {
+        "type": "order",
+        "items": [
+          { "id": "despedida", "label": "O e-mail de despedida é enviado" },
+          { "id": "helena-sai", "label": "Helena sai da estação" },
+          { "id": "estrondo", "label": "Estrondo na encosta norte" },
+          { "id": "nota", "label": "Helena salva a última nota" },
+          { "id": "otavio-sai", "label": "Otávio sai da estação pela primeira vez" },
+          { "id": "otavio-entra", "label": "Otávio entra na estação pela primeira vez" },
+          { "id": "davi-sai", "label": "Davi sai da estação" }
+        ],
+        "answer": ["davi-sai", "nota", "helena-sai", "estrondo", "otavio-entra", "despedida", "otavio-sai"]
+      },
+      "wrongText": "Algum acontecimento está fora do lugar. Lembre-se: nem todos os horários vêm do mesmo relógio.",
+      "hints": [
+        "Só dois acontecimentos foram carimbados por este computador: a última nota e a despedida. Corrija esses dois.",
+        "19:43 menos 47 minutos dá 18:56. 21:02 menos 47 minutos dá 20:15.",
+        "Ordem: Davi sai (18:32), nota (18:56), Helena sai (19:05), estrondo (19:42), Otávio entra (19:58), despedida (20:15), Otávio sai (20:31)."
+      ],
+      "reward": "Quando a despedida foi enviada, às 20:15, Helena já tinha saído havia mais de uma hora. Só havia uma pessoa na estação."
+    },
+    {
+      "id": "relatos", "title": "Quem mentiu?",
+      "question": "Compare os três relatos com os registros confiáveis. Um deles não se sustenta.",
+      "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "noite" }, { "type": "evidence", "id": "ev-dep-davi" }, { "type": "evidence", "id": "ev-dep-marta" }, { "type": "evidence", "id": "ev-dep-otavio" }] },
+      "requiresNote": "Resolva a ordem da última noite e marque os três relatos: Davi, Marta e Otávio.",
+      "rule": {
+        "type": "fields",
+        "fields": [
+          { "input": "select", "id": "quem", "label": "Quem mentiu", "answer": "otavio", "options": [{ "id": "davi", "label": "Davi" }, { "id": "marta", "label": "Marta" }, { "id": "otavio", "label": "Otávio" }] },
+          { "input": "select", "id": "frase", "label": "A frase falsa", "answer": "dez", "options": [{ "id": "sete", "label": "“Saí antes das sete e a Helena ficou trabalhando”" }, { "id": "radio", "label": "“Levei o rádio portátil comigo”" }, { "id": "estrondo", "label": "“Ouvi um estrondo às 19h42”" }, { "id": "dez", "label": "“Só pisei na estação depois das dez da noite”" }] },
+          { "input": "select", "id": "prova", "label": "O registro que desmente", "answer": "portaria", "options": [{ "id": "diario", "label": "Diário do rádio da Vila" }, { "id": "portaria", "label": "Registro da portaria" }, { "id": "ordem", "label": "Ordem de serviço 088" }, { "id": "inventario", "label": "Inventário de agosto" }] }
+        ]
+      },
+      "wrongText": "Essa combinação não se sustenta. Confira frase por frase contra os registros.",
+      "hints": [
+        "Todos os três falam de horários. Veja quais deles a porta e o diário confirmam.",
+        "Davi saiu às 18:32, como disse. Marta anotou o estrondo na hora. Falta conferir a primeira visita de alguém.",
+        "Otávio disse que só chegou depois das dez, mas a portaria mostra uma entrada dele às 19:58."
+      ],
+      "reward": "Otávio estava na estação, sem mais ninguém, quando a despedida foi enviada. E escondeu isso. Davi resolveu falar: há arquivos liberados em “Registros/Recuperados”."
+    },
+    {
+      "id": "origem", "title": "A origem do sinal",
+      "question": "Associe cada sinal captado pela antena ao lugar de onde ele vem.",
+      "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "caderno" }, { "type": "evidence", "id": "ev-antena" }, { "type": "evidence", "id": "ev-mapa" }] },
+      "requiresNote": "Decifre o caderno e encontre a direção dos sinais e um mapa da região.",
+      "rule": {
+        "type": "fields",
+        "fields": [
+          { "input": "select", "id": "sinal-a", "label": "Sinal A (95°, a cada 15 min)", "answer": "leste", "options": [{ "id": "leste", "label": "Posto Leste" }, { "id": "norte", "label": "Posto Norte" }, { "id": "sul", "label": "Posto Sul" }, { "id": "vila", "label": "Vila do Vale" }] },
+          { "input": "select", "id": "sinal-b", "label": "Sinal B (200°, a cada 30 min)", "answer": "sul", "options": [{ "id": "leste", "label": "Posto Leste" }, { "id": "norte", "label": "Posto Norte" }, { "id": "sul", "label": "Posto Sul" }, { "id": "vila", "label": "Vila do Vale" }] },
+          { "input": "select", "id": "sinal-c", "label": "Sinal C (342°, a cada 11 min)", "answer": "norte", "options": [{ "id": "leste", "label": "Posto Leste" }, { "id": "norte", "label": "Posto Norte" }, { "id": "sul", "label": "Posto Sul" }, { "id": "vila", "label": "Vila do Vale" }] }
+        ]
+      },
+      "wrongText": "Alguma direção não combina com o mapa.",
+      "hints": [
+        "O azimute começa no norte (0°) e gira como um relógio: leste é 90°, sul é 180°, oeste é 270°.",
+        "O catálogo de postos, no navegador, confirma dois dos sinais pelo intervalo de envio.",
+        "95° é quase leste. 200° passa um pouco do sul. 342° é quase uma volta inteira: aponta para o Posto Norte."
+      ],
+      "reward": "O sinal de 11 minutos sai do Posto Norte, que oficialmente não funciona desde 2001. Marta tem algo a dizer."
+    }
+  ],
+  "events": [
+    { "id": "inicio", "when": { "type": "always" }, "effects": [{ "type": "notify", "text": "Marta Quintela enviou uma mensagem.", "item": "chat-marta-1" }] },
+    { "id": "sinal-decifrado", "when": { "type": "puzzle", "id": "caderno" }, "effects": [{ "type": "unlock", "item": "doc-telemetria" }, { "type": "notify", "text": "Arquivo liberado: sinal_317_decodificado.txt", "item": "doc-telemetria" }] },
+    { "id": "relogio-corrigido", "when": { "type": "puzzle", "id": "relogio" }, "effects": [{ "type": "unlock", "item": "chat-marta-relogio" }, { "type": "notify", "text": "Marta respondeu sobre o relógio.", "item": "chat-marta-relogio" }] },
+    { "id": "otavio-pressiona", "when": { "type": "puzzle", "id": "noite" }, "effects": [{ "type": "unlock", "item": "chat-otavio-pressao" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-pressao" }] },
+    { "id": "davi-fala", "when": { "type": "puzzle", "id": "relatos" }, "effects": [{ "type": "unlock", "item": "chat-davi-2" }, { "type": "unlock", "item": "doc-rascunho" }, { "type": "unlock", "item": "doc-memorando" }, { "type": "notify", "text": "Davi Sarmento decidiu falar.", "item": "chat-davi-2" }] },
+    { "id": "luz-na-encosta", "when": { "type": "puzzle", "id": "origem" }, "effects": [{ "type": "unlock", "item": "chat-marta-luz" }, { "type": "notify", "text": "Marta tem novidades sobre a encosta norte.", "item": "chat-marta-luz" }] }
+  ],
+  "theory": [
+    { "id": "onde", "label": "Onde está Helena?", "options": [{ "id": "partiu", "label": "Foi embora da região por vontade própria" }, { "id": "vila", "label": "Em segredo na Vila do Vale" }, { "id": "posto-norte", "label": "No Posto Norte, sem caminho de volta" }] },
+    { "id": "autoria", "label": "Quem escreveu o e-mail de despedida?", "options": [{ "id": "davi", "label": "Davi Sarmento" }, { "id": "helena", "label": "Helena Prado" }, { "id": "otavio", "label": "Otávio Reis" }] },
+    { "id": "sinal", "label": "O que era o sinal?", "options": [{ "id": "interferencia", "label": "Interferência sem importância" }, { "id": "posto-norte", "label": "Telemetria do Posto Norte" }, { "id": "trote", "label": "Um transmissor montado por Davi" }] },
+    { "id": "motivo", "label": "Por que alguém quis encerrar o assunto?", "options": [{ "id": "nenhum", "label": "Não há motivo oculto: Helena só estava cansada" }, { "id": "radio", "label": "Para encobrir o sumiço do rádio portátil" }, { "id": "chuva", "label": "Para esconder dados de chuva adulterados" }] }
+  ],
+  "endings": [
+    {
+      "id": "resolvido", "title": "Mistério resolvido", "verdict": "resolvido", "priority": 30,
+      "requires": { "type": "all", "of": [
+        { "type": "theory", "field": "onde", "option": "posto-norte" }, { "type": "theory", "field": "autoria", "option": "otavio" },
+        { "type": "theory", "field": "sinal", "option": "posto-norte" }, { "type": "theory", "field": "motivo", "option": "chuva" },
+        { "type": "puzzle", "id": "relatos" }, { "type": "puzzle", "id": "origem" },
+        { "type": "link", "id": "link-forjada" }, { "type": "link", "id": "link-fraude" }, { "type": "link", "id": "link-trilha" }
+      ] },
+      "text": [
+        "Marta lê a sua conclusão em voz alta no rádio, inteira, sem respirar. Em vinte minutos a equipe está subindo pela estrada do leite.",
+        "Às 13h50, a porta do Posto Norte se abre mais uma vez. Helena está com frio, com fome e com o registrador no colo.",
+        "O relatório da Estrada do Mirante não é assinado no sábado. Otávio Reis é afastado e a chuva da encosta norte volta a ser medida, não estimada.",
+        "À noite chega uma mensagem ao computador da estação: “Obrigada por escutar até o fim. O Barômetro manda lembranças. H.”"
+      ],
+      "because": [
+        { "evidence": "ev-telemetria", "text": "A porta do abrigo abriu às 20:44, cerca de uma hora e quarenta depois de Helena sair, e de novo nesta manhã. Havia alguém lá, e bem." },
+        { "evidence": "ev-diario", "text": "O barranco das 19h42 fechou a trilha atrás dela. Por isso não voltou." },
+        { "evidence": "ev-portaria", "text": "Só Otávio estava na estação às 20:15, hora real da despedida." },
+        { "evidence": "ev-estilo", "text": "Helena assina “H.” e nunca se despede por escrito." },
+        { "evidence": "ev-boletim", "text": "O boletim declarava 41 mm onde os sensores mediam mais de 170 mm. O sinal provava a fraude." }
+      ]
+    },
+    {
+      "id": "culpa-davi", "title": "A pessoa errada", "verdict": "equivocado", "priority": 20,
+      "requires": { "type": "any", "of": [{ "type": "theory", "field": "autoria", "option": "davi" }, { "type": "theory", "field": "sinal", "option": "trote" }, { "type": "theory", "field": "motivo", "option": "radio" }] },
+      "text": [
+        "Sua conclusão aponta para Davi. Otávio concorda depressa demais e se oferece para cuidar de tudo.",
+        "Davi perde o emprego no mesmo dia. Enquanto todos discutem o rádio portátil, a chuva volta a cair e ninguém sobe a encosta.",
+        "Na estação vazia, o receptor continua captando um sinal a cada 11 minutos."
+      ],
+      "because": [
+        { "evidence": "ev-portaria", "text": "Davi saiu às 18:32 e não voltou. Não estava lá quando a despedida foi enviada." },
+        { "evidence": "ev-ordem", "text": "O rádio foi levado para conserto a pedido da própria Helena." },
+        { "evidence": "ev-caderno", "text": "O sinal acompanha o vento, o sol e a chuva. Ninguém monta um trote assim." }
+      ]
+    },
+    {
+      "id": "partida", "title": "Caso encerrado cedo demais", "verdict": "equivocado", "priority": 10,
+      "requires": { "type": "any", "of": [{ "type": "theory", "field": "onde", "option": "partiu" }, { "type": "theory", "field": "autoria", "option": "helena" }, { "type": "theory", "field": "sinal", "option": "interferencia" }, { "type": "theory", "field": "motivo", "option": "nenhum" }] },
+      "text": [
+        "Você confirma a versão do e-mail: Helena se cansou e partiu. Otávio agradece a eficiência.",
+        "No sábado, o relatório da Estrada do Mirante é assinado. Lívia espera a irmã para o almoço até o fim da tarde.",
+        "Na estação vazia, o receptor continua captando um sinal a cada 11 minutos."
+      ],
+      "because": [
+        { "evidence": "ev-portaria", "text": "Helena saiu às 19:05. A despedida partiu deste computador depois disso, mesmo descontado o erro do relógio." },
+        { "evidence": "ev-nota", "text": "Ela levou comida para dois dias e escreveu que voltaria antes de sábado." },
+        { "evidence": "ev-caderno", "text": "Interferência não acompanha o vento, o sol e a chuva." }
+      ]
+    },
+    {
+      "id": "incompleto", "title": "Investigação incompleta", "verdict": "incompleto", "priority": 0,
+      "requires": { "type": "always" },
+      "text": [
+        "Marta lê a sua conclusão duas vezes. “Pode até ser isso”, ela diz, “mas não consigo tirar uma equipe da cama com um talvez.”",
+        "Há respostas em branco, erradas ou sem prova que as sustente. O caso continua aberto e o computador, ligado."
+      ],
+      "because": []
+    }
+  ]
+}

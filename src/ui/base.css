@@ -1,0 +1,47 @@
+:root {
+  --graphite-900: #1d2022;
+  --graphite-800: #282c2f;
+  --graphite-700: #363b3f;
+  --graphite-600: #4a5055;
+  --face: #cdcec9;
+  --face-light: #dedfda;
+  --edge-light: #f6f6f2;
+  --edge-dark: #83878a;
+  --paper: #f5f4ef;
+  --ink: #202325;
+  --ink-soft: #50565a;
+  --amber: #e2ab43;
+  --amber-ink: #7c4a00;
+  --amber-wash: #f3e3bd;
+  --good: #23603a;
+  --bad: #9a2c1c;
+  --sans: 'IBM Plex Sans', Tahoma, Verdana, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+  --bevel: inset 1px 1px 0 var(--edge-light), inset -1px -1px 0 var(--edge-dark);
+  --sunken: inset 1px 1px 0 var(--edge-dark), inset -1px -1px 0 var(--edge-light);
+  --quick: 140ms ease-out;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: calc(16px * var(--text-scale, 1)); color-scheme: light; }
+html, body, #root { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--graphite-700); color: var(--ink); font: 400 0.9375rem/1.5 var(--sans); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid #0b5fa8; outline-offset: 1px; box-shadow: 0 0 0 4px #fff; }
+[hidden] { display: none !important; }
+
+.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: round; }
+.icon .f { fill: currentColor; fill-opacity: 0.16; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+[data-reduce-motion='true'] *, [data-reduce-motion='true'] *::before, [data-reduce-motion='true'] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}

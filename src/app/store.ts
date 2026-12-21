@@ -1,0 +1,163 @@
+import { create } from 'zustand'
+import { loadCase } from '../cases'
+import { useDesktop, type AppId } from '../desktop/store'
+import { createProgress, reduce } from '../engine/engine'
+import { SettingsSchema, type Action, type Item, type Outcome, type Progress, type Settings } from '../engine/schema'
+import { dbDelete, dbGet, dbSet } from '../persistence/db'
+import { defaultSettings, makeSave, parseImport, parseSave, type LoadResult } from '../persistence/save'
+import { tr } from '../ui/i18n'
+import { play } from '../ui/sound'
+
+export const gameCase = loadCase()
+
+export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; item?: string | undefined }
+
+interface GameState {
+  phase: 'carregando' | 'menu' | 'jogando'
+  progress: Progress
+  hasSave: boolean
+  settings: Settings
+  /** Aviso persistente sobre saves e armazenamento. */
+  notice: string | null
+  toasts: Toast[]
+  /** Respostas em edição, para não perder o que foi digitado ao trocar de aba. */
+  drafts: Record<string, Record<string, string>>
+  orders: Record<string, string[]>
+  boot: () => Promise<void>
+  newGame: () => void
+  resumeGame: () => void
+  toMenu: () => void
+  dispatch: (action: Action) => Outcome[]
+  setSettings: (patch: Partial<Settings>) => void
+  importSave: (text: string) => LoadResult
+  exportSave: () => string
+  toast: (text: string, tone?: Toast['tone'], item?: string) => void
+  dismissToast: (id: number) => void
+  dismissNotice: () => void
+}
+
+const saveErrors: Record<'corrupt' | 'newer' | 'other-case', string> = {
+  corrupt: 'O progresso salvo está danificado e não pôde ser lido. Guardamos uma cópia neste navegador. Você pode começar um novo caso ou importar um arquivo de progresso.',
+  newer: 'O progresso salvo é de uma versão mais nova do jogo. Atualize a página ou comece um novo caso.',
+  'other-case': 'O progresso salvo é de outra versão deste caso e não pode ser usado aqui.',
+}
+export const saveErrorText = (reason: keyof typeof saveErrors) => tr(saveErrors[reason])
+
+const appByKind: Record<Item['kind'], AppId> = { document: 'arquivos', image: 'arquivos', email: 'correio', chat: 'mensagens', page: 'navegador' }
+
+export function openItem(id: string): void {
+  const item = gameCase.items.find((i) => i.id === id)
+  if (item) useDesktop.getState().open(appByKind[item.kind], id)
+}
+
+let toastId = 0
+let writes: Promise<unknown> = Promise.resolve()
+
+export const useGame = create<GameState>()((set, get) => {
+  /** Gravações em fila: a última sempre vence. */
+  const persist = (job: () => Promise<void>) => {
+    writes = writes.then(job).catch(() => {
+      set({ notice: tr('Não foi possível salvar neste navegador. Continue jogando, mas exporte o progresso em Configurações antes de fechar a página.') })
+    })
+  }
+  const saveNow = () => {
+    const save = makeSave(get().progress, get().settings)
+    set({ hasSave: true })
+    persist(() => dbSet('save', save))
+  }
+
+  const announce = (outcomes: Outcome[]) => {
+    const { toast } = get()
+    for (const o of outcomes) {
+      if (o.type === 'evidence-collected') {
+        play('pista')
+        for (const id of o.ids) toast(tr('Pista guardada: {t}', { t: gameCase.evidence.find((e) => e.id === id)?.title ?? id }), 'bom')
+      } else if (o.type === 'nothing-here') toast(tr('Você relê com calma. Nada aqui parece explicar o caso.'))
+      else if (o.type === 'link-found') { play('relacao'); toast(tr('Relação descoberta: {t}', { t: gameCase.links.find((l) => l.id === o.id)?.title ?? '' }), 'bom') }
+      else if (o.type === 'link-known') toast(tr('Você já descobriu essa relação.'))
+      else if (o.type === 'link-none') { play('errado'); toast(tr('Essas duas pistas, juntas, não dizem nada novo.')) }
+      else if (o.type === 'puzzle-solved') play('certo')
+      else if (o.type === 'puzzle-wrong') play('errado')
+      else if (o.type === 'event-fired') {
+        for (const fx of gameCase.events.find((e) => e.id === o.id)?.effects ?? []) {
+          if (fx.type === 'notify') { play('aviso'); toast(fx.text, 'info', fx.item) }
+        }
+      }
+    }
+  }
+
+  const enter = (progress: Progress) => {
+    useDesktop.getState().reset()
+    set({ progress, phase: 'jogando', toasts: [], drafts: {}, orders: {} })
+  }
+
+  return {
+    phase: 'carregando', progress: createProgress(gameCase), hasSave: false, settings: defaultSettings,
+    notice: null, toasts: [], drafts: {}, orders: {},
+
+    boot: async () => {
+      try {
+        const settings = SettingsSchema.safeParse(await dbGet('settings'))
+        if (settings.success) set({ settings: settings.data })
+        const raw = await dbGet('save')
+        if (raw !== undefined) {
+          const loaded = parseSave(raw, gameCase)
+          if (loaded.ok) set({ progress: loaded.save.progress, hasSave: true })
+          else {
+            set({ notice: saveErrorText(loaded.reason) })
+            await dbSet('save-danificado', raw)
+            // Um save de versão mais nova continua no lugar: outra versão do jogo ainda pode lê-lo.
+            if (loaded.reason === 'corrupt') await dbDelete('save')
+          }
+        }
+      } catch {
+        set({ notice: tr('Este navegador não permite salvar dados (talvez por navegação privada). Dá para jogar, mas o progresso só fica guardado se você exportar em Configurações.') })
+      }
+      set({ phase: 'menu' })
+    },
+
+    newGame: () => {
+      enter(createProgress(gameCase))
+      saveNow()
+      openItem(gameCase.openingItem)
+    },
+    resumeGame: () => { enter(get().progress) },
+    toMenu: () => { set({ phase: 'menu', toasts: [] }) },
+
+    dispatch: (action) => {
+      const { progress } = get()
+      const { state, outcomes } = reduce(gameCase, progress, action)
+      if (state !== progress) {
+        set({ progress: state })
+        saveNow()
+      }
+      announce(outcomes)
+      return outcomes
+    },
+
+    setSettings: (patch) => {
+      const settings = { ...get().settings, ...patch }
+      set({ settings })
+      persist(() => dbSet('settings', settings))
+    },
+
+    importSave: (text) => {
+      const loaded = parseImport(text, gameCase)
+      if (loaded.ok) {
+        get().setSettings(loaded.save.settings)
+        enter(loaded.save.progress)
+        saveNow()
+      }
+      return loaded
+    },
+    exportSave: () => JSON.stringify(makeSave(get().progress, get().settings), null, 2),
+
+    toast: (text, tone = 'info', item) => {
+      const id = ++toastId
+      set((s) => ({ toasts: [...s.toasts, { id, text, tone, item }].slice(-3) }))
+      setTimeout(() => { get().dismissToast(id) }, item ? 12000 : 6000)
+    },
+    dismissToast: (id) => { set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })) },
+    dismissNotice: () => { set({ notice: null }) },
+  }
+})

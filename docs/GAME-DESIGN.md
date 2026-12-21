@@ -1,0 +1,55 @@
+# Design do jogo
+
+> **Contém a solução completa do caso.**
+
+## Ciclo
+
+Ler → marcar pistas → relacionar pares → resolver enigmas → conclusão → desfecho → voltar, se quiser. Marcar item irrelevante não pune. Enigmas dizem quantas respostas estão certas e têm três dicas, a última quase direta.
+
+## O que aconteceu em 14/08/2003 (hora real)
+
+| Hora | Fato | Fonte |
+|---|---|---|
+| 18:32 | Davi sai com o rádio portátil, a pedido de Helena | portaria, ordem 088 |
+| 18:56 | Helena salva a última nota (carimbo 19:43) | arquivo |
+| 19:05 | Helena sai pela trilha | portaria |
+| 19:42 | Barranco fecha a trilha atrás dela | diário de Marta |
+| 19:58 | Otávio entra na estação | portaria |
+| 20:15 | Otávio envia a falsa despedida (carimbo 21:02) | correio |
+| 20:22 | Otávio tenta apagar o sinal (carimbo 21:09) | receptor |
+| 20:31 | Otávio sai | portaria |
+| 20:44 | Helena abre a porta do Posto Norte | telemetria |
+
+O computador está 47 minutos adiantado desde a queda de energia de 12/08. Portaria, diário e Posto Norte usam hora certa por rádio.
+
+**Motivo:** em 2001 Otávio mandou desligar o Posto Norte, cujas leituras de chuva impediam a Estrada do Mirante. O painel solar manteve o posto vivo e a antena nova de Helena voltou a captá-lo.
+
+## Dependências
+
+```mermaid
+flowchart TD
+  R[O relógio que mente] --> N[A última noite] --> Q[Quem mentiu?]
+  C[Caderno de campo] --> O[A origem do sinal]
+  C --> T([telemetria 317])
+  Q --> M([rascunhos e memorando])
+  Q --> F{Resolvido}
+  O --> F
+  L[3 relações: despedida, chuva, trilha] --> F
+  T --> L
+```
+
+## Desfechos, por prioridade
+
+1. **Mistério resolvido:** quatro respostas certas, "Quem mentiu?", "A origem do sinal" e as relações da despedida, da chuva e da trilha.
+2. **A pessoa errada:** qualquer resposta que culpe Davi.
+3. **Caso encerrado cedo demais:** qualquer resposta que aceite a versão da despedida.
+4. **Investigação incompleta:** todo o resto, inclusive acertar sem provas.
+
+Desfechos equivocados citam só pistas já coletadas, para não entregar o que falta.
+
+## A observar em playtest
+
+- Duração real. A meta de 20 a 40 minutos **não foi medida com pessoas**. O caso tem cerca de 1.900 palavras em 41 itens, então quem resolve rápido pode terminar antes de 20.
+- As opções da conclusão ficam visíveis desde o início e podem sugerir a resposta.
+- Se jogadores percebem que podem relacionar pistas sem ajuda.
+- Se a pista do relógio é encontrada sem dica.

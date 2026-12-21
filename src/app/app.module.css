@@ -1,0 +1,33 @@
+.menu { position: relative; display: grid; height: 100dvh; overflow: auto; background: var(--graphite-800); color: #eeeeea; }
+.menu > svg { color: #3a4045; }
+.start { position: relative; align-self: end; display: grid; gap: 1.6rem; width: min(38rem, 100%); padding: clamp(1.5rem, 6vw, 5rem); }
+.start h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.02em; }
+.start h1 small { display: block; margin-bottom: 0.7rem; color: var(--amber); font: 400 1rem/1.2 var(--mono); letter-spacing: 0; }
+.start > p { font-size: 1.125rem; color: #d3d5d0; }
+.options { display: grid; justify-items: start; gap: 0.5rem; }
+.options button { min-width: 15rem; min-height: 2.9rem; justify-content: flex-start; padding: 0 1rem; font-size: 1.0625rem; }
+.options .big { border-color: var(--amber); }
+.sub { position: relative; place-self: center; width: min(38rem, 100%); padding: 1rem; }
+.sheet { max-height: 86dvh; overflow: auto; border: 1px solid var(--graphite-900); background: var(--paper); color: var(--ink); box-shadow: 0 14px 40px #0007; }
+.sheet > header { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.9rem; background: var(--graphite-700); color: #fff; }
+.sheet h2 { font-size: 1rem; }
+.intro { display: grid; gap: 1rem; padding: 1.3rem 1.4rem; font-size: 1.0625rem; }
+.intro div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.ending { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; background: var(--graphite-900); color: #ecece7; }
+.ending[open] { animation: fade 500ms ease-out; }
+@keyframes fade { from { opacity: 0; } }
+.report { display: grid; gap: 1.5rem; width: min(44rem, 100%); margin: auto; padding: clamp(1.5rem, 7vh, 5rem) 1.4rem; }
+.report h2 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.1; }
+.report h2 small { display: block; margin-bottom: 0.5rem; color: var(--amber); font: 400 0.9375rem/1.2 var(--mono); }
+.report h3 { margin-bottom: 0.6rem; font-size: 1rem; color: var(--amber); }
+.story { display: grid; gap: 0.9rem; font-size: 1.125rem; line-height: 1.6; }
+.why { display: grid; gap: 0.7rem; }
+.why li { padding-left: 0.9rem; border-left: 3px solid #596065; }
+.why small { display: block; color: #b9bdb8; font-size: 0.8125rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 1rem; padding: 1rem 0; border-block: 1px solid #4b5155; }
+.stats dt { color: #b9bdb8; font-size: 0.8125rem; }
+.stats dd { font: 1.375rem/1.3 var(--mono); }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.row button { color: var(--ink); }
+.row button:first-child { color: #fff; border-color: var(--amber); }

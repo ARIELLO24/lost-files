@@ -1,0 +1,51 @@
+import 'fake-indexeddb/auto'
+import { expect, test } from 'vitest'
+import { loadCase } from '../cases'
+import { createProgress } from '../engine/engine'
+import { exploreAll } from '../engine/validate'
+import { dbDelete, dbGet, dbSet } from '../persistence/db'
+import { defaultSettings, makeSave, MAX_IMPORT_BYTES, migrate, parseImport, parseSave } from '../persistence/save'
+
+const c = loadCase()
+const save = makeSave(exploreAll(c), defaultSettings)
+const reason = (raw: unknown) => { const r = parseSave(raw, c); return r.ok ? 'ok' : r.reason }
+
+test('exportar e importar devolve o mesmo progresso', () => {
+  expect(parseImport(JSON.stringify(save), c)).toEqual({ ok: true, save })
+})
+
+test('saves inválidos são recusados com o motivo', () => {
+  expect(reason(null)).toBe('corrupt')
+  expect(reason('texto')).toBe('corrupt')
+  expect(reason({ ...save, extra: 1 })).toBe('corrupt')
+  expect(reason({ ...save, version: 99 })).toBe('newer')
+  expect(reason({ ...save, progress: { ...save.progress, caseVersion: 9 } })).toBe('other-case')
+  expect(reason({ ...save, progress: { ...save.progress, evidence: ['ev-inventada'] } })).toBe('corrupt')
+  expect(reason({ ...save, progress: { ...save.progress, evidence: ['ev-mapa', 'ev-mapa'] } })).toBe('corrupt')
+  expect(reason({ ...save, progress: { ...save.progress, theory: { onde: 'lua' } } })).toBe('corrupt')
+  expect(reason({ ...save, progress: { ...save.progress, ending: 'final-secreto' } })).toBe('corrupt')
+  expect(reason({ ...save, settings: { ...save.settings, textScale: 50 } })).toBe('corrupt')
+})
+
+test('importação recusa texto que não é JSON e arquivo grande demais', () => {
+  expect(parseImport('{', c).ok).toBe(false)
+  expect(parseImport(JSON.stringify(save) + ' '.repeat(MAX_IMPORT_BYTES), c).ok).toBe(false)
+})
+
+test('migrações rodam em sequência até a versão atual', () => {
+  const steps = { 1: (o: Record<string, unknown>) => ({ ...o, a: 1 }), 2: (o: Record<string, unknown>) => ({ ...o, b: o.a }) }
+  expect(migrate({ version: 1 }, steps, 3)).toEqual({ version: 3, a: 1, b: 1 })
+  expect(migrate({ version: 0 }, steps, 3)).toEqual({ version: 0 })
+  expect(migrate(null, steps, 3)).toBeNull()
+})
+
+test('IndexedDB grava, lê, substitui e apaga', async () => {
+  expect(await dbGet('save')).toBeUndefined()
+  await dbSet('save', save)
+  expect(parseSave(await dbGet('save'), c).ok).toBe(true)
+  await dbSet('save', makeSave(createProgress(c), defaultSettings))
+  const loaded = parseSave(await dbGet('save'), c)
+  expect(loaded.ok && loaded.save.progress.evidence).toEqual([])
+  await dbDelete('save')
+  expect(await dbGet('save')).toBeUndefined()
+})

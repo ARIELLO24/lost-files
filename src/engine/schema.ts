@@ -1,0 +1,167 @@
+import { z } from 'zod'
+
+// Sem geração de código em tempo de execução: compatível com uma CSP sem 'unsafe-eval'.
+z.config({ jitless: true })
+
+/** Contratos de dados. Os casos são JSON puro: nenhum código vem do conteúdo. */
+
+const Id = z.string().regex(/^[a-z0-9-]+$/, 'IDs usam minúsculas, números e hífen')
+
+/** Condições sem negação: o progresso só cresce, então nada que foi liberado volta a fechar. */
+export type Condition =
+  | { type: 'always' }
+  | { type: 'evidence'; id: string }
+  | { type: 'puzzle'; id: string }
+  | { type: 'link'; id: string }
+  | { type: 'theory'; field: string; option: string }
+  | { type: 'all'; of: Condition[] }
+  | { type: 'any'; of: Condition[] }
+
+export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
+  z.discriminatedUnion('type', [
+    z.strictObject({ type: z.literal('always') }),
+    z.strictObject({ type: z.literal('evidence'), id: Id }),
+    z.strictObject({ type: z.literal('puzzle'), id: Id }),
+    z.strictObject({ type: z.literal('link'), id: Id }),
+    z.strictObject({ type: z.literal('theory'), field: Id, option: Id }),
+    z.strictObject({ type: z.literal('all'), of: z.array(ConditionSchema).min(1) }),
+    z.strictObject({ type: z.literal('any'), of: z.array(ConditionSchema).min(1) }),
+  ]),
+)
+
+const Body = z.array(z.string())
+const itemBase = {
+  id: Id,
+  /** Se presente, o item aparece trancado (com este aviso) antes de ser liberado; senão, fica oculto. */
+  lockedNote: z.string().optional(),
+}
+
+export const ItemSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ ...itemBase, kind: z.literal('document'), folder: z.string(), name: z.string(), modified: z.string(), mono: z.boolean().default(false), body: Body }),
+  z.strictObject({ ...itemBase, kind: z.literal('image'), folder: z.string(), name: z.string(), modified: z.string(), asset: Id, alt: z.string().min(20), body: Body }),
+  z.strictObject({ ...itemBase, kind: z.literal('email'), box: z.enum(['entrada', 'enviados', 'lixeira']), from: z.string(), to: z.string(), subject: z.string(), date: z.string(), body: Body, attachments: z.array(Id).default([]) }),
+  z.strictObject({ ...itemBase, kind: z.literal('chat'), contact: Id, messages: z.array(z.strictObject({ from: z.enum(['contato', 'voce']), time: z.string(), text: z.string() })).min(1) }),
+  z.strictObject({ ...itemBase, kind: z.literal('page'), url: z.string(), title: z.string(), favorite: z.boolean().default(false), mono: z.boolean().default(false), body: Body, links: z.array(z.strictObject({ label: z.string(), to: Id })).default([]) }),
+])
+
+export const EvidenceSchema = z.strictObject({ id: Id, source: Id, title: z.string(), text: z.string(), tags: z.array(z.string()) })
+
+export const LinkSchema = z.strictObject({ id: Id, title: z.string(), text: z.string(), pairs: z.array(z.tuple([Id, Id])).min(1) })
+
+const Option = z.strictObject({ id: Id, label: z.string() })
+
+export const PuzzleRuleSchema = z.discriminatedUnion('type', [
+  z.strictObject({
+    type: z.literal('fields'),
+    fields: z.array(z.discriminatedUnion('input', [
+      z.strictObject({ input: z.literal('select'), id: Id, label: z.string(), options: z.array(Option).min(2), answer: Id }),
+      z.strictObject({ input: z.literal('number'), id: Id, label: z.string(), answer: z.number().int() }),
+    ])).min(1),
+  }),
+  z.strictObject({ type: z.literal('order'), items: z.array(Option).min(3), answer: z.array(Id) }),
+])
+
+export const PuzzleSchema = z.strictObject({
+  id: Id,
+  title: z.string(),
+  question: z.string(),
+  requires: ConditionSchema,
+  requiresNote: z.string(),
+  rule: PuzzleRuleSchema,
+  wrongText: z.string(),
+  hints: z.array(z.string()).length(3),
+  reward: z.string(),
+})
+
+export const EffectSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('unlock'), item: Id }),
+  z.strictObject({ type: z.literal('notify'), text: z.string(), item: Id.optional() }),
+])
+
+export const NarrativeEventSchema = z.strictObject({ id: Id, when: ConditionSchema, effects: z.array(EffectSchema).min(1) })
+
+export const EndingSchema = z.strictObject({
+  id: Id,
+  title: z.string(),
+  verdict: z.enum(['incompleto', 'equivocado', 'resolvido']),
+  priority: z.number().int(),
+  requires: ConditionSchema,
+  text: Body,
+  because: z.array(z.strictObject({ evidence: Id, text: z.string() })),
+})
+
+export const CaseManifestSchema = z.strictObject({
+  id: Id,
+  version: z.number().int().positive(),
+  title: z.string(),
+  tagline: z.string(),
+  intro: Body,
+  clock: z.strictObject({ date: z.string(), start: z.string().regex(/^\d\d:\d\d$/), minutesPerStep: z.number().int().positive() }),
+  openingItem: Id,
+  characters: z.array(z.strictObject({ id: Id, name: z.string(), role: z.string() })),
+  items: z.array(ItemSchema),
+  evidence: z.array(EvidenceSchema),
+  links: z.array(LinkSchema),
+  puzzles: z.array(PuzzleSchema),
+  events: z.array(NarrativeEventSchema),
+  theory: z.array(z.strictObject({ id: Id, label: z.string(), options: z.array(Option).min(2) })),
+  endings: z.array(EndingSchema).min(3),
+})
+
+export type CaseManifest = z.infer<typeof CaseManifestSchema>
+export type Item = z.infer<typeof ItemSchema>
+export type ItemOf<K extends Item['kind']> = Extract<Item, { kind: K }>
+export type Evidence = z.infer<typeof EvidenceSchema>
+export type Link = z.infer<typeof LinkSchema>
+export type Puzzle = z.infer<typeof PuzzleSchema>
+export type Ending = z.infer<typeof EndingSchema>
+
+export const ProgressSchema = z.strictObject({
+  caseId: Id,
+  caseVersion: z.number().int().positive(),
+  evidence: z.array(Id),
+  puzzles: z.array(Id),
+  links: z.array(Id),
+  events: z.array(Id),
+  read: z.array(Id),
+  hints: z.record(Id, z.number().int().min(0).max(3)),
+  theory: z.record(Id, Id),
+  ending: Id.nullable(),
+  endingsSeen: z.array(Id),
+})
+export type Progress = z.infer<typeof ProgressSchema>
+
+export const SettingsSchema = z.strictObject({
+  effectsVolume: z.number().min(0).max(1),
+  ambientVolume: z.number().min(0).max(1),
+  textScale: z.number().min(0.9).max(1.5),
+  reduceMotion: z.boolean(),
+  locale: z.enum(['pt-BR']),
+})
+export type Settings = z.infer<typeof SettingsSchema>
+
+export type Answer = { type: 'fields'; values: Record<string, string> } | { type: 'order'; order: string[] }
+
+export type Action =
+  | { type: 'read'; item: string }
+  | { type: 'collect'; item: string }
+  | { type: 'link'; a: string; b: string }
+  | { type: 'solve'; puzzle: string; answer: Answer }
+  | { type: 'hint'; puzzle: string }
+  | { type: 'theorize'; field: string; option: string | null }
+  | { type: 'conclude' }
+  | { type: 'resume' }
+
+export type Outcome =
+  | { type: 'evidence-collected'; ids: string[] }
+  | { type: 'nothing-here' }
+  | { type: 'already-collected' }
+  | { type: 'link-found'; id: string }
+  | { type: 'link-known'; id: string }
+  | { type: 'link-none' }
+  | { type: 'puzzle-solved'; id: string }
+  | { type: 'puzzle-wrong'; id: string; correct: number; total: number }
+  | { type: 'hint-shown'; id: string }
+  | { type: 'event-fired'; id: string }
+  | { type: 'ending'; id: string }
+  | { type: 'rejected'; reason: 'unavailable' | 'requirements' | 'invalid' }

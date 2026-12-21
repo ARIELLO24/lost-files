@@ -1,0 +1,211 @@
+import { expect, test } from '@playwright/test'
+import { app, conclude, launch, markFiles, newGame, playToTheEnd, solveFields, truth } from './helpers'
+
+test.beforeEach(({ page }) => {
+  page.on('pageerror', (e) => { throw e })
+  page.on('console', (m) => { if (m.type() === 'error') throw new Error(m.text()) })
+})
+
+test('caso completo pela interface: mistério resolvido', async ({ page }) => {
+  test.setTimeout(90_000)
+  const dialog = await playToTheEnd(page)
+  await expect(dialog.getByRole('heading', { name: 'Mistério resolvido' })).toBeVisible()
+  await expect(dialog).toContainText('Havia alguém lá, e bem.')
+  await dialog.getByRole('button', { name: 'Voltar ao computador' }).click()
+  await expect(dialog).toBeHidden()
+})
+
+test('enigma resolvido libera arquivo e sobrevive ao recarregar', async ({ page }) => {
+  await newGame(page)
+  const files = await launch(page, 'Arquivos', 'arquivos')
+  await files.getByRole('button', { name: /sinal_317/ }).click()
+  await expect(files).toContainText('Bloco codificado')
+  await markFiles(page, ['caderno_de_campo'])
+  await solveFields(page, 'Caderno de campo', { Triângulo: 'Velocidade do vento', Losango: 'Temperatura', Círculo: 'Código de identificação', Quadrado: 'Chuva acumulada' })
+  await expect(page.getByRole('status')).toContainText('Arquivo liberado')
+
+  await page.reload()
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  const again = await launch(page, 'Arquivos', 'arquivos')
+  await again.getByRole('button', { name: /sinal_317/ }).click()
+  await expect(again).toContainText('TELEMETRIA AUTOMÁTICA')
+  const panel = await launch(page, 'Painel', 'painel')
+  await expect(panel).toContainText('1 de 22 pistas')
+})
+
+test('resposta errada dá retorno e dicas aparecem aos poucos', async ({ page }) => {
+  await newGame(page)
+  await markFiles(page, ['receptor.log'])
+  const panel = await launch(page, 'Painel', 'painel')
+  await panel.getByRole('tab', { name: 'Enigmas' }).click()
+  await panel.getByRole('button', { name: 'O relógio que mente' }).click()
+  await panel.getByRole('button', { name: 'Conferir' }).click()
+  await expect(panel.getByRole('alert')).toContainText('Preencha todos')
+  await panel.getByLabel('Diferença em minutos').fill('40')
+  await panel.getByLabel('O computador está').selectOption('adiantado')
+  await panel.getByRole('button', { name: 'Conferir' }).click()
+  await expect(panel.getByRole('alert')).toContainText('1 de 2')
+  await panel.getByRole('button', { name: 'Pedir uma dica' }).click()
+  await expect(panel.locator('section ol li')).toHaveCount(1)
+})
+
+for (const [title, options] of [
+  ['Investigação incompleta', truth],
+  ['Caso encerrado cedo demais', ['Foi embora da região por vontade própria', 'Helena Prado', 'Interferência sem importância', 'Não há motivo oculto']],
+  ['A pessoa errada', ['Em segredo na Vila do Vale', 'Davi Sarmento', 'Um transmissor montado por Davi', 'Para encobrir o sumiço do rádio portátil']],
+] as const) {
+  test(`desfecho: ${title}`, async ({ page }) => {
+    await newGame(page)
+    const dialog = await conclude(page, [...options])
+    await expect(dialog.getByRole('heading', { name: title })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect(app(page, 'painel')).toBeVisible()
+  })
+}
+
+test('janelas: arrastar, teclado, minimizar, maximizar, alternar e fechar', async ({ page }) => {
+  await newGame(page)
+  const chat = app(page, 'mensagens')
+  const title = chat.getByRole('heading', { name: 'Mensagens', exact: true })
+  await expect(title).toBeFocused()
+  const box = async () => (await chat.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+  await page.waitForTimeout(250)
+
+  const a = await box()
+  await title.hover()
+  await page.mouse.down()
+  await page.mouse.move(a.x + 500, a.y + 60, { steps: 5 })
+  await page.mouse.up()
+  const b = await box()
+  expect(b.x).not.toBe(a.x)
+
+  await title.focus()
+  await page.keyboard.press('ArrowLeft')
+  expect((await box()).x).toBe(b.x - 24)
+  await page.keyboard.press('Shift+ArrowLeft')
+  expect((await box()).width).toBe(b.width - 24)
+
+  await chat.getByRole('button', { name: 'Maximizar' }).click()
+  expect((await box()).width).toBe(1366)
+  await chat.getByRole('button', { name: 'Restaurar' }).click()
+
+  const mail = await launch(page, 'Correio', 'correio')
+  await expect(mail.getByRole('heading', { name: 'Correio', exact: true })).toBeFocused()
+  await page.keyboard.press('F6')
+  await expect(title).toBeFocused()
+
+  await chat.getByRole('button', { name: 'Minimizar' }).click()
+  await expect(chat).toBeHidden()
+  await page.getByRole('navigation', { name: 'Barra de tarefas' }).getByRole('button', { name: /Mensagens/ }).click()
+  await expect(chat).toBeVisible()
+  await chat.getByRole('button', { name: 'Fechar' }).click()
+  await mail.getByRole('button', { name: 'Fechar' }).click()
+  await expect(page.getByRole('button', { name: 'Órbita' })).toBeFocused()
+})
+
+test('só com o teclado: do menu até guardar uma pista', async ({ page }) => {
+  await page.goto('./')
+  const tabTo = async (name: RegExp) => {
+    for (let i = 0; i < 60; i++) {
+      await page.keyboard.press('Tab')
+      const label = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent ?? '')
+      if (name.test(label)) return
+    }
+    throw new Error(`Não alcançado por Tab: ${name}`)
+  }
+  await expect(page.getByRole('button', { name: 'Novo caso' })).toBeVisible()
+  await tabTo(/^Novo caso/)
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: 'Conectar ao computador' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(app(page, 'mensagens').getByRole('heading', { name: 'Mensagens', exact: true })).toBeFocused()
+  await tabTo(/^Marcar como pista/)
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('status')).toContainText('Pista guardada: Relato de Marta')
+})
+
+test('terminal e navegador ficam dentro do jogo', async ({ page }) => {
+  const outside: string[] = []
+  page.on('request', (r) => { if (!r.url().startsWith('http://localhost:4173') && !/^(blob|data):/.test(r.url())) outside.push(r.url()) })
+  await newGame(page)
+  const term = await launch(page, 'Terminal', 'terminal')
+  const input = term.getByRole('textbox')
+  await input.fill('marcar portaria')
+  await input.press('Enter')
+  await expect(page.getByRole('status')).toContainText('Registro da portaria')
+  await input.fill('ping exemplo')
+  await input.press('Enter')
+  await expect(term.getByRole('log')).toContainText('Comando desconhecido')
+
+  const web = await launch(page, 'Navegador', 'navegador')
+  await web.getByLabel('Endereço').fill('https://exemplo.com')
+  await web.getByLabel('Endereço').press('Enter')
+  await expect(web).toContainText('Página não encontrada')
+  await web.getByRole('button', { name: 'Página anterior' }).click()
+  await expect(web.getByRole('heading', { name: 'Página inicial da rede' })).toBeVisible()
+  await web.getByRole('button', { name: 'Próxima página' }).click()
+  await expect(web).toContainText('Página não encontrada')
+  expect(outside).toEqual([])
+})
+
+test('a área de trabalho não rola quando o foco vai para um item escondido', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 560 })
+  await newGame(page)
+  await launch(page, 'Arquivos', 'arquivos')
+  await launch(page, 'Correio', 'correio')
+  await launch(page, 'Painel', 'painel')
+  await app(page, 'arquivos').getByRole('button', { name: 'memorando_2001' }).focus()
+  const y = await page.getByRole('navigation', { name: 'Barra de tarefas' }).evaluate((e) => e.getBoundingClientRect().bottom)
+  expect(y).toBe(560)
+})
+
+test('exportar, reiniciar e importar o progresso', async ({ page }) => {
+  await newGame(page)
+  await markFiles(page, ['portaria.log'])
+  const cfg = await launch(page, 'Configurações', 'config')
+  const download = page.waitForEvent('download')
+  await cfg.getByRole('button', { name: 'Exportar progresso' }).click()
+  const path = await (await download).path()
+  await cfg.getByRole('button', { name: 'Reiniciar caso' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Apagar e reiniciar' }).click()
+  await expect(await launch(page, 'Painel', 'painel')).toContainText('Nenhuma pista ainda')
+
+  const cfg2 = await launch(page, 'Configurações', 'config')
+  await cfg2.getByLabel('Arquivo de progresso').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"version":1}') })
+  await page.getByRole('dialog').getByRole('button', { name: 'Substituir' }).click()
+  await expect(cfg2.getByRole('alert')).toContainText('não é um progresso válido')
+  await cfg2.getByLabel('Arquivo de progresso').setInputFiles(path)
+  await page.getByRole('dialog').getByRole('button', { name: 'Substituir' }).click()
+  await expect(await launch(page, 'Painel', 'painel')).toContainText('1 de 22 pistas')
+})
+
+test('save danificado: avisa e permite começar de novo', async ({ page }) => {
+  await newGame(page)
+  await markFiles(page, ['portaria.log'])
+  await page.evaluate(() => new Promise<void>((done, fail) => {
+    const open = indexedDB.open('lost-files')
+    open.onsuccess = () => {
+      const tx = open.result.transaction('kv', 'readwrite')
+      tx.objectStore('kv').put({ version: 1, lixo: true }, 'save')
+      tx.oncomplete = () => { done() }
+      tx.onerror = () => { fail(new Error('tx')) }
+    }
+  }))
+  await page.reload()
+  await expect(page.getByRole('alert')).toContainText('danificado')
+  await expect(page.getByRole('button', { name: 'Continuar' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Novo caso' }).click()
+  await page.getByRole('button', { name: 'Conectar ao computador' }).click()
+  await expect(app(page, 'mensagens')).toBeVisible()
+})
+
+test('sem armazenamento, avisa e continua jogável', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(window, 'indexedDB', { value: undefined }) })
+  await page.goto('./')
+  await expect(page.getByRole('alert')).toContainText('não permite salvar')
+  await page.getByRole('button', { name: 'Entendi' }).click()
+  await page.getByRole('button', { name: 'Novo caso' }).click()
+  await page.getByRole('button', { name: 'Conectar ao computador' }).click()
+  await expect(app(page, 'mensagens')).toBeVisible()
+})
