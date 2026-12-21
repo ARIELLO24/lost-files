@@ -16,11 +16,12 @@
 - [x] Tela de falha no lugar da tela vazia
 - [x] Firefox, WebKit e iPhone emulado: avisos em faixa própria no celular, sem zoom involuntário em campos
 - [x] Estudo de caso para o portfólio (`CASE-STUDY.md`)
+- [x] Clique do mouse: som ao apertar e ao soltar, no volume de "Efeitos"; toque e teclado não tocam
 
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`)
-- [ ] Ouvir e ajustar os sons
+- [ ] Ouvir e ajustar os sons, inclusive o clique do mouse
 - [ ] Testar em celular físico, Safari real e leitor de tela
 - [x] Commit inicial
 - [x] Publicação no GitHub Pages: https://ariello24.github.io/lost-files/
