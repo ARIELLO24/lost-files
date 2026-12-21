@@ -30,7 +30,7 @@ test('enigma resolvido libera arquivo e sobrevive ao recarregar', async ({ page 
   await again.getByRole('button', { name: /sinal_317/ }).click()
   await expect(again).toContainText('TELEMETRIA AUTOMÁTICA')
   const panel = await launch(page, 'Painel', 'painel')
-  await expect(panel).toContainText('1 de 22 pistas')
+  await expect(panel).toContainText('1 de 27 pistas')
 })
 
 test('resposta errada dá retorno e dicas aparecem aos poucos', async ({ page }) => {
@@ -177,7 +177,7 @@ test('exportar, reiniciar e importar o progresso', async ({ page }) => {
   await expect(cfg2.getByRole('alert')).toContainText('não é um progresso válido')
   await cfg2.getByLabel('Arquivo de progresso').setInputFiles(path)
   await page.getByRole('dialog').getByRole('button', { name: 'Substituir' }).click()
-  await expect(await launch(page, 'Painel', 'painel')).toContainText('1 de 22 pistas')
+  await expect(await launch(page, 'Painel', 'painel')).toContainText('1 de 27 pistas')
 })
 
 test('save danificado: avisa e permite começar de novo', async ({ page }) => {

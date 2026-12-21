@@ -27,6 +27,15 @@ test('saves inválidos são recusados com o motivo', () => {
   expect(reason({ ...save, settings: { ...save.settings, textScale: 50 } })).toBe('corrupt')
 })
 
+test('save anterior ao enigma "A caminhada" continua válido e alcança o conteúdo novo', () => {
+  const added = ['ev-bilhete', 'ev-trilha', 'ev-chave', 'ev-obra', 'ev-estrada-leite', 'link-chegada', 'link-pagamento', 'caminhada', 'sete-minutos']
+  const keep = (l: string[]) => l.filter((id) => !added.includes(id))
+  const p = save.progress
+  const old = { ...save, progress: { ...p, evidence: keep(p.evidence), links: keep(p.links), puzzles: keep(p.puzzles), events: keep(p.events), ending: 'resolvido', endingsSeen: ['resolvido'] } }
+  const loaded = parseSave(old, c)
+  expect(loaded.ok && exploreAll(c, loaded.save.progress).puzzles).toContain('caminhada')
+})
+
 test('importação recusa texto que não é JSON e arquivo grande demais', () => {
   expect(parseImport('{', c).ok).toBe(false)
   expect(parseImport(JSON.stringify(save) + ' '.repeat(MAX_IMPORT_BYTES), c).ok).toBe(false)

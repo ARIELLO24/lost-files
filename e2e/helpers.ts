@@ -47,7 +47,7 @@ export async function markMails(page: Page, subjects: string[]) {
 
 export async function markStatements(page: Page) {
   const win = await launch(page, 'Mensagens', 'mensagens')
-  for (const who of ['Davi Sarmento', 'Marta Quintela', 'Otávio Reis']) {
+  for (const who of ['Davi Sarmento', 'Marta Quintela', 'Otávio Reis', 'Lívia Prado']) {
     await backIfNarrow(win)
     await win.getByRole('button', { name: who }).click()
     await mark(win)
@@ -121,7 +121,7 @@ export const truth = ['No Posto Norte, sem caminho de volta', 'Otávio Reis', 'T
 
 export async function playToTheEnd(page: Page) {
   await newGame(page)
-  await markFiles(page, ['caderno_de_campo', 'varredura_antena', 'mapa_dos_postos', 'ultima_nota', 'receptor.log', 'portaria.log'])
+  await markFiles(page, ['caderno_de_campo', 'varredura_antena', 'mapa_dos_postos', 'ultima_nota', 'receptor.log', 'portaria.log', 'guia_da_trilha'])
   await markMails(page, ['Comunicado de afastamento', 'sábado!!'])
   await markPages(page)
   await markStatements(page)
@@ -131,6 +131,7 @@ export async function playToTheEnd(page: Page) {
   await solveFields(page, 'Quem mentiu?', { 'Quem mentiu': 'Otávio', 'A frase falsa': '“Só pisei na estação depois das dez da noite”', 'O registro que desmente': 'Registro da portaria' })
   await solveFields(page, 'A origem do sinal', { 'Sinal A': 'Posto Leste', 'Sinal B': 'Posto Sul', 'Sinal C': 'Posto Norte' })
   await markFiles(page, ['sinal_317_decodificado'])
+  await solveFields(page, 'A caminhada', { 'Minutos da estação': '30', 'Quando o barranco desceu': 'já tinha passado da curva', 'Hora prevista': '20:44' })
   await relate(page, 'E-mail de despedida', 'O jeito de Helena escrever', 'A despedida é falsa')
   await relate(page, 'Boletim oficial de chuvas', 'Sinal 317 decodificado', 'A chuva que o boletim escondeu')
   await relate(page, 'Última nota de Helena', 'Diário do rádio da Vila', 'O caminho se fechou atrás dela')

@@ -21,7 +21,7 @@
 
 ## Resultado registrado
 
-21/12/2026, Windows 11, Node 22.17, `npm run check` concluído sem erros: lint e tipos limpos, 50 testes do Vitest, 19 do Playwright (o de capturas só roda sob demanda). Build: 132 KB de JS e 6 KB de CSS com gzip. `npm audit`: 0 vulnerabilidades.
+21/12/2026, Windows 11, Node 22.17, `npm run check` concluído sem erros: lint e tipos limpos, 52 testes do Vitest, 19 do Playwright (o de capturas só roda sob demanda). Build: 134 KB de JS e 6 KB de CSS com gzip. `npm audit`: 0 vulnerabilidades.
 
 ## Não testado
 

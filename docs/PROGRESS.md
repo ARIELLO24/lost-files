@@ -6,9 +6,11 @@
 
 - [x] Fase 1: fundação, tokens visuais, área de trabalho e janelas
 - [x] Fase 2: enigma completo, do arquivo ao save
-- [x] Fase 3: caso completo, 7 aplicativos, 5 enigmas, 4 relações, 4 desfechos
+- [x] Fase 3: caso completo, 7 aplicativos, 6 enigmas, 6 relações, 4 desfechos
 - [x] Fase 4: sons, celular, acessibilidade, ajustes visuais
 - [x] Fase 5: testes, build, documentação e capturas
+
+- [x] Ampliação do caso: +5 pistas, +2 relações, +1 enigma ("A caminhada"), Lívia como contato
 
 ## Pendente
 

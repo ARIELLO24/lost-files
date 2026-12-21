@@ -34,6 +34,15 @@ test('os horários do caso fecham com o erro de 47 minutos e o ciclo de 11 minut
   for (const t of [...post, ...heard]) expect(Math.abs(t - (post[0] ?? 0)) % 11).toBe(0)
 })
 
+test('a caminhada de Helena fecha com a portaria, o estrondo e a porta do abrigo', () => {
+  const guide = c.items.find((i) => i.id === 'doc-trilha')
+  const legs = guide?.kind === 'document' ? guide.body.flatMap((l) => { const m = /: (\d+) minutos/.exec(l); return m ? [Number(m[1]) * 1.5] : [] }) : []
+  expect(legs).toEqual([30, 30, 39])
+  const left = 19 * 60 + 5
+  expect(left + 30).toBeLessThan(19 * 60 + 42)
+  expect(left + legs.reduce((a, b) => a + b, 0)).toBe(20 * 60 + 44)
+})
+
 test('nenhuma ordem de jogo trava: 200 partidas aleatórias chegam ao mesmo lugar', () => {
   const end = exploreAll(c)
   let seed = 7

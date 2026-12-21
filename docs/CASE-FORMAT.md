@@ -2,7 +2,7 @@
 
 Um caso é um JSON em `src/cases/<id>/case.json`, validado ao iniciar por `parseCase`. A fonte da verdade é `src/engine/schema.ts`. Campos desconhecidos são recusados e nenhum código é aceito.
 
-IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados: saves os citam. Mudou regra ou ID? Aumente `version`; saves antigos serão recusados com aviso.
+IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados: saves os citam. Só acrescentou conteúdo? Mantenha `version`: saves antigos continuam valendo. Mudou ou removeu regra ou ID? Aumente; saves antigos serão recusados com aviso.
 
 ## Partes
 

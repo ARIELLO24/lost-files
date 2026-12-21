@@ -14,6 +14,7 @@
     { "id": "helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
     { "id": "marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale" },
     { "id": "davi", "name": "Davi Sarmento", "role": "Técnico de manutenção" },
+    { "id": "livia", "name": "Lívia Prado", "role": "Irmã de Helena" },
     { "id": "otavio", "name": "Otávio Reis", "role": "Coordenador da estação" }
   ],
   "items": [
@@ -47,6 +48,22 @@
         { "from": "contato", "time": "09:51", "text": "Prezado(a), segue meu relato. Passei o dia na Vila, em reunião. Só pisei na estação depois das dez da noite, preocupado, e encontrei tudo apagado." },
         { "from": "contato", "time": "09:52", "text": "Às 21h02 recebi o e-mail de Helena, enviado do computador da estação. Portanto, às 21h02 ela ainda estava aí e saiu por conta própria depois disso." },
         { "from": "contato", "time": "09:54", "text": "Lamento muito, mas é uma decisão pessoal. Sugiro também averiguar o sumiço do rádio portátil, que estava com o Davi. Atenciosamente, Otávio Reis." }
+      ]
+    },
+    {
+      "id": "chat-livia-dep", "kind": "chat", "contact": "livia",
+      "messages": [
+        { "from": "contato", "time": "10:07", "text": "Oi. Sou a irmã da Helena. A Marta disse que eu podia escrever aqui." },
+        { "from": "contato", "time": "10:08", "text": "Ontem à noite o Davi passou na minha porta, a caminho de casa, e deixou um bilhete dela. Diz assim: “Guarda meu lugar no sábado. Levo o doce, uma prova e uma história boa. H.”" },
+        { "from": "contato", "time": "10:09", "text": "Quem vai embora para sempre não manda guardar lugar no almoço." }
+      ]
+    },
+    {
+      "id": "chat-marta-trilha", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "voce", "time": "hoje", "text": "Helena passou pela curva sete minutos antes do barranco. A conta da caminhada fecha com a hora em que a porta do abrigo abriu." },
+        { "from": "contato", "time": "hoje", "text": "Sete minutos! Então ela está do lado de lá, inteira. E o abrigo tem fogareiro e cobertor, se ninguém mexeu." },
+        { "from": "contato", "time": "hoje", "text": "Vou deixar a equipe de sobreaviso. Mas ainda preciso contar a eles a história toda, com provas." }
       ]
     },
     {
@@ -207,6 +224,30 @@
       ]
     },
     {
+      "id": "doc-trilha", "kind": "document", "folder": "Meus Documentos/Estação", "name": "guia_da_trilha.txt", "modified": "09/04/2003 16:22",
+      "body": [
+        "GUIA DA TRILHA DA ENCOSTA NORTE",
+        "Tempos de caminhada com sol e chão seco:",
+        "Da estação à curva do Mirante: 20 minutos.",
+        "Da curva à pinguela: 20 minutos.",
+        "Da pinguela ao abrigo, no alto: 26 minutos.",
+        "À noite ou com chuva, some metade do tempo em cada trecho. Vale para todo mundo, até para quem jura que conhece o caminho de olhos fechados (Helena, isso é com você)."
+      ]
+    },
+    {
+      "id": "doc-chaves", "kind": "document", "folder": "Meus Documentos/Estação", "name": "quadro_de_chaves.txt", "modified": "14/08/2003 19:47", "mono": true,
+      "body": [
+        "QUADRO DE CHAVES | ANOTE O QUE LEVAR",
+        "",
+        "Gerador ........... no quadro",
+        "Depósito .......... no quadro",
+        "Caminhonete ....... com O. Reis",
+        "Chave 317 ......... H. Prado, 14/08",
+        "   etiqueta: “antiga, não jogar fora”",
+        "Cadeado da horta .. sumiu (de novo)"
+      ]
+    },
+    {
       "id": "doc-cardapio", "kind": "document", "folder": "Pessoal", "name": "cardapio_da_semana.txt", "modified": "11/08/2003 08:15",
       "body": [
         "Segunda: sopa. Terça: sopa de novo. Quarta: macarrão. Quinta: sanduíche.",
@@ -354,6 +395,16 @@
       ]
     },
     {
+      "id": "mail-anselmo", "kind": "email", "box": "entrada", "from": "Anselmo Teles", "to": "Helena Prado", "subject": "o leite de quinta", "date": "13/08/2003 07:35",
+      "body": [
+        "Dona Helena,",
+        "a estrada do leite está puro barro, mas o trator passa. Ela sobe por trás do morro e sai pertinho do abrigo velho, longe da trilha.",
+        "Se a senhora precisar subir carga, é só chamar no rádio da Marta.",
+        "Deixei dois litros na porta. O gato já viu.",
+        "Anselmo"
+      ]
+    },
+    {
       "id": "mail-coral", "kind": "email", "box": "entrada", "from": "Coral da Vila", "to": "Lista de amigos", "subject": "Ensaio de quinta", "date": "12/08/2003 19:30",
       "body": ["Pessoal, o ensaio desta quinta está mantido, mesmo com chuva. Tragam a partitura e um guarda-chuva para o maestro, que perdeu o terceiro do mês."]
     },
@@ -367,7 +418,8 @@
       "links": [
         { "label": "Boletim oficial de chuvas", "to": "page-boletim" },
         { "label": "Catálogo de postos", "to": "page-catalogo" },
-        { "label": "Página da Vila do Vale", "to": "page-vila" }
+        { "label": "Página da Vila do Vale", "to": "page-vila" },
+        { "label": "Obras: Estrada do Mirante", "to": "page-obra" }
       ]
     },
     {
@@ -381,6 +433,16 @@
         "",
         "Estrada do Mirante (encosta norte): OBRA LIBERADA",
         "Responsável técnico: Otávio Reis"
+      ],
+      "links": [{ "label": "Voltar ao início", "to": "page-inicio" }]
+    },
+    {
+      "id": "page-obra", "kind": "page", "url": "rede://obras/mirante", "title": "Estrada do Mirante: andamento da obra",
+      "body": [
+        "Trecho atual: encosta norte, perto da curva do Mirante.",
+        "Condição para continuar: relatório de chuvas favorável, com assinatura marcada para sábado, 16/08.",
+        "Consultoria técnica: Otávio Reis. O pagamento final da consultoria sai no ato da assinatura.",
+        "Se a chuva passar do limite de segurança, o contrato é cancelado sem pagamento."
       ],
       "links": [{ "label": "Voltar ao início", "to": "page-inicio" }]
     },
@@ -444,6 +506,11 @@
     { "id": "ev-dep-davi", "source": "chat-davi-dep", "title": "Relato de Davi", "text": "“Saí antes das sete e a Helena ficou trabalhando.” Admite que levou o rádio portátil.", "tags": ["relato", "Davi"] },
     { "id": "ev-dep-marta", "source": "chat-marta-dep", "title": "Relato de Marta", "text": "“Ouvi um estrondo forte vindo da encosta norte às 19h42.”", "tags": ["relato", "lugar"] },
     { "id": "ev-dep-otavio", "source": "chat-otavio-dep", "title": "Relato de Otávio", "text": "“Só pisei na estação depois das dez da noite.” Diz que Helena ainda estava lá às 21h02.", "tags": ["relato", "Otávio"] },
+    { "id": "ev-bilhete", "source": "chat-livia-dep", "title": "Bilhete para Lívia", "text": "Na mesma noite, Davi entregou a Lívia um bilhete de Helena: “Guarda meu lugar no sábado. Levo o doce, uma prova e uma história boa. H.”", "tags": ["relato", "Helena", "despedida"] },
+    { "id": "ev-trilha", "source": "doc-trilha", "title": "Guia da trilha", "text": "Com sol: 20 minutos até a curva do Mirante, mais 20 até a pinguela, mais 26 até o abrigo. À noite ou com chuva, some metade do tempo em cada trecho.", "tags": ["lugar", "horário"] },
+    { "id": "ev-chave", "source": "doc-chaves", "title": "Chave 317", "text": "Helena levou no dia 14 uma chave antiga, com o número 317.", "tags": ["Helena", "lugar"] },
+    { "id": "ev-obra", "source": "page-obra", "title": "Contrato da Estrada do Mirante", "text": "Otávio Reis é consultor da obra e recebe na assinatura de sábado. Se a chuva passar do limite, perde o contrato e o pagamento.", "tags": ["Otávio", "chuva"] },
+    { "id": "ev-estrada-leite", "source": "mail-anselmo", "title": "Estrada do leite", "text": "Existe outro caminho até o abrigo velho, por trás do morro, longe da trilha. O trator passa.", "tags": ["lugar"] },
     { "id": "ev-rascunho", "source": "doc-rascunho", "title": "Rascunhos da despedida", "text": "O primeiro rascunho falava de Helena em terceira pessoa. Alguém foi corrigindo até parecer escrito por ela.", "tags": ["despedida"] },
     { "id": "ev-memorando", "source": "doc-memorando", "title": "Memorando de 2001", "text": "Otávio mandou desligar o Posto Norte porque as leituras de chuva atrasavam a estrada. Passou a estimar os números pessoalmente.", "tags": ["Otávio", "chuva"] }
   ],
@@ -451,7 +518,7 @@
     {
       "id": "link-forjada", "title": "A despedida é falsa",
       "text": "Quem escreveu a despedida não era Helena. O estilo, a assinatura e os registros daquela noite não combinam com ela.",
-      "pairs": [["ev-despedida", "ev-estilo"], ["ev-despedida", "ev-rascunho"], ["ev-despedida", "ev-portaria"], ["ev-estilo", "ev-rascunho"]]
+      "pairs": [["ev-despedida", "ev-estilo"], ["ev-despedida", "ev-rascunho"], ["ev-despedida", "ev-portaria"], ["ev-estilo", "ev-rascunho"], ["ev-despedida", "ev-bilhete"]]
     },
     {
       "id": "link-fraude", "title": "A chuva que o boletim escondeu",
@@ -462,6 +529,16 @@
       "id": "link-trilha", "title": "O caminho se fechou atrás dela",
       "text": "Helena saiu às 19:05 pela trilha da encosta norte. Às 19:42 o barranco desceu. Se ela já tinha passado da curva, seguiu até o destino, mas ficou sem caminho de volta.",
       "pairs": [["ev-nota", "ev-diario"], ["ev-portaria", "ev-diario"], ["ev-mapa", "ev-diario"], ["ev-diario", "ev-telemetria"], ["ev-nota", "ev-dep-marta"], ["ev-portaria", "ev-dep-marta"]]
+    },
+    {
+      "id": "link-chegada", "title": "Quem abriu a porta 317",
+      "text": "O sinal 317 vem de um abrigo com porta, e Helena saiu com a chave 317 na mochila. A porta abriu naquela noite e de novo pela manhã: ela chegou.",
+      "pairs": [["ev-chave", "ev-telemetria"]]
+    },
+    {
+      "id": "link-pagamento", "title": "O preço de uma assinatura",
+      "text": "Otávio só receberia se o relatório de sábado fosse favorável. Um sinal medindo a chuva de verdade custaria o contrato.",
+      "pairs": [["ev-obra", "ev-ordem-apagar"], ["ev-obra", "ev-boletim"], ["ev-obra", "ev-memorando"], ["ev-obra", "ev-telemetria"], ["ev-obra", "ev-limites"]]
     },
     {
       "id": "link-davi", "title": "Davi não tinha o que esconder",
@@ -579,6 +656,27 @@
         "95° é quase leste. 200° passa um pouco do sul. 342° é quase uma volta inteira: aponta para o Posto Norte."
       ],
       "reward": "O sinal de 11 minutos sai do Posto Norte, que oficialmente não funciona desde 2001. Marta tem algo a dizer."
+    },
+    {
+      "id": "caminhada", "title": "A caminhada",
+      "question": "Helena saiu à noite, com chuva, pela trilha. Refaça o percurso dela, minuto a minuto.",
+      "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "caderno" }, { "type": "evidence", "id": "ev-portaria" }, { "type": "evidence", "id": "ev-diario" }, { "type": "evidence", "id": "ev-trilha" }, { "type": "evidence", "id": "ev-telemetria" }] },
+      "requiresNote": "Você precisa da hora em que ela saiu, da hora do estrondo, dos tempos da trilha e do sinal decodificado.",
+      "rule": {
+        "type": "fields",
+        "fields": [
+          { "input": "number", "id": "ate-curva", "label": "Minutos da estação até a curva do Mirante", "answer": 30 },
+          { "input": "select", "id": "barranco", "label": "Quando o barranco desceu, ela", "answer": "depois", "options": [{ "id": "antes", "label": "ainda não tinha chegado à curva" }, { "id": "depois", "label": "já tinha passado da curva" }, { "id": "estacao", "label": "ainda estava na estação" }] },
+          { "input": "select", "id": "chegada", "label": "Hora prevista de chegada ao abrigo", "answer": "h2044", "options": [{ "id": "h2011", "label": "20:11" }, { "id": "h2033", "label": "20:33" }, { "id": "h2044", "label": "20:44" }, { "id": "h2131", "label": "21:31" }] }
+        ]
+      },
+      "wrongText": "Os tempos não fecham com o guia da trilha e os registros.",
+      "hints": [
+        "Os tempos do guia valem para sol e chão seco. Leia a última linha dele antes de fazer a conta.",
+        "Até a curva são 20 minutos mais a metade. Compare a hora em que ela passou por lá com o estrondo das 19:42.",
+        "Curva: 30 minutos, às 19:35, antes do estrondo. Percurso todo: 66 minutos mais 33, ou seja, 99. Saindo às 19:05, ela chega às 20:44."
+      ],
+      "reward": "Helena passou pela curva às 19:35, sete minutos antes do barranco. Chegaria ao abrigo às 20:44, a mesma hora em que o sinal 317 registrou a porta aberta. Marta precisa saber disso."
     }
   ],
   "events": [
@@ -587,7 +685,8 @@
     { "id": "relogio-corrigido", "when": { "type": "puzzle", "id": "relogio" }, "effects": [{ "type": "unlock", "item": "chat-marta-relogio" }, { "type": "notify", "text": "Marta respondeu sobre o relógio.", "item": "chat-marta-relogio" }] },
     { "id": "otavio-pressiona", "when": { "type": "puzzle", "id": "noite" }, "effects": [{ "type": "unlock", "item": "chat-otavio-pressao" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-pressao" }] },
     { "id": "davi-fala", "when": { "type": "puzzle", "id": "relatos" }, "effects": [{ "type": "unlock", "item": "chat-davi-2" }, { "type": "unlock", "item": "doc-rascunho" }, { "type": "unlock", "item": "doc-memorando" }, { "type": "notify", "text": "Davi Sarmento decidiu falar.", "item": "chat-davi-2" }] },
-    { "id": "luz-na-encosta", "when": { "type": "puzzle", "id": "origem" }, "effects": [{ "type": "unlock", "item": "chat-marta-luz" }, { "type": "notify", "text": "Marta tem novidades sobre a encosta norte.", "item": "chat-marta-luz" }] }
+    { "id": "luz-na-encosta", "when": { "type": "puzzle", "id": "origem" }, "effects": [{ "type": "unlock", "item": "chat-marta-luz" }, { "type": "notify", "text": "Marta tem novidades sobre a encosta norte.", "item": "chat-marta-luz" }] },
+    { "id": "sete-minutos", "when": { "type": "puzzle", "id": "caminhada" }, "effects": [{ "type": "unlock", "item": "chat-marta-trilha" }, { "type": "notify", "text": "Marta respondeu sobre a trilha.", "item": "chat-marta-trilha" }] }
   ],
   "theory": [
     { "id": "onde", "label": "Onde está Helena?", "options": [{ "id": "partiu", "label": "Foi embora da região por vontade própria" }, { "id": "vila", "label": "Em segredo na Vila do Vale" }, { "id": "posto-norte", "label": "No Posto Norte, sem caminho de volta" }] },
@@ -601,7 +700,7 @@
       "requires": { "type": "all", "of": [
         { "type": "theory", "field": "onde", "option": "posto-norte" }, { "type": "theory", "field": "autoria", "option": "otavio" },
         { "type": "theory", "field": "sinal", "option": "posto-norte" }, { "type": "theory", "field": "motivo", "option": "chuva" },
-        { "type": "puzzle", "id": "relatos" }, { "type": "puzzle", "id": "origem" },
+        { "type": "puzzle", "id": "relatos" }, { "type": "puzzle", "id": "origem" }, { "type": "puzzle", "id": "caminhada" },
         { "type": "link", "id": "link-forjada" }, { "type": "link", "id": "link-fraude" }, { "type": "link", "id": "link-trilha" }
       ] },
       "text": [
@@ -613,6 +712,7 @@
       "because": [
         { "evidence": "ev-telemetria", "text": "A porta do abrigo abriu às 20:44, cerca de uma hora e quarenta depois de Helena sair, e de novo nesta manhã. Havia alguém lá, e bem." },
         { "evidence": "ev-diario", "text": "O barranco das 19h42 fechou a trilha atrás dela. Por isso não voltou." },
+        { "evidence": "ev-trilha", "text": "Pelo ritmo da trilha à noite, ela passou pela curva às 19:35, sete minutos antes do barranco." },
         { "evidence": "ev-portaria", "text": "Só Otávio estava na estação às 20:15, hora real da despedida." },
         { "evidence": "ev-estilo", "text": "Helena assina “H.” e nunca se despede por escrito." },
         { "evidence": "ev-boletim", "text": "O boletim declarava 41 mm onde os sensores mediam mais de 170 mm. O sinal provava a fraude." }
@@ -643,6 +743,7 @@
       "because": [
         { "evidence": "ev-portaria", "text": "Helena saiu às 19:05. A despedida partiu deste computador depois disso, mesmo descontado o erro do relógio." },
         { "evidence": "ev-nota", "text": "Ela levou comida para dois dias e escreveu que voltaria antes de sábado." },
+        { "evidence": "ev-bilhete", "text": "Na mesma noite, ela pediu que a irmã guardasse seu lugar no almoço de sábado." },
         { "evidence": "ev-caderno", "text": "Interferência não acompanha o vento, o sol e a chuva." }
       ]
     },
