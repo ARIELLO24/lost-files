@@ -14,13 +14,14 @@
 - [x] Preparo para o playtest: conclusão liberada após dois enigmas, contagem de acertos só após a segunda dica, aviso sobre relações, anexos no correio, proteção contra duas abas, imagem de compartilhamento
 
 - [x] Tela de falha no lugar da tela vazia
+- [x] Firefox, WebKit e iPhone emulado: avisos em faixa própria no celular, sem zoom involuntário em campos
 - [x] Estudo de caso para o portfólio (`CASE-STUDY.md`)
 
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`)
 - [ ] Ouvir e ajustar os sons
-- [ ] Testar em Firefox, Safari, celular físico e leitor de tela
+- [ ] Testar em celular físico, Safari real e leitor de tela
 - [x] Commit inicial
 - [x] Publicação no GitHub Pages: https://ariello24.github.io/lost-files/
 

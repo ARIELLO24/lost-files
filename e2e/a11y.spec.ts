@@ -3,13 +3,15 @@ import { expect, test, type Page } from '@playwright/test'
 import { conclude, launch, markFiles, newGame, openPuzzle, truth, unlockConclusion } from './helpers'
 
 async function audit(page: Page, where: string) {
-  await page.waitForTimeout(600)
+  // Espera as transições terminarem: opacidade parcial distorce a medida de contraste.
+  await page.waitForTimeout(100)
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)))
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(violations.map((v) => `${where}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([])
 }
 
 test('axe: telas principais sem violações WCAG A/AA', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.slow()
   await page.goto('./')
   await expect(page.getByRole('button', { name: 'Novo caso' })).toBeVisible()
   await audit(page, 'menu')

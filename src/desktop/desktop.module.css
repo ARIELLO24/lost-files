@@ -49,19 +49,21 @@
 .notice p { flex: 1; }
 
 @media (max-width: 760px) {
-  .area { inset: 0 0 60px; }
+  .desktop { display: flex; flex-direction: column; }
+  .area { position: relative; inset: auto; flex: 1; min-height: 0; }
   .icons { left: 0; right: 0; grid-template-columns: repeat(3, 1fr); padding: 0 8px; }
   .icons button { width: auto; min-height: 5.5rem; align-content: center; }
   .window { inset: 0; width: auto !important; height: auto !important; border-width: 0 0 1px; }
   .bar { min-height: 44px; }
   .bar button { width: 40px; height: 34px; }
-  .taskbar { height: 60px; gap: 2px; padding: 0 2px; overflow-x: auto; }
+  .taskbar { position: relative; inset: auto; flex: none; height: 60px; gap: 2px; padding: 0 2px; overflow-x: auto; }
   .tasks { flex: none; gap: 2px; }
   .task { flex-direction: column; justify-content: center; gap: 1px; min-width: 66px; height: 54px; padding: 0 4px; font-size: 0.6875rem; }
   .task .badge { position: absolute; top: 2px; right: 6px; }
   .clock { display: none; }
   .pop { bottom: 62px; }
-  /* No topo e um por vez, para não cobrir as ações do rodapé. */
-  .toasts { inset: 4px 6px auto; width: auto; }
+  /* Faixa própria entre a janela e a barra, um aviso por vez: nunca cobre um botão. */
+  .toasts { position: static; flex: none; width: auto; }
+  .toast { border-width: 1px 0 0 5px; box-shadow: none; }
   .toast:not(:last-child) { display: none; }
 }

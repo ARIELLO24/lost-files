@@ -7,7 +7,7 @@ test.beforeEach(({ page }) => {
 })
 
 test('caso completo pela interface: mistério resolvido', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.slow()
   const dialog = await playToTheEnd(page)
   await expect(dialog.getByRole('heading', { name: 'Mistério resolvido' })).toBeVisible()
   await expect(dialog).toContainText('Havia alguém lá, e bem.')

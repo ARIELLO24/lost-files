@@ -7,8 +7,7 @@ test('caso inválido mostra a falha em vez de uma tela vazia', async ({ page }) 
   await page.route('**/assets/*.js', async (route) => {
     const response = await route.fetch()
     const body = (await response.text()).replace(/(openingItem\W{1,4})chat-marta-1/, (_, key: string) => { broken++; return `${key}nada` })
-    // Sem cache, para o recarregamento buscar o arquivo original.
-    await route.fulfill({ response, body, headers: { ...response.headers(), 'cache-control': 'no-store' } })
+    await route.fulfill({ response, body })
   })
   await page.goto('./')
   await expect(page.getByRole('alert')).toContainText('O jogo encontrou um erro')
@@ -17,8 +16,14 @@ test('caso inválido mostra a falha em vez de uma tela vazia', async ({ page }) 
   await expect(page.locator('pre')).toContainText('openingItem: item inexistente "nada"')
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((v) => v.id)).toEqual([])
+})
 
-  await page.unroute('**/assets/*.js')
+test('rede que cai no carregamento: tentar de novo recupera o jogo', async ({ page }) => {
+  let offline = true
+  await page.route('**/assets/App-*.js', (route) => (offline ? route.abort() : route.continue()))
+  await page.goto('./')
+  await expect(page.getByRole('alert')).toContainText('O jogo encontrou um erro')
+  offline = false
   await page.getByRole('button', { name: 'Tentar de novo' }).click()
   await expect(page.getByRole('button', { name: 'Novo caso' })).toBeVisible()
 })

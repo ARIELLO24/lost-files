@@ -58,14 +58,14 @@ A primeira versão funcional ainda tinha problemas que só apareceram ao testar 
 | Botão com texto claro sobre fundo claro | Teste automático de contraste | Cor definida no próprio botão |
 | Configurações vazando em telas de 320 px | Teste em celular emulado | Layout que se adapta à janela |
 | Área de trabalho rolando por baixo das janelas | Revisão das capturas de tela | Corte da área e teste de regressão |
-| Avisos cobrindo botões no celular | Revisão das capturas de tela | Avisos no topo, um por vez |
+| Avisos cobrindo botões no celular | Capturas de tela e, depois, teste no WebKit | Faixa própria para os avisos, com teste |
 
-Hoje são 55 testes de regras e 24 no navegador, incluindo o caso completo no computador e no celular. As telas principais passam na verificação automática de acessibilidade (axe, WCAG 2.1 A/AA).
+Hoje são 55 testes de regras e 26 no navegador, incluindo o caso completo no computador e no celular. A mesma bateria passa em Firefox e WebKit, o motor do Safari. As telas principais passam na verificação automática de acessibilidade (axe, WCAG 2.1 A/AA).
 
 ## Limites atuais
 
 - Ainda **não houve teste com jogadores**. A duração de 20 a 40 minutos é uma meta, não uma medida. O [roteiro](PLAYTEST.md) está pronto (contém spoilers).
-- Os testes rodam no Chromium. Faltam Firefox, Safari, aparelhos físicos e leitores de tela.
+- O celular foi emulado. Faltam aparelhos físicos, o Safari real e leitores de tela.
 - Por ser um site estático, a solução pode ser lida no código.
 
 ## Próximos passos
@@ -78,7 +78,7 @@ Testar com 3 a 5 pessoas, ajustar dificuldade e duração e registrar aqui o que
 
 **Cartão do portfólio**
 
-> **Lost Files.** Jogo de investigação para navegador em que você explora o computador de uma pesquisadora desaparecida. História em dados validados, motor independente da interface e 79 testes automatizados. Dirigido por mim e implementado com Claude Code. React, TypeScript, Zod e Playwright.
+> **Lost Files.** Jogo de investigação para navegador em que você explora o computador de uma pesquisadora desaparecida. História em dados validados, motor independente da interface e 81 testes automatizados. Dirigido por mim e implementado com Claude Code. React, TypeScript, Zod e Playwright.
 
 **Publicação no LinkedIn**
 

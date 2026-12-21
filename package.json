@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:browsers": "playwright test -c playwright.browsers.config.ts",
     "deploy": "npm run check && node scripts/deploy.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
   },

@@ -7,6 +7,7 @@
 | `npm test` | Motor, caso, saves e terminal (Vitest) |
 | `npm run test:e2e` | Build de produção no Chromium (Playwright) |
 | `npm run check` | Tudo acima |
+| `npm run test:browsers` | Mesmos testes em Firefox, WebKit e iPhone emulado (cerca de 10 min) |
 | `SITE_URL=https://ariello24.github.io/lost-files/ npx playwright test -g "caso completo"` | Joga o caso inteiro no site publicado |
 | `SHOTS=1 npx playwright test screenshots` | Regera `docs/screenshots` e a imagem de compartilhamento `public/og.png` |
 
@@ -21,12 +22,13 @@
 
 ## Resultado registrado
 
-21/12/2026, Windows 11, Node 22.17, `npm run check` concluído sem erros: lint e tipos limpos, 55 testes do Vitest, 24 do Playwright (o de capturas só roda sob demanda). Build: 134 KB de JS e 6 KB de CSS com gzip. `npm audit`: 0 vulnerabilidades.
+21/12/2026, Windows 11, Node 22.17, `npm run check` concluído sem erros: lint e tipos limpos, 55 testes do Vitest, 26 do Playwright (o de capturas só roda sob demanda). Build: 134 KB de JS e 6 KB de CSS com gzip. `npm audit`: 0 vulnerabilidades.
+Outros navegadores, na mesma data: 48 de 48 em Firefox, WebKit e iPhone 14 emulado, usando builds do Playwright já instalados (firefox-1586 e webkit-2405, um pouco anteriores aos da versão 1.66).
 
 ## Não testado
 
 - Pessoas jogando: duração, dificuldade e clareza.
 - Leitores de tela reais. O axe não substitui esse teste.
-- Firefox, Safari e aparelhos físicos. O celular foi emulado no Chromium.
+- Aparelhos físicos. O WebKit do Playwright usa o motor do Safari, mas não é o Safari de um iPhone real.
 - Qualidade dos sons: foram implementados, mas não ouvidos.
 - Lighthouse.
