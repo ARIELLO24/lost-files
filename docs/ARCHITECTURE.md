@@ -40,7 +40,7 @@ O ESLint impede `src/engine` de importar React, Zustand ou outras camadas e de u
 - Importação de save: limite de 256 KB, schema estrito e conferência de todos os IDs. A pessoa pode editar o próprio save; isso só afeta o jogo dela.
 - A solução pode ser lida no código do site. Isso é inerente a um jogo estático.
 
-## Falhas de armazenamento
+## Falhas
 
 | Situação | O que acontece |
 |---|---|
@@ -48,4 +48,5 @@ O ESLint impede `src/engine` de importar React, Zustand ou outras camadas e de u
 | Save de versão mais nova | Aviso; o save fica no lugar até começar um novo caso |
 | IndexedDB indisponível | Aviso; o jogo funciona e o progresso pode ser exportado |
 | Jogo aberto em outra aba | A aba antiga para de salvar e oferece retomar, relendo o save (`BroadcastChannel`) |
+| Caso inválido, arquivo que não carrega ou erro de renderização | Tela de falha com detalhes e "Tentar de novo"; o save não é apagado |
 | Erro ao gravar | Aviso para exportar antes de fechar |

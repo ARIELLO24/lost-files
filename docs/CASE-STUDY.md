@@ -47,7 +47,7 @@ As condições do caso não aceitam negação: o que foi liberado nunca volta a 
 
 ### Falhas previstas
 
-Save danificado, navegador que não permite salvar e jogo aberto em duas abas têm aviso claro e uma saída. Um save importado passa por limite de tamanho e validação completa antes de substituir o atual.
+Save danificado, navegador que não permite salvar jogo aberto em duas abas e erro no próprio caso têm aviso claro e uma saída. Um save importado passa por limite de tamanho e validação completa antes de substituir o atual.
 
 ## O que os testes encontraram
 
@@ -60,7 +60,7 @@ A primeira versão funcional ainda tinha problemas que só apareceram ao testar 
 | Área de trabalho rolando por baixo das janelas | Revisão das capturas de tela | Corte da área e teste de regressão |
 | Avisos cobrindo botões no celular | Revisão das capturas de tela | Avisos no topo, um por vez |
 
-Hoje são 55 testes de regras e 22 no navegador, incluindo o caso completo no computador e no celular. As telas principais passam na verificação automática de acessibilidade (axe, WCAG 2.1 A/AA).
+Hoje são 55 testes de regras e 24 no navegador, incluindo o caso completo no computador e no celular. As telas principais passam na verificação automática de acessibilidade (axe, WCAG 2.1 A/AA).
 
 ## Limites atuais
 
@@ -78,7 +78,7 @@ Testar com 3 a 5 pessoas, ajustar dificuldade e duração e registrar aqui o que
 
 **Cartão do portfólio**
 
-> **Lost Files.** Jogo de investigação para navegador em que você explora o computador de uma pesquisadora desaparecida. História em dados validados, motor independente da interface e 77 testes automatizados. Dirigido por mim e implementado com Claude Code. React, TypeScript, Zod e Playwright.
+> **Lost Files.** Jogo de investigação para navegador em que você explora o computador de uma pesquisadora desaparecida. História em dados validados, motor independente da interface e 79 testes automatizados. Dirigido por mim e implementado com Claude Code. React, TypeScript, Zod e Playwright.
 
 **Publicação no LinkedIn**
 
