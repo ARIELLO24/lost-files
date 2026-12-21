@@ -97,10 +97,10 @@ Com 3 a 5 pessoas não há estatística: procure o que se repete. São pontos de
 |---|---|
 | Resolver tudo em menos de 20 minutos | Acrescentar uma etapa intermediária ou um enigma |
 | Passar de 40 minutos ou cansar | Cortar leitura irrelevante ou adiantar a dica 1 |
-| Decidir a resposta ao ver as opções da Conclusão | Liberar a Conclusão mais tarde ou acrescentar opções plausíveis |
+| Decidir a resposta ao ver as opções da Conclusão | Liberar a Conclusão ainda mais tarde (hoje, após dois enigmas) |
 | Chegar à dica 3 no mesmo enigma | Tornar a pista mais clara antes de mexer na dica |
-| Acertar por tentativa | Deixar de informar quantas respostas estão certas |
-| Não relacionar pistas sem ajuda | Mostrar um aviso no Painel ao guardar a segunda pista |
+| Acertar por tentativa | Retirar a contagem de acertos (hoje, só após a segunda dica) ou acrescentar opções |
+| Não relacionar pistas sem ajuda | Tornar mais forte o aviso que já aparece na segunda pista |
 | Não notar o erro do relógio | Destacar mais a hora na foto ou no registro do receptor |
 | Culpar Davi até o fim | Verificar se a ordem de serviço 088 está sendo encontrada |
 | Não saber explicar por que Helena não voltou | Reforçar a ligação entre a trilha e o barranco |

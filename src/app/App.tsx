@@ -4,6 +4,7 @@ import desktopCss from '../desktop/desktop.module.css'
 import { Button } from '../ui/controls'
 import { setLocale, tr } from '../ui/i18n'
 import { setVolumes, startAudio } from '../ui/sound'
+import { ElsewhereDialog } from './ElsewhereDialog'
 import { EndingScreen } from './EndingScreen'
 import { Menu } from './Menu'
 import { useGame } from './store'
@@ -11,6 +12,7 @@ import { useGame } from './store'
 export function App() {
   const phase = useGame((s) => s.phase)
   const ending = useGame((s) => s.progress.ending)
+  const elsewhere = useGame((s) => s.elsewhere)
   const notice = useGame((s) => s.notice)
   const settings = useGame((s) => s.settings)
   const { boot, dismissNotice } = useGame.getState()
@@ -32,6 +34,7 @@ export function App() {
       {phase === 'menu' && <Menu />}
       {phase === 'jogando' && <Desktop />}
       {phase === 'jogando' && ending && <EndingScreen key={ending} id={ending} />}
+      {phase === 'jogando' && elsewhere && <ElsewhereDialog />}
     </>
   )
 }

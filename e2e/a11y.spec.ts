@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { conclude, launch, markFiles, newGame, openPuzzle, truth } from './helpers'
+import { conclude, launch, markFiles, newGame, openPuzzle, truth, unlockConclusion } from './helpers'
 
 async function audit(page: Page, where: string) {
   await page.waitForTimeout(600)
@@ -15,14 +15,15 @@ test('axe: telas principais sem violações WCAG A/AA', async ({ page }) => {
   await audit(page, 'menu')
   await newGame(page)
   await audit(page, 'mensagens')
-  await markFiles(page, ['portaria.log', 'caderno_de_campo'])
+  await markFiles(page, ['portaria.log'])
   await audit(page, 'arquivos')
   for (const [title, id] of [['Correio', 'correio'], ['Navegador', 'navegador'], ['Terminal', 'terminal'], ['Configurações', 'config'], ['Painel', 'painel']] as const) {
     await launch(page, title, id)
     await audit(page, title)
   }
-  await openPuzzle(page, 'Caderno de campo')
+  await openPuzzle(page, 'A caminhada')
   await audit(page, 'enigma')
+  await unlockConclusion(page)
   await conclude(page, truth)
   await audit(page, 'desfecho')
 })

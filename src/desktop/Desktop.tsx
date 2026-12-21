@@ -115,7 +115,7 @@ export function Desktop() {
         {toasts.map((t) => (
           <div key={t.id} className={css.toast} data-tone={t.tone}>
             <p>{t.text}</p>
-            {t.item && <button type="button" onClick={() => { openItem(t.item ?? ''); dismissToast(t.id) }}>{tr('Abrir')}</button>}
+            {t.open && <button type="button" onClick={() => { t.open?.(); dismissToast(t.id) }}>{tr('Abrir')}</button>}
             <button type="button" aria-label={tr('Dispensar aviso')} onClick={() => { dismissToast(t.id) }}><Icon name="fechar" size={14} /></button>
           </div>
         ))}

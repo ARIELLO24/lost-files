@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { app, conclude, launch, markFiles, newGame, playToTheEnd, solveFields, truth } from './helpers'
+import { app, conclude, launch, markFiles, newGame, playToTheEnd, solveNotebook, truth, unlockConclusion } from './helpers'
 
 test.beforeEach(({ page }) => {
   page.on('pageerror', (e) => { throw e })
@@ -21,7 +21,7 @@ test('enigma resolvido libera arquivo e sobrevive ao recarregar', async ({ page 
   await files.getByRole('button', { name: /sinal_317/ }).click()
   await expect(files).toContainText('Bloco codificado')
   await markFiles(page, ['caderno_de_campo'])
-  await solveFields(page, 'Caderno de campo', { Triângulo: 'Velocidade do vento', Losango: 'Temperatura', Círculo: 'Código de identificação', Quadrado: 'Chuva acumulada' })
+  await solveNotebook(page)
   await expect(page.getByRole('status')).toContainText('Arquivo liberado')
 
   await page.reload()
@@ -44,9 +44,13 @@ test('resposta errada dá retorno e dicas aparecem aos poucos', async ({ page })
   await panel.getByLabel('Diferença em minutos').fill('40')
   await panel.getByLabel('O computador está').selectOption('adiantado')
   await panel.getByRole('button', { name: 'Conferir' }).click()
-  await expect(panel.getByRole('alert')).toContainText('1 de 2')
+  await expect(panel.getByRole('alert')).toContainText('A conta não fecha')
+  await expect(panel.getByRole('alert')).not.toContainText('Certos até aqui')
   await panel.getByRole('button', { name: 'Pedir uma dica' }).click()
   await expect(panel.locator('section ol li')).toHaveCount(1)
+  await panel.getByRole('button', { name: 'Outra dica' }).click()
+  await panel.getByRole('button', { name: 'Conferir' }).click()
+  await expect(panel.getByRole('alert')).toContainText('Certos até aqui: 1 de 2')
 })
 
 for (const [title, options] of [
@@ -56,6 +60,7 @@ for (const [title, options] of [
 ] as const) {
   test(`desfecho: ${title}`, async ({ page }) => {
     await newGame(page)
+    await unlockConclusion(page)
     const dialog = await conclude(page, [...options])
     await expect(dialog.getByRole('heading', { name: title })).toBeVisible()
     await page.keyboard.press('Escape')
@@ -158,6 +163,52 @@ test('a área de trabalho não rola quando o foco vai para um item escondido', a
   await app(page, 'arquivos').getByRole('button', { name: 'memorando_2001' }).focus()
   const y = await page.getByRole('navigation', { name: 'Barra de tarefas' }).evaluate((e) => e.getBoundingClientRect().bottom)
   expect(y).toBe(560)
+})
+
+test('conclusão começa fechada, e a segunda pista ensina a relacionar', async ({ page }) => {
+  await newGame(page)
+  const panel = await launch(page, 'Painel', 'painel')
+  await panel.getByRole('tab', { name: 'Conclusão' }).click()
+  await expect(panel).toContainText('Ainda é cedo para concluir')
+  await expect(panel.getByRole('radio')).toHaveCount(0)
+  await markFiles(page, ['caderno_de_campo'])
+  await expect(page.getByRole('status')).not.toContainText('relacionar pares')
+  await markFiles(page, ['receptor.log'])
+  const tip = page.getByRole('status').locator('div').filter({ hasText: 'relacionar pares' })
+  await tip.getByRole('button', { name: 'Abrir' }).click()
+  await expect(panel.getByRole('tab', { name: 'Pistas' })).toHaveAttribute('aria-selected', 'true')
+  await expect(panel).toContainText('2 de 27 pistas')
+})
+
+test('anexos de e-mail abrem no aplicativo certo', async ({ page }) => {
+  await newGame(page)
+  const mail = await launch(page, 'Correio', 'correio')
+  await mail.getByRole('button', { name: 'Boletim nº 214 publicado' }).click()
+  await mail.getByRole('button', { name: 'Boletim de chuvas nº 214' }).click()
+  await expect(app(page, 'navegador').getByRole('heading', { name: 'Boletim de chuvas nº 214' })).toBeVisible()
+  await launch(page, 'Correio', 'correio')
+  await mail.getByRole('button', { name: 'sábado!!' }).click()
+  await mail.getByRole('button', { name: 'barometro.jpg' }).click()
+  await expect(app(page, 'arquivos').getByRole('heading', { name: 'barometro.jpg' })).toBeVisible()
+})
+
+test('duas abas: a antiga para de salvar e pode retomar sem perder o que foi feito', async ({ page, context }) => {
+  await newGame(page)
+  await markFiles(page, ['portaria.log'])
+  const other = await context.newPage()
+  await other.goto('./')
+  await other.getByRole('button', { name: 'Continuar' }).click()
+  const warning = page.getByRole('dialog', { name: 'Jogo aberto em outra aba' })
+  await expect(warning).toBeVisible()
+  await markFiles(other, ['receptor.log'])
+
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await expect(warning).toBeVisible()
+  await warning.getByRole('button', { name: 'Continuar nesta aba' }).click()
+  await expect(warning).toBeHidden()
+  await expect(await launch(page, 'Painel', 'painel')).toContainText('2 de 27 pistas')
+  await expect(other.getByRole('dialog', { name: 'Jogo aberto em outra aba' })).toBeVisible()
 })
 
 test('exportar, reiniciar e importar o progresso', async ({ page }) => {

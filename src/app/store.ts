@@ -10,13 +10,15 @@ import { play } from '../ui/sound'
 
 export const gameCase = loadCase()
 
-export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; item?: string | undefined }
+export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; open?: (() => void) | undefined }
 
 interface GameState {
   phase: 'carregando' | 'menu' | 'jogando'
   progress: Progress
   hasSave: boolean
   settings: Settings
+  /** O jogo foi aberto em outra aba: esta para de salvar para não apagar o progresso de lá. */
+  elsewhere: boolean
   /** Aviso persistente sobre saves e armazenamento. */
   notice: string | null
   toasts: Toast[]
@@ -25,13 +27,13 @@ interface GameState {
   orders: Record<string, string[]>
   boot: () => Promise<void>
   newGame: () => void
-  resumeGame: () => void
+  resumeGame: () => Promise<void>
   toMenu: () => void
   dispatch: (action: Action) => Outcome[]
   setSettings: (patch: Partial<Settings>) => void
   importSave: (text: string) => LoadResult
   exportSave: () => string
-  toast: (text: string, tone?: Toast['tone'], item?: string) => void
+  toast: (text: string, tone?: Toast['tone'], open?: () => void) => void
   dismissToast: (id: number) => void
   dismissNotice: () => void
 }
@@ -53,6 +55,9 @@ export function openItem(id: string): void {
 let toastId = 0
 let writes: Promise<unknown> = Promise.resolve()
 
+/** Uma aba avisa as outras quando começa a jogar; quem recebe o aviso para de salvar. */
+const tabs = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('lost-files')
+
 export const useGame = create<GameState>()((set, get) => {
   /** Gravações em fila: a última sempre vence. */
   const persist = (job: () => Promise<void>) => {
@@ -61,6 +66,7 @@ export const useGame = create<GameState>()((set, get) => {
     })
   }
   const saveNow = () => {
+    if (get().elsewhere) return
     const save = makeSave(get().progress, get().settings)
     set({ hasSave: true })
     persist(() => dbSet('save', save))
@@ -80,7 +86,10 @@ export const useGame = create<GameState>()((set, get) => {
       else if (o.type === 'puzzle-wrong') play('errado')
       else if (o.type === 'event-fired') {
         for (const fx of gameCase.events.find((e) => e.id === o.id)?.effects ?? []) {
-          if (fx.type === 'notify') { play('aviso'); toast(fx.text, 'info', fx.item) }
+          if (fx.type !== 'notify') continue
+          const { item } = fx
+          play('aviso')
+          toast(fx.text, 'info', item ? () => { openItem(item) } : undefined)
         }
       }
     }
@@ -88,11 +97,14 @@ export const useGame = create<GameState>()((set, get) => {
 
   const enter = (progress: Progress) => {
     useDesktop.getState().reset()
-    set({ progress, phase: 'jogando', toasts: [], drafts: {}, orders: {} })
+    set({ progress, phase: 'jogando', elsewhere: false, toasts: [], drafts: {}, orders: {} })
+    tabs?.postMessage('jogando')
   }
 
+  if (tabs) tabs.onmessage = () => { set(get().phase === 'jogando' ? { elsewhere: true } : { hasSave: true }) }
+
   return {
-    phase: 'carregando', progress: createProgress(gameCase), hasSave: false, settings: defaultSettings,
+    elsewhere: false, phase: 'carregando', progress: createProgress(gameCase), hasSave: false, settings: defaultSettings,
     notice: null, toasts: [], drafts: {}, orders: {},
 
     boot: async () => {
@@ -121,7 +133,15 @@ export const useGame = create<GameState>()((set, get) => {
       saveNow()
       openItem(gameCase.openingItem)
     },
-    resumeGame: () => { enter(get().progress) },
+    resumeGame: async () => {
+      // Relê o save: outra aba pode ter avançado desde que esta carregou.
+      let { progress } = get()
+      try {
+        const loaded = parseSave(await dbGet('save'), gameCase)
+        if (loaded.ok) progress = loaded.save.progress
+      } catch { /* sem armazenamento: segue com o que está na memória */ }
+      enter(progress)
+    },
     toMenu: () => { set({ phase: 'menu', toasts: [] }) },
 
     dispatch: (action) => {
@@ -132,6 +152,9 @@ export const useGame = create<GameState>()((set, get) => {
         saveNow()
       }
       announce(outcomes)
+      if (progress.evidence.length < 2 && state.evidence.length >= 2) {
+        get().toast(tr('Você já tem duas pistas. No Painel, dá para relacionar pares e descobrir algo novo.'), 'info', () => { useDesktop.getState().open('painel', 'pistas') })
+      }
       return outcomes
     },
 
@@ -152,10 +175,10 @@ export const useGame = create<GameState>()((set, get) => {
     },
     exportSave: () => JSON.stringify(makeSave(get().progress, get().settings), null, 2),
 
-    toast: (text, tone = 'info', item) => {
+    toast: (text, tone = 'info', open) => {
       const id = ++toastId
-      set((s) => ({ toasts: [...s.toasts, { id, text, tone, item }].slice(-3) }))
-      setTimeout(() => { get().dismissToast(id) }, item ? 12000 : 6000)
+      set((s) => ({ toasts: [...s.toasts, { id, text, tone, open }].slice(-3) }))
+      setTimeout(() => { get().dismissToast(id) }, open ? 12000 : 6000)
     },
     dismissToast: (id) => { set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })) },
     dismissNotice: () => { set({ notice: null }) },

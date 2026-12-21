@@ -129,6 +129,7 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
     }
 
     case 'theorize': {
+      if (!holds(c.conclusion.requires, s)) return reject('requirements')
       const field = c.theory.find((f) => f.id === action.field)
       if (!field) return reject('invalid')
       const theory = Object.fromEntries(Object.entries(s.theory).filter(([k]) => k !== field.id))
@@ -140,6 +141,7 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
     }
 
     case 'conclude': {
+      if (!holds(c.conclusion.requires, s)) return reject('requirements')
       const { id } = resolveEnding(c, s)
       const endingsSeen = s.endingsSeen.includes(id) ? s.endingsSeen : [...s.endingsSeen, id]
       return { state: { ...s, ending: id, endingsSeen }, outcomes: [{ type: 'ending', id }] }

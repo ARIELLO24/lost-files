@@ -4,7 +4,7 @@
 
 ## Ciclo
 
-Ler → marcar pistas → relacionar pares → resolver enigmas → conclusão → desfecho → voltar, se quiser. Marcar item irrelevante não pune. Enigmas dizem quantas respostas estão certas e têm três dicas, a última quase direta.
+Ler → marcar pistas → relacionar pares → resolver enigmas → conclusão → desfecho → voltar, se quiser. Marcar item irrelevante não pune. Cada enigma tem três dicas, a última quase direta. A contagem de respostas certas só aparece depois da segunda dica, para não premiar tentativa e erro. A aba Conclusão abre depois de "Caderno de campo" e "O relógio que mente": cedo o bastante para errar, tarde o bastante para as opções não contarem a história.
 
 ## O que aconteceu em 14/08/2003 (hora real)
 
@@ -56,6 +56,6 @@ Desfechos equivocados citam só pistas já coletadas, para não entregar o que f
 ## A observar em playtest
 
 - Duração real. A meta de 20 a 40 minutos **não foi medida com pessoas**. O caso tem cerca de 2.200 palavras em 47 itens, então quem resolve rápido pode terminar antes de 20.
-- As opções da conclusão ficam visíveis desde o início e podem sugerir a resposta.
+- As opções da conclusão ainda podem sugerir a resposta, mesmo aparecendo só depois de dois enigmas.
 - Se jogadores percebem que podem relacionar pistas sem ajuda.
 - Se a pista do relógio é encontrada sem dica.

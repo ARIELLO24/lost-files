@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
-import { gameCase, useGame } from '../app/store'
+import { gameCase, openItem, useGame } from '../app/store'
 import { useDesktop } from '../desktop/store'
 import { isAvailable } from '../engine/engine'
 import type { ItemOf } from '../engine/schema'
 import { Empty, MarkFooter, Row, Split } from '../ui/controls'
 import { tr } from '../ui/i18n'
+import { Icon } from '../ui/Icon'
 import css from './apps.module.css'
 import { Body } from './Body'
 
@@ -20,6 +21,8 @@ export function Mail() {
   const id = mail?.id
 
   useEffect(() => { if (id) dispatch({ type: 'read', item: id }) }, [id, dispatch])
+
+  const attached = mail ? gameCase.items.filter((i) => mail.attachments.includes(i.id) && isAvailable(gameCase, progress, i.id)) : []
 
   const list = boxes.map(([box, label]) => (
     <section key={box}>
@@ -39,6 +42,15 @@ export function Mail() {
         <div><dt>{tr('Data')}</dt><dd>{mail.date}</dd></div>
       </dl>
       <Body lines={mail.body} />
+      {attached.length > 0 && (
+        <section className={css.attached}>
+          <h4>{tr('Anexos')}</h4>
+          <ul>{attached.map((i) => {
+            const label = i.kind === 'page' ? i.title : i.kind === 'document' || i.kind === 'image' ? i.name : i.id
+            return <li key={i.id}><button type="button" className={css.linkbtn} onClick={() => { openItem(i.id) }}><Icon name={i.kind === 'image' ? 'imagem' : i.kind === 'page' ? 'navegador' : 'documento'} size={16} /> {label}</button></li>
+          })}</ul>
+        </section>
+      )}
     </article>
   ) : <Empty>{tr('Escolha um e-mail para ler.')}</Empty>
   return <Split listLabel={tr('E-mails')} list={list} detail={detail} open={!!mail} onBack={() => { setTarget('correio', undefined) }} footer={id && <MarkFooter items={[id]} />} />

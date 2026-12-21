@@ -104,6 +104,8 @@ export const CaseManifestSchema = z.strictObject({
   links: z.array(LinkSchema),
   puzzles: z.array(PuzzleSchema),
   events: z.array(NarrativeEventSchema),
+  /** Quando as perguntas da conclusão aparecem e o que dizer antes disso. */
+  conclusion: z.strictObject({ requires: ConditionSchema, note: z.string() }),
   theory: z.array(z.strictObject({ id: Id, label: z.string(), options: z.array(Option).min(2) })),
   endings: z.array(EndingSchema).min(3),
 })

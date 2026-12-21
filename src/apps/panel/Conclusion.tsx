@@ -1,4 +1,6 @@
 import { gameCase, useGame } from '../../app/store'
+import { useDesktop } from '../../desktop/store'
+import { holds } from '../../engine/engine'
 import { Button } from '../../ui/controls'
 import { tr } from '../../ui/i18n'
 import css from './panel.module.css'
@@ -7,6 +9,16 @@ export function Conclusion() {
   const p = useGame((s) => s.progress)
   const { dispatch } = useGame.getState()
   const blank = gameCase.theory.filter((t) => !p.theory[t.id]).length
+  if (!holds(gameCase.conclusion.requires, p)) {
+    return (
+      <div className={css.theory}>
+        <div>
+          <p>{gameCase.conclusion.note}</p>
+          <div><Button onClick={() => { useDesktop.getState().setTarget('painel', 'enigmas') }}>{tr('Ver enigmas')}</Button></div>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className={css.theory} tabIndex={0} role="region" aria-label={tr('Conclusão')}>
       <div>

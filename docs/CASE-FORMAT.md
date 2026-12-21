@@ -13,8 +13,11 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 | `links` | Relação entre duas pistas; `pairs` lista os pares aceitos |
 | `puzzles` | Enigmas, com pré-condição, regra, 3 dicas e recompensa |
 | `events` | Condição e efeitos (`unlock`, `notify`), disparados uma vez |
+| `conclusion` | Condição que libera a conclusão e o aviso mostrado antes |
 | `theory` | Perguntas da conclusão |
 | `endings` | Desfechos; vence o de maior `priority` cuja condição valha |
+
+`attachments` em um e-mail lista IDs de itens, abertos no aplicativo de cada um.
 
 `lockedNote` em um item faz com que apareça trancado, com esse aviso, antes de ser liberado. Sem ele, o item fica oculto.
 

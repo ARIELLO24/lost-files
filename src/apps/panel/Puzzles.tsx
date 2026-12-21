@@ -8,6 +8,9 @@ import { Icon } from '../../ui/Icon'
 import appCss from '../apps.module.css'
 import css from './panel.module.css'
 
+/** A contagem de acertos é uma ajuda: só aparece para quem já pediu duas dicas, para não premiar tentativa e erro. */
+const COUNT_FROM_HINT = 2
+
 export function Puzzles() {
   const progress = useGame((s) => s.progress)
   const [selected, setSelected] = useState<string | null>(null)
@@ -62,7 +65,7 @@ function Solver({ puzzle }: { puzzle: Puzzle }) {
     if (rule.type === 'fields' && rule.fields.some((f) => !values[f.id]?.trim())) { setFeedback(tr('Preencha todos os campos antes de conferir.')); return }
     const answer: Answer = rule.type === 'order' ? { type: 'order', order } : { type: 'fields', values }
     for (const o of dispatch({ type: 'solve', puzzle: puzzle.id, answer })) {
-      if (o.type === 'puzzle-wrong') setFeedback(`${puzzle.wrongText} ${tr('Certos até aqui: {c} de {t}.', { c: o.correct, t: o.total })}`)
+      if (o.type === 'puzzle-wrong') setFeedback(used < COUNT_FROM_HINT ? puzzle.wrongText : `${puzzle.wrongText} ${tr('Certos até aqui: {c} de {t}.', { c: o.correct, t: o.total })}`)
     }
   }
   return (

@@ -359,10 +359,11 @@
       ]
     },
     {
-      "id": "mail-livia", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Lívia Prado", "subject": "sábado!!", "date": "13/08/2003 22:48",
+      "id": "mail-livia", "kind": "email", "box": "enviados", "from": "Helena Prado", "to": "Lívia Prado", "subject": "sábado!!", "date": "13/08/2003 22:48", "attachments": ["img-gato"],
       "body": [
         "Lili,",
         "sábado de pé! Levo o doce, você leva a paciência com as minhas histórias de antena.",
+        "Vai junto uma foto do Barômetro em pleno expediente.",
         "E não, não vou escrever “tchau” no fim. Você sabe a regra da mãe: despedida por escrito dá azar. Nesta família a gente assina e pronto.",
         "H."
       ]
@@ -387,7 +388,7 @@
       ]
     },
     {
-      "id": "mail-boletim", "kind": "email", "box": "entrada", "from": "Boletim da Serra", "to": "Helena Prado", "subject": "Boletim nº 214 publicado", "date": "14/08/2003 19:01",
+      "id": "mail-boletim", "kind": "email", "box": "entrada", "from": "Boletim da Serra", "to": "Helena Prado", "subject": "Boletim nº 214 publicado", "date": "14/08/2003 19:01", "attachments": ["page-boletim"],
       "body": [
         "O boletim oficial de chuvas desta semana já está na página da rede.",
         "Responsável técnico: Otávio Reis.",
@@ -682,17 +683,22 @@
   "events": [
     { "id": "inicio", "when": { "type": "always" }, "effects": [{ "type": "notify", "text": "Marta Quintela enviou uma mensagem.", "item": "chat-marta-1" }] },
     { "id": "sinal-decifrado", "when": { "type": "puzzle", "id": "caderno" }, "effects": [{ "type": "unlock", "item": "doc-telemetria" }, { "type": "notify", "text": "Arquivo liberado: sinal_317_decodificado.txt", "item": "doc-telemetria" }] },
+    { "id": "conclusao-liberada", "when": { "type": "all", "of": [{ "type": "puzzle", "id": "caderno" }, { "type": "puzzle", "id": "relogio" }] }, "effects": [{ "type": "notify", "text": "A aba Conclusão do Painel foi liberada. Responda quando tiver provas." }] },
     { "id": "relogio-corrigido", "when": { "type": "puzzle", "id": "relogio" }, "effects": [{ "type": "unlock", "item": "chat-marta-relogio" }, { "type": "notify", "text": "Marta respondeu sobre o relógio.", "item": "chat-marta-relogio" }] },
     { "id": "otavio-pressiona", "when": { "type": "puzzle", "id": "noite" }, "effects": [{ "type": "unlock", "item": "chat-otavio-pressao" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-pressao" }] },
     { "id": "davi-fala", "when": { "type": "puzzle", "id": "relatos" }, "effects": [{ "type": "unlock", "item": "chat-davi-2" }, { "type": "unlock", "item": "doc-rascunho" }, { "type": "unlock", "item": "doc-memorando" }, { "type": "notify", "text": "Davi Sarmento decidiu falar.", "item": "chat-davi-2" }] },
     { "id": "luz-na-encosta", "when": { "type": "puzzle", "id": "origem" }, "effects": [{ "type": "unlock", "item": "chat-marta-luz" }, { "type": "notify", "text": "Marta tem novidades sobre a encosta norte.", "item": "chat-marta-luz" }] },
     { "id": "sete-minutos", "when": { "type": "puzzle", "id": "caminhada" }, "effects": [{ "type": "unlock", "item": "chat-marta-trilha" }, { "type": "notify", "text": "Marta respondeu sobre a trilha.", "item": "chat-marta-trilha" }] }
   ],
+  "conclusion": {
+    "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "caderno" }, { "type": "puzzle", "id": "relogio" }] },
+    "note": "Ainda é cedo para concluir. Antes, descubra do que o sinal é feito e se dá para confiar no relógio deste computador."
+  },
   "theory": [
-    { "id": "onde", "label": "Onde está Helena?", "options": [{ "id": "partiu", "label": "Foi embora da região por vontade própria" }, { "id": "vila", "label": "Em segredo na Vila do Vale" }, { "id": "posto-norte", "label": "No Posto Norte, sem caminho de volta" }] },
+    { "id": "onde", "label": "Onde está Helena?", "options": [{ "id": "partiu", "label": "Foi embora da região por vontade própria" }, { "id": "vila", "label": "Em segredo na Vila do Vale" }, { "id": "trilha", "label": "Na trilha, antes da curva do Mirante" }, { "id": "posto-sul", "label": "No Posto Sul, à espera do tempo melhorar" }, { "id": "posto-norte", "label": "No Posto Norte, sem caminho de volta" }] },
     { "id": "autoria", "label": "Quem escreveu o e-mail de despedida?", "options": [{ "id": "davi", "label": "Davi Sarmento" }, { "id": "helena", "label": "Helena Prado" }, { "id": "otavio", "label": "Otávio Reis" }] },
-    { "id": "sinal", "label": "O que era o sinal?", "options": [{ "id": "interferencia", "label": "Interferência sem importância" }, { "id": "posto-norte", "label": "Telemetria do Posto Norte" }, { "id": "trote", "label": "Um transmissor montado por Davi" }] },
-    { "id": "motivo", "label": "Por que alguém quis encerrar o assunto?", "options": [{ "id": "nenhum", "label": "Não há motivo oculto: Helena só estava cansada" }, { "id": "radio", "label": "Para encobrir o sumiço do rádio portátil" }, { "id": "chuva", "label": "Para esconder dados de chuva adulterados" }] }
+    { "id": "sinal", "label": "O que era o sinal?", "options": [{ "id": "interferencia", "label": "Interferência sem importância" }, { "id": "vila", "label": "O rádio da Vila, captado com defeito" }, { "id": "posto-norte", "label": "Telemetria do Posto Norte" }, { "id": "trote", "label": "Um transmissor montado por Davi" }] },
+    { "id": "motivo", "label": "Por que alguém quis encerrar o assunto?", "options": [{ "id": "nenhum", "label": "Não há motivo oculto: Helena só estava cansada" }, { "id": "radio", "label": "Para encobrir o sumiço do rádio portátil" }, { "id": "energia", "label": "Para esconder a falha de energia da estação" }, { "id": "chuva", "label": "Para esconder dados de chuva adulterados" }] }
   ],
   "endings": [
     {

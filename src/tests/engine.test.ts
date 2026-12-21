@@ -9,6 +9,8 @@ const start = createProgress(c)
 const play = (s: Progress, ...actions: Action[]) => actions.reduce((acc, a) => reduce(c, acc, a).state, s)
 const collect = (item: string): Action => ({ type: 'collect', item })
 const solve = (id: string): Action => { const p = c.puzzles.find((x) => x.id === id); if (!p) throw new Error(id); return { type: 'solve', puzzle: id, answer: correctAnswer(p) } }
+/** O mínimo para poder concluir. */
+const early = play(start, collect('doc-caderno'), solve('caderno'), collect('log-receptor'), solve('relogio'))
 const theory = (t: Record<string, string>): Action[] => Object.entries(t).map(([field, option]) => ({ type: 'theorize', field, option }))
 const truth = { onde: 'posto-norte', autoria: 'otavio', sinal: 'posto-norte', motivo: 'chuva' }
 
@@ -89,10 +91,12 @@ describe('desfechos', () => {
     ['culpa-davi', full, { ...truth, autoria: 'davi' }],
     ['culpa-davi', full, { ...truth, onde: 'partiu', motivo: 'radio' }],
     ['partida', full, { ...truth, onde: 'partiu' }],
-    ['partida', start, { onde: 'partiu', autoria: 'helena', sinal: 'interferencia', motivo: 'nenhum' }],
+    ['partida', early, { onde: 'partiu', autoria: 'helena', sinal: 'interferencia', motivo: 'nenhum' }],
     ['incompleto', full, { ...truth, onde: 'vila' }],
     ['incompleto', full, {}],
-    ['incompleto', start, truth],
+    ['incompleto', early, truth],
+    ['incompleto', full, { ...truth, onde: 'trilha' }],
+    ['incompleto', full, { ...truth, sinal: 'vila' }],
   ])('%s', (id, s, t) => { expect(end(s, t)).toBe(id) })
   test.each(['link-forjada', 'link-fraude', 'link-trilha'])('palpite certo sem %s não resolve o caso', (id) => {
     expect(end({ ...full, links: full.links.filter((l) => l !== id) }, truth)).toBe('incompleto')
@@ -104,8 +108,14 @@ describe('desfechos', () => {
     expect(play(s, { type: 'resume' }).ending).toBeNull()
   })
   test('hipótese inválida é recusada; em branco limpa a resposta', () => {
-    expect(play(start, { type: 'theorize', field: 'onde', option: 'lua' }).theory).toEqual({})
-    expect(play(start, ...theory({ onde: 'vila' }), { type: 'theorize', field: 'onde', option: null }).theory).toEqual({})
+    expect(play(early, { type: 'theorize', field: 'onde', option: 'lua' }).theory).toEqual({})
+    expect(play(early, ...theory({ onde: 'vila' }), { type: 'theorize', field: 'onde', option: null }).theory).toEqual({})
+  })
+  test('antes dos dois primeiros enigmas, não dá para responder nem concluir', () => {
+    for (const s of [start, play(start, collect('doc-caderno'), solve('caderno'))]) {
+      for (const a of [...theory(truth), { type: 'conclude' } as const]) expect(reduce(c, s, a)).toEqual({ state: s, outcomes: [{ type: 'rejected', reason: 'requirements' }] })
+    }
+    expect(early.events).toContain('conclusao-liberada')
   })
   test('sempre existe um desfecho', () => { expect(resolveEnding(c, start).id).toBe('incompleto') })
 })

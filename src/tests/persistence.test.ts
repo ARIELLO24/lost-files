@@ -28,7 +28,7 @@ test('saves inválidos são recusados com o motivo', () => {
 })
 
 test('save anterior ao enigma "A caminhada" continua válido e alcança o conteúdo novo', () => {
-  const added = ['ev-bilhete', 'ev-trilha', 'ev-chave', 'ev-obra', 'ev-estrada-leite', 'link-chegada', 'link-pagamento', 'caminhada', 'sete-minutos']
+  const added = ['ev-bilhete', 'ev-trilha', 'ev-chave', 'ev-obra', 'ev-estrada-leite', 'link-chegada', 'link-pagamento', 'caminhada', 'sete-minutos', 'conclusao-liberada']
   const keep = (l: string[]) => l.filter((id) => !added.includes(id))
   const p = save.progress
   const old = { ...save, progress: { ...p, evidence: keep(p.evidence), links: keep(p.links), puzzles: keep(p.puzzles), events: keep(p.events), ending: 'resolvido', endingsSeen: ['resolvido'] } }

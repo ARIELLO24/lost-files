@@ -11,6 +11,7 @@
 - [x] Fase 5: testes, build, documentação e capturas
 
 - [x] Ampliação do caso: +5 pistas, +2 relações, +1 enigma ("A caminhada"), Lívia como contato
+- [x] Preparo para o playtest: conclusão liberada após dois enigmas, contagem de acertos só após a segunda dica, aviso sobre relações, anexos no correio, proteção contra duas abas, imagem de compartilhamento
 
 ## Pendente
 

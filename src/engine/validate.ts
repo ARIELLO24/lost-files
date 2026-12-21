@@ -87,6 +87,7 @@ export function findProblems(c: CaseManifest): string[] {
       for (const f of rule.fields) if (f.input === 'select' && !f.options.some((o) => o.id === f.answer)) out.push(`${p.id}/${f.id}: resposta fora das opções`)
     }
   }
+  checkCondition('conclusion', c.conclusion.requires, false)
   for (const e of c.endings) {
     checkCondition(e.id, e.requires, true)
     for (const b of e.because) ref(e.id, 'evidence', b.evidence)
@@ -101,6 +102,7 @@ export function findProblems(c: CaseManifest): string[] {
   for (const p of c.puzzles) if (!holds(p.requires, end)) out.push(`enigma inalcançável "${p.id}"`)
   for (const l of c.links) if (!end.links.includes(l.id)) out.push(`relação inalcançável "${l.id}"`)
   for (const ev of c.events) if (!end.events.includes(ev.id)) out.push(`evento inalcançável "${ev.id}"`)
+  if (!holds(c.conclusion.requires, end)) out.push('conclusão inalcançável')
   const reached = new Set(theories(c).map((theory) => resolveEnding(c, { ...end, theory }).id))
   for (const e of c.endings) if (!reached.has(e.id)) out.push(`desfecho inalcançável "${e.id}"`)
   return out

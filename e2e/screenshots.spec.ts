@@ -1,5 +1,5 @@
 import { test } from '@playwright/test'
-import { launch, markFiles, markMails, markPages, markStatements, newGame, openPuzzle, relate, solveFields, conclude } from './helpers'
+import { launch, markFiles, markMails, markPages, markStatements, newGame, openPuzzle, relate, solveClock, solveNotebook, conclude } from './helpers'
 
 // Capturas reais do jogo: `SHOTS=1 npx playwright test screenshots`. Fora disso, não roda.
 test.skip(!process.env.SHOTS, 'só sob demanda')
@@ -11,6 +11,12 @@ test('capturas', async ({ page }) => {
   await page.goto('./')
   await page.getByRole('button', { name: 'Novo caso' }).waitFor()
   await shot('menu')
+  // Imagem de compartilhamento: a mesma tela, sem botões, no formato das redes sociais.
+  await page.setViewportSize({ width: 1200, height: 630 })
+  const extra = await page.addStyleTag({ content: 'main button { display: none !important } h1 { font-size: 88px !important } h1 small { font-size: 26px !important } main p { font-size: 28px !important } main > div { width: 900px !important }' })
+  await page.screenshot({ path: 'public/og.png' })
+  await extra.evaluate((e) => { (e as Element).remove() })
+  await page.setViewportSize({ width: 1366, height: 768 })
   await newGame(page)
   await shot('desktop')
   await markFiles(page, ['receptor.log', 'varredura_antena', 'caderno_de_campo'])
@@ -30,9 +36,10 @@ test('capturas', async ({ page }) => {
   await markStatements(page)
   await openPuzzle(page, 'Caderno de campo')
   await shot('enigma')
-  await solveFields(page, 'O relógio que mente', { 'Diferença em minutos': '47', 'O computador está': 'adiantado' })
+  await solveNotebook(page)
+  await solveClock(page)
   await relate(page, 'E-mail de despedida', 'O jeito de Helena escrever', 'A despedida é falsa')
-  await page.getByRole('button', { name: 'Quadro' }).click()
+  await page.getByRole('button', { name: 'Quadro', exact: true }).click()
   await page.getByRole('button', { name: /^Registro do receptor/ }).click()
   await shot('painel')
   await launch(page, 'Terminal', 'terminal')
@@ -42,6 +49,9 @@ test('capturas', async ({ page }) => {
   await conclude(page, ['Foi embora da região por vontade própria'])
   await shot('desfecho')
   await page.keyboard.press('Escape')
+  await launch(page, 'Correio', 'correio')
+  await page.getByRole('button', { name: 'sábado!!' }).click()
+  await shot('anexo')
   await page.setViewportSize({ width: 390, height: 844 })
   await shot('celular-conclusao')
   await launch(page, 'Arquivos', 'arquivos')

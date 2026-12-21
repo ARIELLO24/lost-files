@@ -47,4 +47,5 @@ O ESLint impede `src/engine` de importar React, Zustand ou outras camadas e de u
 | Save danificado | Aviso no menu, cópia em `save-danificado`, novo caso liberado |
 | Save de versão mais nova | Aviso; o save fica no lugar até começar um novo caso |
 | IndexedDB indisponível | Aviso; o jogo funciona e o progresso pode ser exportado |
+| Jogo aberto em outra aba | A aba antiga para de salvar e oferece retomar, relendo o save (`BroadcastChannel`) |
 | Erro ao gravar | Aviso para exportar antes de fechar |

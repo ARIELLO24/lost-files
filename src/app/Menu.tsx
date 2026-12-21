@@ -22,7 +22,7 @@ export function Menu() {
           <h1><small>Lost Files</small>{gameCase.title}</h1>
           <p>{gameCase.tagline}</p>
           <div className={css.options}>
-            {hasSave && <Button primary className={css.big} onClick={begin(resumeGame)}>{tr('Continuar')}</Button>}
+            {hasSave && <Button primary className={css.big} onClick={begin(() => { void resumeGame() })}>{tr('Continuar')}</Button>}
             <Button primary={!hasSave} className={hasSave ? '' : css.big} onClick={() => { if (hasSave) setAsk(true); else setView('intro') }}>{tr('Novo caso')}</Button>
             <Button onClick={() => { setView('opcoes') }}>{tr('Configurações')}</Button>
           </div>

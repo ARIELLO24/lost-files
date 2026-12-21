@@ -117,6 +117,16 @@ export async function conclude(page: Page, options: string[]) {
   return page.getByRole('dialog')
 }
 
+/** Resolve o mínimo que libera a aba Conclusão. */
+export async function unlockConclusion(page: Page) {
+  await markFiles(page, ['caderno_de_campo', 'receptor.log'])
+  await solveNotebook(page)
+  await solveClock(page)
+}
+
+export const solveNotebook = (page: Page) => solveFields(page, 'Caderno de campo', { Triângulo: 'Velocidade do vento', Losango: 'Temperatura', Círculo: 'Código de identificação', Quadrado: 'Chuva acumulada' })
+export const solveClock = (page: Page) => solveFields(page, 'O relógio que mente', { 'Diferença em minutos': '47', 'O computador está': 'adiantado' })
+
 export const truth = ['No Posto Norte, sem caminho de volta', 'Otávio Reis', 'Telemetria do Posto Norte', 'Para esconder dados de chuva adulterados']
 
 export async function playToTheEnd(page: Page) {
@@ -125,8 +135,8 @@ export async function playToTheEnd(page: Page) {
   await markMails(page, ['Comunicado de afastamento', 'sábado!!'])
   await markPages(page)
   await markStatements(page)
-  await solveFields(page, 'Caderno de campo', { Triângulo: 'Velocidade do vento', Losango: 'Temperatura', Círculo: 'Código de identificação', Quadrado: 'Chuva acumulada' })
-  await solveFields(page, 'O relógio que mente', { 'Diferença em minutos': '47', 'O computador está': 'adiantado' })
+  await solveNotebook(page)
+  await solveClock(page)
   await solveNight(page)
   await solveFields(page, 'Quem mentiu?', { 'Quem mentiu': 'Otávio', 'A frase falsa': '“Só pisei na estação depois das dez da noite”', 'O registro que desmente': 'Registro da portaria' })
   await solveFields(page, 'A origem do sinal', { 'Sinal A': 'Posto Leste', 'Sinal B': 'Posto Sul', 'Sinal C': 'Posto Norte' })
