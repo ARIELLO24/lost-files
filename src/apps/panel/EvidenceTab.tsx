@@ -7,6 +7,7 @@ import { tr } from '../../ui/i18n'
 import { AppIcon, type AppIconName } from '../../ui/AppIcon'
 import appCss from '../apps.module.css'
 import { art } from '../art'
+import { Portrait } from '../Portrait'
 import css from './panel.module.css'
 
 // Medidas do quadro em rem, para acompanhar o tamanho de texto escolhido.
@@ -15,6 +16,14 @@ const CARD = { w: 12.5, h: 7.4, gx: 1.4, gy: 1.6, pad: 1.2 }
 /** Inclinação de cada papel, em graus: parece preso à mão, mas nunca muda de lugar. */
 const TILT = [-0.6, 0.4, -0.3, 0.7, 0.3, -0.5, 0.5]
 const KIND: Record<Item['kind'], AppIconName> = { document: 'documento', image: 'imagem', email: 'correio', chat: 'mensagens', page: 'navegador' }
+
+/** Quem está por trás da fonte: foto de quem falou, escreveu ou publicou; sem pessoa, o ícone do tipo. */
+function SourceMark({ item }: { item: Item }) {
+  if (item.kind === 'chat') return <Portrait id={item.contact} size={30} />
+  if (item.kind === 'email') return <Portrait name={item.from} size={30} />
+  if (item.kind === 'page' && item.author) return <Portrait name={item.author} size={30} />
+  return <AppIcon name={KIND[item.kind]} size={30} />
+}
 const spot = (i: number) => ({ x: CARD.pad + (i % COLS) * (CARD.w + CARD.gx), y: CARD.pad + Math.floor(i / COLS) * (CARD.h + CARD.gy) })
 
 export function EvidenceTab() {
@@ -49,7 +58,7 @@ export function EvidenceTab() {
     const source = gameCase.items.find((i) => i.id === e.source)
     return (
     <button key={e.id} type="button" className={className} style={style} aria-pressed={picked.includes(e.id)} onClick={() => { toggle(e.id) }}>
-      {source?.kind === 'image' ? <img src={art[source.asset]} alt="" /> : source && <AppIcon name={KIND[source.kind]} size={30} />}
+      {source?.kind === 'image' ? <img src={art[source.asset]} alt="" /> : source && <SourceMark item={source} />}
       <span><strong>{e.title}</strong>{style ? <small>{e.tags.join(', ')}</small> : <span>{e.text}</span>}</span>
     </button>
     )

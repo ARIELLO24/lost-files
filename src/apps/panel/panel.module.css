@@ -15,7 +15,7 @@
 .board { position: relative; min-width: 100%; min-height: 100%; background: #c79a66 url('../../assets/desktop/cortica.svg'); box-shadow: inset 0 0 14px #5a351366; }
 .board > svg { position: absolute; inset: 0; pointer-events: none; }
 .card { position: absolute; display: flex; flex-direction: column; gap: 0.3rem; overflow: hidden; padding: 1.1rem 0.7rem 0.5rem; border: 0; background: #fff; text-align: left; font-size: 0.8125rem; line-height: 1.3; box-shadow: 0 2px 6px #3a220a80; }
-.card > img { width: calc(100% + 0.6rem); height: 2.7rem; margin: -0.55rem -0.3rem 0; object-fit: cover; }
+.card > img:not(:global(.appicon)) { width: calc(100% + 0.6rem); height: 2.7rem; margin: -0.55rem -0.3rem 0; object-fit: cover; }
 .card > :global(.appicon) { position: absolute; right: 0.4rem; bottom: 0.4rem; width: 30px; height: 30px; margin: 0; }
 .card > span { display: flex; flex: 1; flex-direction: column; }
 .card > :global(.appicon) + span small { padding-right: 2rem; }
@@ -25,7 +25,7 @@
 .items { display: grid; gap: 0.4rem; padding: 0.7rem; }
 .item { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--edge-dark); background: #fff; text-align: left; }
 .card[aria-pressed='true'], .item[aria-pressed='true'] { background: var(--select); outline: 2px solid var(--accent); }
-.item > img { flex: none; width: 3.2rem; height: 2.5rem; object-fit: cover; }
+.item > img:not(:global(.appicon)) { flex: none; width: 3.2rem; height: 2.5rem; object-fit: cover; }
 .item > :global(.appicon) { object-fit: contain; }
 .item span span { display: block; color: var(--ink-soft); font-size: 0.875rem; }
 .links { margin: 0 0.7rem 0.9rem; padding: 0.7rem 0.9rem; border-left: 4px solid var(--good); background: #dff6dd; }
