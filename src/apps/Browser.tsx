@@ -8,6 +8,7 @@ import { tr } from '../ui/i18n'
 import { Icon } from '../ui/Icon'
 import css from './apps.module.css'
 import { Body } from './Body'
+import { Portrait } from './Portrait'
 
 const HOME = 'page-inicio'
 
@@ -64,7 +65,7 @@ export function Browser() {
         {showHistory
           ? <><h3>{tr('Páginas visitadas')}</h3><div className={css.links}>{visited.map((p) => link(p.id, p.title))}</div></>
           : page
-            ? <><h3>{page.title}</h3><Body lines={page.body} mono={page.mono} /><div className={css.links}>{page.links.map((l) => link(l.to, l.label))}</div></>
+            ? <><h3>{page.title}</h3>{page.author && <p className={css.byline}><Portrait name={page.author} size={32} />{tr('Publicado por')} {page.author}</p>}<Body lines={page.body} mono={page.mono} /><div className={css.links}>{page.links.map((l) => link(l.to, l.label))}</div></>
             : <><h3>{tr('Página não encontrada')}</h3><p>{tr('Este endereço não existe na rede da serra.')}</p><div className={css.links}>{link(HOME, tr('Ir para o início'))}</div></>}
       </div>
       {id && !showHistory && <MarkFooter items={[id]} />}

@@ -19,6 +19,8 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 | `theory` | Perguntas da conclusão |
 | `endings` | Desfechos; vence o de maior `priority` cuja condição valha |
 
+`author` em uma página (opcional) mostra quem publicou, com a foto de perfil se for o nome de um personagem ou as iniciais se não for.
+
 `attachments` em um e-mail lista IDs de itens, abertos no aplicativo de cada um.
 
 `lockedNote` em um item faz com que apareça trancado, com esse aviso, antes de ser liberado. Sem ele, o item fica oculto.

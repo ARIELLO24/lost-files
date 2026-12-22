@@ -425,7 +425,7 @@
       ]
     },
     {
-      "id": "page-boletim", "kind": "page", "url": "rede://boletim/214", "title": "Boletim de chuvas nº 214", "favorite": true, "mono": true,
+      "id": "page-boletim", "kind": "page", "url": "rede://boletim/214", "title": "Boletim de chuvas nº 214", "author": "Boletim da Serra", "favorite": true, "mono": true,
       "body": [
         "ACUMULADO DE 72 HORAS ATÉ 14/08, 18H",
         "",
@@ -461,7 +461,7 @@
       "links": [{ "label": "Voltar ao início", "to": "page-inicio" }]
     },
     {
-      "id": "page-vila", "kind": "page", "url": "rede://vila", "title": "Vila do Vale",
+      "id": "page-vila", "kind": "page", "url": "rede://vila", "title": "Vila do Vale", "author": "Vila do Vale",
       "body": ["População: 812 pessoas e um maestro distraído.", "Festa do Pinhão adiada por causa da chuva. Nova data a combinar."],
       "links": [
         { "label": "Diário do rádio, por Marta Quintela", "to": "page-diario" },
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "id": "page-diario", "kind": "page", "url": "rede://vila/radio", "title": "Diário do rádio, 14 de agosto",
+      "id": "page-diario", "kind": "page", "url": "rede://vila/radio", "title": "Diário do rádio, 14 de agosto", "author": "Marta Quintela",
       "body": [
         "Relógio conferido todo dia pela Rádio Padrão.",
         "12h00: sinal de meio-dia, tudo certo.",
@@ -482,7 +482,7 @@
       "links": [{ "label": "Voltar à Vila", "to": "page-vila" }]
     },
     {
-      "id": "page-onibus", "kind": "page", "url": "rede://vila/onibus", "title": "Horários do ônibus",
+      "id": "page-onibus", "kind": "page", "url": "rede://vila/onibus", "title": "Horários do ônibus", "author": "Vila do Vale",
       "body": ["Vila do Vale para a cidade: 6h10 e 13h40.", "Aviso de 14/08: estrada alagada. Nenhum ônibus sai da Vila desde as 13h40 de quinta."],
       "links": [{ "label": "Voltar à Vila", "to": "page-vila" }]
     }
