@@ -24,6 +24,7 @@
 - [x] Navegador com cara de navegador de verdade: aba com o título e o ícone do site, botões de voltar, avançar, recarregar e página inicial, barra de endereço com estrela nos favoritos, barra de favoritos com ícones, barra de carregamento curta (some com movimento reduzido), endereço do link no canto ao passar o mouse e cada site com cabeçalho e rodapé próprios (campo `site` das páginas). O histórico também abre digitando rede://historico
 - [x] Terminal com cara de console: prompt `helena@estacao:~$` colorido na mesma linha da saída, abertura do Órbita Shell, erros em vermelho e pistas marcadas em verde, Tab completa comandos e nomes de registros (só com algo escrito, para não prender o foco), Ctrl+L limpa, Ctrl+C cancela a linha e clicar na tela leva o cursor ao comando
 - [x] Correio com cara de programa de e-mail: pesquisa, contagem de não lidos por pasta, linhas com remetente, dia da semana, clipe de anexo, assunto e prévia; leitura com endereços fictícios (@serra.rede), data por extenso, ações de responder e encaminhar desativadas (acesso remoto somente leitura) e anexos em cartões
+- [x] Mensagens com cara de app de conversa: lista com a última mensagem, hora e contagem de não lidas; separador do dia, balões agrupados por remetente com a foto ao lado do último, hora dentro do balão, dois tiques de lida nas suas mensagens e campo de escrever desativado (acesso remoto somente leitura)
 
 ## Pendente
 
