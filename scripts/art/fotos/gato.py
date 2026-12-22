@@ -196,4 +196,8 @@ luz('AREA', (-0.9, -0.9, 0.6), 8, (0.8, 0.88, 1.0), alvo=(0, 0, 0.15), tamanho=1
 
 cam = camera((-0.3, -0.82, 0.46), (0.005, 0.0, 0.13), lente=42, foco=0.88, f=2.8)
 cam.rotation_euler.rotate_axis('Z', math.radians(0.8))
+if os.environ.get('PERTO'):
+    # Perfil de Helena: o mesmo gato, de perto.
+    cam = camera((-0.13, -0.42, 0.42), (0.035, 0.01, 0.185), lente=50, foco=0.46, f=2.4)
+    bpy.context.scene.view_settings.exposure = -0.9
 renderizar()

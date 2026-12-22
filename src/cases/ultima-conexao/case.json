@@ -9,14 +9,14 @@
     "Você recebeu acesso remoto ao computador dela. Leia, compare, desconfie dos horários e explique o que aconteceu."
   ],
   "clock": { "date": "15/08/2025", "start": "10:17", "minutesPerStep": 2 },
-  "computer": { "user": "Computador de Helena Prado", "place": "Estação Serra do Vento" },
+  "computer": { "user": "Computador de Helena Prado", "place": "Estação Serra do Vento", "owner": "helena" },
   "openingItem": "chat-marta-1",
   "characters": [
-    { "id": "helena", "name": "Helena Prado", "role": "Pesquisadora da estação" },
-    { "id": "marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale" },
-    { "id": "davi", "name": "Davi Sarmento", "role": "Técnico de manutenção" },
-    { "id": "livia", "name": "Lívia Prado", "role": "Irmã de Helena" },
-    { "id": "otavio", "name": "Otávio Reis", "role": "Coordenador da estação" }
+    { "id": "helena", "name": "Helena Prado", "role": "Pesquisadora da estação", "portrait": "perfil-helena" },
+    { "id": "marta", "name": "Marta Quintela", "role": "Operadora de rádio da Vila do Vale", "portrait": "perfil-marta" },
+    { "id": "davi", "name": "Davi Sarmento", "role": "Técnico de manutenção", "portrait": "perfil-davi" },
+    { "id": "livia", "name": "Lívia Prado", "role": "Irmã de Helena", "portrait": "perfil-livia" },
+    { "id": "otavio", "name": "Otávio Reis", "role": "Coordenador da estação", "portrait": "perfil-otavio" }
   ],
   "items": [
     {

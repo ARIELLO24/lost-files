@@ -4,9 +4,9 @@ import { useDesktop } from '../desktop/store'
 import { isAvailable } from '../engine/engine'
 import type { ItemOf } from '../engine/schema'
 import { Empty, MarkFooter, Row, Split } from '../ui/controls'
-import { AppIcon } from '../ui/AppIcon'
 import { tr } from '../ui/i18n'
 import css from './apps.module.css'
+import { Portrait } from './Portrait'
 
 export function Chat() {
   const progress = useGame((s) => s.progress)
@@ -24,12 +24,12 @@ export function Chat() {
   }, [unreadIds, dispatch])
 
   const list = contacts.map((c) => (
-    <Row key={c.id} current={c.id === contact?.id} title={c.name} sub={c.role} icon={<AppIcon name="contato" size={34} />}
+    <Row key={c.id} current={c.id === contact?.id} title={c.name} sub={c.role} icon={<Portrait id={c.id} size={34} />}
       unread={threads.some((t) => t.contact === c.id && !progress.read.includes(t.id))} onClick={() => { setTarget('mensagens', c.id) }} />
   ))
   const detail = contact ? (
     <article className={css.doc}>
-      <header className={css.person}><AppIcon name="contato" size={56} /><div><h3>{contact.name}</h3><p>{contact.role}</p></div></header>
+      <header className={css.person}><Portrait id={contact.id} size={56} /><div><h3>{contact.name}</h3><p>{contact.role}</p></div></header>
       <ol className={css.chat}>
         {own.flatMap((t) => t.messages.map((m, i) => (
           <li key={`${t.id}-${i}`} className={`${css.msg} ${m.from === 'voce' ? css.mine : ''}`}>

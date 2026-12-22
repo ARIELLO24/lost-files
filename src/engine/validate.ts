@@ -63,6 +63,7 @@ export function findProblems(c: CaseManifest): string[] {
   unique('endings (prioridade)', c.endings.map((x) => String(x.priority)))
 
   ref('openingItem', 'item', c.openingItem)
+  ref('computer.owner', 'character', c.computer.owner)
   for (const i of c.items) {
     if (i.kind === 'email') for (const a of i.attachments) ref(i.id, 'item', a)
     if (i.kind === 'page') for (const l of i.links) ref(i.id, 'item', l.to)

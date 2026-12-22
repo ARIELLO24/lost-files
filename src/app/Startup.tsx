@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Portrait } from '../apps/Portrait'
 import day from '../assets/desktop/serra-dia.webp'
-import { AppIcon } from '../ui/AppIcon'
 import { Button } from '../ui/controls'
 import { tr } from '../ui/i18n'
 import { play, type Sound } from '../ui/sound'
@@ -83,7 +83,7 @@ export function Startup() {
         ? <div className={css.boot}><Mark /><Spinner /></div>
         : (
           <div className={css.account}>
-            <AppIcon name="contato" size={176} />
+            <Portrait size={176} />
             <p className={css.user}>{stage === 'prepare' ? tr('Preparando a área de trabalho') : gameCase.computer.user}</p>
             {stage === 'account' && <p>{gameCase.computer.place}</p>}
             <div className={css.wait}>{(stage === 'prepare' || signIn >= ACCEPTED) && <Spinner />}<span>{stage === 'prepare' ? '' : status}</span></div>

@@ -1,6 +1,6 @@
 // Gera as "fotos" do caso: cada cena é modelada e renderizada pelo Blender (scripts/art/fotos/*.py)
 // e depois ganha o acabamento de câmera (cor, vinheta e grão) aqui, no navegador do Playwright.
-// Uso: node scripts/art/fotos.mjs [relogio gato posto]   (BLENDER=caminho do blender.exe, AMOSTRAS=160)
+// Uso: node scripts/art/fotos.mjs [relogio gato posto perfil-helena …]   (BLENDER=caminho do blender.exe, AMOSTRAS=160)
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -11,11 +11,17 @@ const blender = process.env.BLENDER ?? 'C:/Program Files/Blender Foundation/Blen
 const amostras = process.env.AMOSTRAS ?? '160'
 const out = 'src/assets/case'
 
-// Acabamento de cada foto: o posto é de 2022 e já desbotou um pouco; as outras são de celular, em 2025.
+// Cena, tamanho e acabamento de cada foto: o posto é de 2022 e já desbotou um pouco; as outras são de celular, em 2025.
+// Os perfis são quadrados e pequenos (aparecem no máximo com 176 px), com menos vinheta porque viram círculo.
+const celular = { quente: 0.04, saturacao: 0.95, desbota: 0.02, vinheta: 0.1, grao: 0.03 }
 const fotos = {
-  relogio: { quente: 0.03, saturacao: 0.95, desbota: 0.015, vinheta: 0.22, grao: 0.035 },
-  gato: { quente: 0.05, saturacao: 0.95, desbota: 0.02, vinheta: 0.3, grao: 0.045 },
-  posto: { quente: 0.06, saturacao: 0.82, desbota: 0.05, vinheta: 0.28, grao: 0.05 },
+  relogio: { cena: 'relogio', acabamento: { quente: 0.03, saturacao: 0.95, desbota: 0.015, vinheta: 0.22, grao: 0.035 } },
+  gato: { cena: 'gato', acabamento: { quente: 0.05, saturacao: 0.95, desbota: 0.02, vinheta: 0.3, grao: 0.045 } },
+  posto: { cena: 'posto', acabamento: { quente: 0.06, saturacao: 0.82, desbota: 0.05, vinheta: 0.28, grao: 0.05 } },
+  'perfil-helena': { cena: 'gato', env: { PERTO: '1' }, tamanho: [400, 400], acabamento: celular },
+  'perfil-marta': { cena: 'microfone', tamanho: [400, 400], acabamento: celular },
+  'perfil-davi': { cena: 'capacete', tamanho: [400, 400], acabamento: celular },
+  'perfil-livia': { cena: 'mar', tamanho: [400, 400], acabamento: { ...celular, saturacao: 1.05 } },
 }
 
 const pedidas = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(fotos)
@@ -24,11 +30,12 @@ const browser = await chromium.launch()
 try {
   const page = await browser.newPage()
   for (const nome of pedidas) {
-    const acabamento = fotos[nome]
-    if (!acabamento) throw new Error(`Foto desconhecida: ${nome}`)
+    const foto = fotos[nome]
+    if (!foto) throw new Error(`Foto desconhecida: ${nome}`)
+    const { cena, env = {}, tamanho = [1200, 800], acabamento } = foto
     const png = join(temp, `${nome}.png`)
     console.log(`Renderizando ${nome}…`)
-    execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '--python', `scripts/art/fotos/${nome}.py`, '--', png, amostras, '1200', '800'], { stdio: ['ignore', 'ignore', 'inherit'] })
+    execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '--python', `scripts/art/fotos/${cena}.py`, '--', png, amostras, ...tamanho.map(String)], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, ...env } })
     const src = `data:image/png;base64,${readFileSync(png).toString('base64')}`
     const data = await page.evaluate(async ({ src, a }) => {
       const img = new Image()

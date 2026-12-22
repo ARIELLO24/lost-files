@@ -34,6 +34,7 @@ img { display: block; max-width: 100%; }
 .icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: round; }
 .icon .f { fill: currentColor; fill-opacity: 0.16; }
 .appicon { flex: none; max-width: none; }
+.portrait { border-radius: 50%; object-fit: cover; background: var(--edge-dark); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Abaixo de 16px, o Safari do iPhone aproxima a tela ao tocar em um campo. */

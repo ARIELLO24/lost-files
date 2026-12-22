@@ -4,6 +4,7 @@ import { Browser } from '../apps/Browser'
 import { Chat } from '../apps/Chat'
 import { Files } from '../apps/Files'
 import { Mail } from '../apps/Mail'
+import { Portrait } from '../apps/Portrait'
 import { Panel } from '../apps/panel/Panel'
 import { SettingsApp } from '../apps/SettingsApp'
 import { Terminal } from '../apps/terminal/Terminal'
@@ -141,7 +142,7 @@ export function Desktop() {
       {pop === 'inicio' && (
         <Popover label={tr('Menu Órbita')} side="left" className={css.menu} onClose={closePop}>
           <div className={css.side}>
-            <header className={css.owner}><AppIcon name="contato" size={40} /><div><h2>{gameCase.computer.user}</h2><p>{gameCase.computer.place}</p></div></header>
+            <header className={css.owner}><Portrait size={40} /><div><h2>{gameCase.computer.user}</h2><p>{gameCase.computer.place}</p></div></header>
             <button type="button" className={css.push} onClick={() => { minimizeAll(); setPop(null) }}><Icon name="minimizar" />{tr('Mostrar área de trabalho')}</button>
             <button type="button" onClick={toMenu}><Icon name="sair" />{tr('Sair para o menu inicial')}</button>
           </div>

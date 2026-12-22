@@ -8,7 +8,8 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 
 | Campo | Conteúdo |
 |---|---|
-| `computer` | Dono (`user`) e lugar (`place`) mostrados quando o computador inicia |
+| `computer` | Dono (`user`) e lugar (`place`) mostrados quando o computador inicia; `owner` é o personagem dono da conta, cuja foto aparece na entrada |
+| `characters` | Contatos: nome, papel e `portrait`, a imagem de perfil (um nome de `src/apps/art.ts`) |
 | `items` | O que se lê: `document`, `image`, `email`, `chat`, `page` |
 | `evidence` | Pista, com `source` apontando para um item |
 | `links` | Relação entre duas pistas; `pairs` lista os pares aceitos |
