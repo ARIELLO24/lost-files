@@ -1,10 +1,11 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { saveErrorText, useGame } from '../app/store'
+import { gameCase, saveErrorText, useGame } from '../app/store'
 import { MAX_IMPORT_BYTES } from '../persistence/save'
 import { Button, Confirm } from '../ui/controls'
 import { tr } from '../ui/i18n'
 import { play } from '../ui/sound'
 import css from './apps.module.css'
+import { Portrait } from './Portrait'
 
 function Slider({ id, label, value, min, max, step, onChange, onDone }: {
   id: string; label: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void; onDone?: () => void
@@ -51,6 +52,13 @@ export function SettingsApp({ inMenu = false }: { inMenu?: boolean }) {
 
   return (
     <div className={css.settings} tabIndex={0} role="region" aria-label={tr('Opções')}>
+      {/* A conta do computador, como no topo das configurações do sistema. No menu inicial ainda não há computador. */}
+      {!inMenu && (
+        <header className={css.account}>
+          <Portrait size={64} />
+          <div><strong>{gameCase.characters.find((c) => c.id === gameCase.computer.owner)?.name ?? gameCase.computer.user}</strong><span>{tr('Conta local')} · {gameCase.computer.place}</span><span>{tr('Acesso remoto autorizado')}</span></div>
+        </header>
+      )}
       <section>
         <h3>{tr('Som')}</h3>
         <Slider id="vol-fx" label={tr('Efeitos')} value={s.effectsVolume} min={0} max={1} step={0.1} onChange={(v) => { setSettings({ effectsVolume: v }) }} onDone={() => { play('pista') }} />
