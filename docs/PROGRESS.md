@@ -25,6 +25,7 @@
 - [x] Terminal com cara de console: prompt `helena@estacao:~$` colorido na mesma linha da saída, abertura do Órbita Shell, erros em vermelho e pistas marcadas em verde, Tab completa comandos e nomes de registros (só com algo escrito, para não prender o foco), Ctrl+L limpa, Ctrl+C cancela a linha e clicar na tela leva o cursor ao comando
 - [x] Correio com cara de programa de e-mail: pesquisa, contagem de não lidos por pasta, linhas com remetente, dia da semana, clipe de anexo, assunto e prévia; leitura com endereços fictícios (@serra.rede), data por extenso, ações de responder e encaminhar desativadas (acesso remoto somente leitura) e anexos em cartões
 - [x] Mensagens com cara de app de conversa: lista com a última mensagem, hora e contagem de não lidas; separador do dia, balões agrupados por remetente com a foto ao lado do último, hora dentro do balão, dois tiques de lida nas suas mensagens e campo de escrever desativado (acesso remoto somente leitura)
+- [x] Explorador com cara de Windows: barra com voltar, avançar, subir, endereço e pesquisa; árvore de pastas aninhadas com contagem; sem arquivo aberto, lista de detalhes com nome, data, tipo e tamanho (o tipo some em janela estreita); cabeçalho do arquivo com tipo e tamanho; barra de status com a contagem de itens
 
 ## Pendente
 

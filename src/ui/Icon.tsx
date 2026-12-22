@@ -25,6 +25,7 @@ const shapes = {
   responderTodos: <path d="M8 6 2 12l6 6M13 6l-6 6 6 6M7 12h6a7 7 0 0 1 7 7" />,
   encaminhar: <path d="m14 6 6 6-6 6M20 12h-9a7 7 0 0 0-7 7" />,
   lixeira: <><path className="f" d="M6 7h12l-1 13H7z" /><path d="M4 7h16M9 7V4h6v3M10 11v6M14 11v6" /></>,
+  lupa: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></>,
   clipe: <path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9.5a1 1 0 0 1-2 0V8" />,
 } satisfies Record<string, ReactNode>
 
