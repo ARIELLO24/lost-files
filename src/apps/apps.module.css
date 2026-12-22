@@ -80,14 +80,20 @@
 .status { position: absolute; bottom: 0; left: 0; max-width: 70%; padding: 0.15rem 0.5rem; border: 1px solid #d0d0d0; border-width: 1px 1px 0 0; background: #f7f7f7; color: #333; font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
 .links { display: grid; gap: 0.2rem; margin-top: 1.2rem; }
 
-.term { display: flex; flex-direction: column; height: 100%; padding: 0.4rem 0.6rem; background: #0c0c0c; color: #cccccc; font: 0.875rem/1.5 var(--mono); }
-.out { flex: 1; overflow: auto; }
-.out p { min-height: 1.55em; white-space: pre-wrap; overflow-wrap: anywhere; }
-.out .cmd { color: #fff; }
-.session { display: flex; align-items: center; gap: 0.5rem; margin: -0.4rem -0.6rem 0.3rem; padding: 0.35rem 0.6rem; border-bottom: 1px solid #3a3a3a; background: #1a1a1a; color: #c8c8c8; font: 0.8125rem var(--sans); }
-.term form { display: flex; gap: 0.5rem; align-items: center; padding-top: 0.4rem; border-top: 1px solid #3a3a3a; }
-.term label { color: #c8c8c8; }
-.term input { flex: 1; min-width: 0; min-height: 1.9rem; padding: 0 0.3rem; border: 0; background: #0c0c0c; color: #fff; }
+/* Terminal: console escuro, prompt colorido na mesma linha da saída, como um shell de verdade. */
+.term { display: flex; flex-direction: column; height: 100%; background: #0c0c0c; color: #cccccc; font: 0.875rem/1.5 var(--mono); }
+.out { flex: 1; overflow: auto; padding: 0.5rem 0.7rem; cursor: text; scrollbar-color: #4a4a4a #0c0c0c; }
+.out p { min-height: 1.5em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.out .cmd { color: #f2f2f2; }
+.out .erro { color: #ff8080; }
+.out .ok { color: #7ee787; }
+.out .info { color: #f9d36b; }
+.prompt { color: #7ee787; font-weight: 700; }
+.line { display: flex; align-items: center; gap: 0.6ch; }
+.line input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: #f2f2f2; font: inherit; caret-color: #f2f2f2; caret-shape: block; outline: none; }
+.line input:focus-visible { outline: none; box-shadow: none; }
+.line:focus-within { outline: 1px dashed #6a6a6a; outline-offset: 3px; }
+.session { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.7rem; border-bottom: 1px solid #3a3a3a; background: #1a1a1a; color: #c8c8c8; font: 0.8125rem var(--sans); }
 
 .settings { container-type: inline-size; height: 100%; overflow: auto; padding: 1.2rem 1.6rem; background: #fff; }
 .account { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--edge-dark); }
