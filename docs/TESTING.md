@@ -5,7 +5,7 @@
 | `npm run lint` | ESLint, regras estritas e isolamento do motor |
 | `npm run typecheck` | TypeScript estrito |
 | `npm test` | Motor, caso, saves e terminal (Vitest) |
-| `npm run test:e2e` | Build de produção no Chromium (Playwright) |
+| `npm run test:e2e` | Build de produção no Chromium (Playwright), um teste por vez |
 | `npm run check` | Tudo acima |
 | `npm run test:browsers` | Mesmos testes em Firefox, WebKit e iPhone emulado (cerca de 10 min) |
 | `SITE_URL=https://ariello24.github.io/lost-files/ npx playwright test -g "caso completo"` | Joga o caso inteiro no site publicado |
