@@ -12,6 +12,10 @@
 .photo { max-width: 600px; margin: 0.4rem 0 1.2rem; }
 .photo img { width: 100%; }
 
+/* Dono dos arquivos, no topo da lista do Explorador. */
+.owner { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem; border-bottom: 1px solid var(--edge-dark); }
+.owner span { display: grid; color: var(--ink-soft); font-size: 0.75rem; }
+.owner b { color: var(--ink); font-size: 0.875rem; font-weight: 600; }
 .search { display: block; padding: 0.6rem; border-bottom: 1px solid var(--edge-dark); }
 .search input { width: 100%; }
 .input { min-height: 2rem; padding: 0.2rem 0.5rem; border: 1px solid var(--field); border-radius: 0; background: #fff; }

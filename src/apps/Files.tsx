@@ -9,6 +9,7 @@ import { AppIcon } from '../ui/AppIcon'
 import css from './apps.module.css'
 import { art } from './art'
 import { Body } from './Body'
+import { Portrait } from './Portrait'
 
 type FileItem = ItemOf<'document'> | ItemOf<'image'>
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -30,8 +31,10 @@ export function Files() {
 
   useEffect(() => { if (readable) dispatch({ type: 'read', item: readable }) }, [readable, dispatch])
 
+  const owner = gameCase.characters.find((c) => c.id === gameCase.computer.owner)?.name ?? gameCase.computer.user
   const list = (
     <>
+      <p className={css.owner}><Portrait size={32} /><span><b>{owner}</b>{tr('Arquivos de usuário')}</span></p>
       <label className={css.search}><span className="sr">{tr('Pesquisar arquivos')}</span>
         <input className={css.input} type="search" placeholder={tr('Pesquisar arquivos')} value={query} onChange={(e) => { setQuery(e.target.value) }} />
       </label>
