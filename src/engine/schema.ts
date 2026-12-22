@@ -41,7 +41,7 @@ export const ItemSchema = z.discriminatedUnion('kind', [
   z.strictObject({ ...itemBase, kind: z.literal('image'), folder: z.string(), name: z.string(), modified: z.string(), asset: Id, alt: z.string().min(20), body: Body }),
   z.strictObject({ ...itemBase, kind: z.literal('email'), box: z.enum(['entrada', 'enviados', 'lixeira']), from: z.string(), to: z.string(), subject: z.string(), date: z.string(), body: Body, attachments: z.array(Id).default([]) }),
   z.strictObject({ ...itemBase, kind: z.literal('chat'), contact: Id, messages: z.array(z.strictObject({ from: z.enum(['contato', 'voce']), time: z.string(), text: z.string() })).min(1) }),
-  z.strictObject({ ...itemBase, kind: z.literal('page'), url: z.string(), title: z.string(), author: z.string().optional(), favorite: z.boolean().default(false), mono: z.boolean().default(false), body: Body, links: z.array(z.strictObject({ label: z.string(), to: Id })).default([]) }),
+  z.strictObject({ ...itemBase, kind: z.literal('page'), url: z.string(), title: z.string(), site: z.string().optional(), author: z.string().optional(), favorite: z.boolean().default(false), mono: z.boolean().default(false), body: Body, links: z.array(z.strictObject({ label: z.string(), to: Id })).default([]) }),
 ])
 
 export const EvidenceSchema = z.strictObject({ id: Id, source: Id, title: z.string(), text: z.string(), tags: z.array(z.string()) })

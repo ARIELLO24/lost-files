@@ -20,6 +20,7 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 | `endings` | Desfechos; vence o de maior `priority` cuja condição valha |
 
 `author` em uma página (opcional) mostra quem publicou, com a foto de perfil se for o nome de um personagem ou as iniciais se não for.
+`site` em uma página (opcional) é o nome do site: aparece no cabeçalho e no rodapé da página, na aba e nos favoritos do Navegador, com um ícone da inicial numa cor fixa.
 
 `attachments` em um e-mail lista IDs de itens, abertos no aplicativo de cada um.
 

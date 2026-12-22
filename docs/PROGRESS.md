@@ -21,6 +21,7 @@
 - [x] Visual no estilo do Windows 10 e história movida para agosto de 2025 (pedido do responsável em 21/12/2026). Antes passou por uma versão ilustrada e por uma no estilo do Windows XP
 - [x] Fotos do caso (relógio, gato, posto) refeitas como renders 3D no Blender; caderno e mapa seguem desenhados, porque no jogo não são fotos
 - [x] Foto de perfil para cada personagem (Mensagens, Explorador, Correio, Navegador, Painel, Terminal, Configurações, avisos, entrada no computador e menu Órbita). São fotos de coisas, como muita gente usa: o gato de Helena, o microfone do rádio de Marta, o capacete de Davi, o mar de Lívia e o emblema da estação no perfil de Otávio. No Correio, remetentes sem foto (boletim, coral, papelaria, Anselmo) aparecem com as iniciais num círculo
+- [x] Navegador com cara de navegador de verdade: aba com o título e o ícone do site, botões de voltar, avançar, recarregar e página inicial, barra de endereço com estrela nos favoritos, barra de favoritos com ícones, barra de carregamento curta (some com movimento reduzido), endereço do link no canto ao passar o mouse e cada site com cabeçalho e rodapé próprios (campo `site` das páginas). O histórico também abre digitando rede://historico
 
 ## Pendente
 

@@ -16,6 +16,11 @@ const shapes = {
   subir: <path d="m5 15 7-7 7 7" />,
   descer: <path d="m5 9 7 7 7-7" />,
   certo: <path d="m4 12 6 6L20 6" />,
+  recarregar: <path d="M19 12a7 7 0 1 1-2-4.9M19 3.5V8h-4.5" />,
+  casa: <><path className="f" d="M6 10v10h12V10" /><path d="M3.5 11.5 12 4l8.5 7.5M10 20v-5h4v5" /></>,
+  estrela: <path className="f" d="m12 3.8 2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z" />,
+  globo: <><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c-3.2 3.5-3.2 12.5 0 16M12 4c3.2 3.5 3.2 12.5 0 16" /></>,
+  ir: <path d="M4 12h15M13 6l6 6-6 6" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof shapes
