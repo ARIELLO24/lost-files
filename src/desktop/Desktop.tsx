@@ -55,6 +55,14 @@ function Popover({ label, side, className = '', onClose, children }: { label: st
   )
 }
 
+// Aviso de mensagem ou e-mail mostra a foto de quem escreveu; os outros, o ícone do arquivo ou de aviso.
+function NoteIcon({ item, size }: { item?: string | undefined; size: number }) {
+  const found = gameCase.items.find((i) => i.id === item)
+  if (found?.kind === 'chat') return <Portrait id={found.contact} size={size} />
+  if (found?.kind === 'email') return <Portrait name={found.from} size={size} />
+  return <AppIcon name={found?.kind === 'document' ? 'documento' : found?.kind === 'image' ? 'imagem' : 'aviso'} size={size} />
+}
+
 export function Desktop() {
   const windows = useDesktop((s) => s.windows)
   const { open, focus, minimize, minimizeAll, cycle } = useDesktop.getState()
@@ -118,7 +126,7 @@ export function Desktop() {
       <div className={css.toasts} role="status">
         {toasts.map((t) => (
           <div key={t.id} className={css.toast}>
-            <AppIcon name="aviso" size={30} />
+            <NoteIcon item={t.item} size={30} />
             <p>{t.text}</p>
             {t.open && <button type="button" className={css.open} onClick={() => { t.open?.(); dismissToast(t.id) }}>{tr('Abrir')}</button>}
             <button type="button" aria-label={tr('Dispensar aviso')} onClick={() => { dismissToast(t.id) }}><Icon name="fechar" size={14} /></button>
@@ -156,7 +164,7 @@ export function Desktop() {
         <Popover label={tr('Avisos')} side="right" className={css.notes} onClose={closePop}>
           <h2 tabIndex={-1}>{tr('Avisos')}</h2>
           {notes.length === 0 && <p className={css.none}>{tr('Nenhum aviso novo.')}</p>}
-          {[...notes].reverse().map((n) => <button key={n.text} type="button" onClick={() => { if (n.item) openItem(n.item); setPop(null) }}>{n.text}</button>)}
+          {[...notes].reverse().map((n) => <button key={n.text} type="button" onClick={() => { if (n.item) openItem(n.item); setPop(null) }}><NoteIcon item={n.item} size={32} /><span>{n.text}</span></button>)}
         </Popover>
       )}
     </main>

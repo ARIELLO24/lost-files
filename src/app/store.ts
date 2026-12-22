@@ -10,7 +10,7 @@ import { play } from '../ui/sound'
 
 export const gameCase = loadCase()
 
-export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; open?: (() => void) | undefined }
+export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; open?: (() => void) | undefined; item?: string | undefined }
 
 interface GameState {
   phase: 'carregando' | 'menu' | 'iniciando' | 'jogando'
@@ -36,7 +36,7 @@ interface GameState {
   setSettings: (patch: Partial<Settings>) => void
   importSave: (text: string) => LoadResult
   exportSave: () => string
-  toast: (text: string, tone?: Toast['tone'], open?: () => void) => void
+  toast: (text: string, tone?: Toast['tone'], open?: () => void, item?: string) => void
   dismissToast: (id: number) => void
   dismissNotice: () => void
 }
@@ -92,7 +92,7 @@ export const useGame = create<GameState>()((set, get) => {
           if (fx.type !== 'notify') continue
           const { item } = fx
           play('aviso')
-          toast(fx.text, 'info', item ? () => { openItem(item) } : undefined)
+          toast(fx.text, 'info', item ? () => { openItem(item) } : undefined, item)
         }
       }
     }
@@ -180,9 +180,9 @@ export const useGame = create<GameState>()((set, get) => {
     },
     exportSave: () => JSON.stringify(makeSave(get().progress, get().settings), null, 2),
 
-    toast: (text, tone = 'info', open) => {
+    toast: (text, tone = 'info', open, item) => {
       const id = ++toastId
-      set((s) => ({ toasts: [...s.toasts, { id, text, tone, open }].slice(-3) }))
+      set((s) => ({ toasts: [...s.toasts, { id, text, tone, open, item }].slice(-3) }))
       setTimeout(() => { get().dismissToast(id) }, open ? 12000 : 6000)
     },
     dismissToast: (id) => { set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })) },
