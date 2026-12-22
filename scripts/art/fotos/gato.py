@@ -140,15 +140,50 @@ for o in (gato, cabeca, cauda):
     lisa = o.modifiers.new('liso', 'SMOOTH')
     lisa.factor, lisa.iterations = 1.0, 20
 
-orelha = material('orelha', (0.10, 0.085, 0.085), 0.7)
-pelo_orelha = pelo_material('pelo_orelha', (0.03, 0.03, 0.033), (0.20, 0.20, 0.21))
+def concha(nome, largura, altura, fundo, local, rot, m, espessura=0.0022):
+    """Orelha de gato: triângulo de lados quase retos, ponta arredondada e côncavo para a frente (-Y local)."""
+    nu, nv = 16, 12
+    vs, fs = [], []
+    for i in range(nu + 1):
+        u = i / nu
+        w = largura * (1 - u) ** 0.8 * (1 + 0.12 * math.sin(math.pi * u))
+        for j in range(nv + 1):
+            v = -1 + 2 * j / nv
+            x = v * w
+            z = altura * u * (1 - 0.1 * v * v * u)
+            y = fundo * (1 - v * v) * (1 - 0.55 * u) + 0.25 * altura * u * u * 0.3
+            vs.append((x, y, z))
+    for i in range(nu):
+        for j in range(nv):
+            a = i * (nv + 1) + j
+            fs.append((a, a + 1, a + nv + 2, a + nv + 1))
+    me = bpy.data.meshes.new(nome)
+    me.from_pydata(vs, [], fs)
+    o = bpy.data.objects.new(nome, me)
+    bpy.context.collection.objects.link(o)
+    o.location = local
+    o.rotation_euler = rot
+    for p in me.polygons:
+        p.use_smooth = True
+    o.modifiers.new('espessura', 'SOLIDIFY').thickness = espessura
+    o.modifiers.new('liso', 'SUBSURF').levels = 1
+    return dar(o, m)
+
+
+orelha = material('orelha', (0.14, 0.14, 0.15), 0.7)
+dentro = material('dentro_orelha', (0.42, 0.28, 0.26), 0.6, Subsurface_Weight=0.3)
+pelo_orelha = pelo_material('pelo_orelha', (0.04, 0.04, 0.045), (0.27, 0.27, 0.28))
+tufos = pelo_material('tufos', (0.25, 0.24, 0.23), (0.55, 0.53, 0.5))
 for lado in (-1, 1):
-    base = (cab[0] + RH[0] * 0.03 * lado + T[0] * 0.012, cab[1] + RH[1] * 0.03 * lado + T[1] * 0.012, cab[2] + 0.04)
-    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.024, radius2=0.004, depth=0.04, location=base, rotation=(math.radians(-22), math.radians(24 * lado), h))
-    o = bpy.context.object
-    o.scale = (1.0, 0.38, 1.0)
-    dar(suave(o), orelha)
-    pelo(o, pelo_orelha, 1800000 * PELO, 0.0035, ergue=0.5, direcao=(0, 0, 1), giro=0.0, raio=0.0002)
+    base = (cab[0] + RH[0] * 0.03 * lado + T[0] * 0.01, cab[1] + RH[1] * 0.03 * lado + T[1] * 0.01, cab[2] + 0.022)
+    giro = (math.radians(-16), math.radians(22 * lado), h)
+    fora = concha(f'orelha{lado}', 0.027, 0.037, 0.009, base, giro, orelha)
+    pelo(fora, pelo_orelha, 3500000 * PELO, 0.006, ergue=0.4, direcao=(0, 0, 1.2), giro=0.0, raio=0.0002)
+    # A parte de dentro, rosada, um pouco à frente, com tufos claros.
+    from mathutils import Euler, Vector
+    frente = Euler(giro).to_matrix() @ Vector((0, -0.0022, 0.004))
+    miolo = concha(f'miolo{lado}', 0.018, 0.028, 0.007, tuple(Vector(base) + frente), giro, dentro, espessura=0.0008)
+    pelo(miolo, tufos, 900000 * PELO, 0.01, ergue=0.9, direcao=(0, 0, 1.0), giro=0.0, raio=0.00015)
 
 pelagem = pelo_material('pelo', (0.035, 0.035, 0.04), (0.24, 0.24, 0.25), listras=C)
 pelo(gato, pelagem, 1100000 * PELO, 0.012, ergue=0.5, centro=C, giro=1.0, direcao=(0, 0, -0.15))

@@ -76,12 +76,106 @@ def chao(nome, cor, longe, escala=1.5):
 
 relva = chao('relva', (0.12, 0.17, 0.05), 900)
 grade('morro', -60, 60, -60, 60, 220, morro, relva)
-# Serras ao longe, cada vez mais azuladas.
-for i, (dist, alt, fase) in enumerate(((140, 28, 0.3), (260, 60, 1.7), (420, 110, 2.9))):
-    serra = chao(f'serra{i}', (0.16, 0.22, 0.10), 380 + i * 60, escala=0.012)
-    grade(f'serra{i}', -900, 900, dist, dist + 260, 260,
-          lambda x, y, a=alt, f=fase, d=dist: a * (0.5 + 0.3 * math.sin(x * 0.006 + f) + 0.2 * math.sin(x * 0.017 + f * 2)) * min(1, (y - d) / 60) - 6,
-          serra)
+
+
+def serra_material(nome):
+    """Mata e campo em manchas, pedra nas encostas íngremes e o ar da distância por cima."""
+    m = material(nome, (0.1, 0.14, 0.06), 0.9)
+    t = m.node_tree
+    N, L = t.nodes, t.links
+    b = no(m, 'BSDF_PRINCIPLED')
+    coord = N.new('ShaderNodeTexCoord')
+    mancha = N.new('ShaderNodeTexNoise')
+    mancha.inputs['Scale'].default_value = 0.018
+    mancha.inputs['Detail'].default_value = 8
+    mancha.inputs['Roughness'].default_value = 0.6
+    L.new(coord.outputs['Object'], mancha.inputs['Vector'])
+    campo = N.new('ShaderNodeValToRGB')
+    campo.color_ramp.elements[0].position = 0.45
+    campo.color_ramp.elements[0].color = (0.035, 0.06, 0.025, 1)
+    campo.color_ramp.elements[1].position = 0.6
+    campo.color_ramp.elements[1].color = (0.15, 0.19, 0.07, 1)
+    L.new(mancha.outputs['Fac'], campo.inputs['Fac'])
+    geo = N.new('ShaderNodeNewGeometry')
+    sep = N.new('ShaderNodeSeparateXYZ')
+    L.new(geo.outputs['Normal'], sep.inputs[0])
+    ingreme = N.new('ShaderNodeMapRange')
+    ingreme.inputs['From Min'].default_value = 0.82
+    ingreme.inputs['From Max'].default_value = 0.7
+    L.new(sep.outputs['Z'], ingreme.inputs['Value'])
+    pedra = N.new('ShaderNodeMix')
+    pedra.data_type = 'RGBA'
+    L.new(ingreme.outputs['Result'], pedra.inputs[0])
+    L.new(campo.outputs['Color'], pedra.inputs[6])
+    pedra.inputs[7].default_value = (0.16, 0.15, 0.13, 1)
+    # Copa das árvores: relevo miúdo.
+    copa = N.new('ShaderNodeTexNoise')
+    copa.inputs['Scale'].default_value = 0.35
+    copa.inputs['Detail'].default_value = 4
+    L.new(coord.outputs['Object'], copa.inputs['Vector'])
+    bump = N.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.6
+    bump.inputs['Distance'].default_value = 2.0
+    L.new(copa.outputs['Fac'], bump.inputs['Height'])
+    L.new(bump.outputs['Normal'], b.inputs['Normal'])
+    # Perspectiva aérea: 1 - e^(-d/k) puxa a cor para o ar e soma a luz espalhada.
+    cam = N.new('ShaderNodeCameraData')
+    div = N.new('ShaderNodeMath')
+    div.operation = 'DIVIDE'
+    div.inputs[1].default_value = -AR
+    L.new(cam.outputs['View Distance'], div.inputs[0])
+    exp_ = N.new('ShaderNodeMath')
+    exp_.operation = 'EXPONENT'
+    L.new(div.outputs[0], exp_.inputs[0])
+    nevoa = N.new('ShaderNodeMath')
+    nevoa.operation = 'SUBTRACT'
+    nevoa.inputs[0].default_value = 1.0
+    L.new(exp_.outputs[0], nevoa.inputs[1])
+    mix = N.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    L.new(nevoa.outputs[0], mix.inputs[0])
+    L.new(pedra.outputs[2], mix.inputs[6])
+    mix.inputs[7].default_value = (*NEVOA, 1)
+    L.new(mix.outputs[2], b.inputs['Base Color'])
+    b.inputs['Emission Color'].default_value = (*NEVOA, 1)
+    brilho = N.new('ShaderNodeMath')
+    brilho.operation = 'MULTIPLY'
+    brilho.inputs[1].default_value = LUZ_AR
+    L.new(nevoa.outputs[0], brilho.inputs[0])
+    L.new(brilho.outputs[0], b.inputs['Emission Strength'])
+    return m
+
+
+from mathutils import Vector, noise  # noqa: E402
+
+AR = float(os.environ.get('AR', '1100'))
+LUZ_AR = float(os.environ.get('LUZ_AR', '0.22'))
+NEVOA = (0.30, 0.40, 0.56)
+
+
+def serra(nome, y0, y1, x, amp, base, escala, semente, nx, ny):
+    def altura(px, py):
+        q = Vector((px * escala + semente, py * escala * 1.3 + semente * 0.7, semente))
+        # Crista arredondada: metade ridged, metade fbm, como as serras do sul, cobertas de mata.
+        r = 0.45 * noise.ridged_multi_fractal(q, 1.0, 2.0, 6, 1.0, 1.4) + 0.9 * (noise.fractal(q * 0.7, 0.8, 2.0, 6) + 0.6)
+        sobe = min(1.0, max(0.0, (py - y0) / ((y1 - y0) * 0.35)))
+        sobe = sobe * sobe * (3 - 2 * sobe)
+        return base + amp * (0.15 + 0.5 * r) * sobe
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=nx, y_subdivisions=ny, size=1)
+    o = bpy.context.object
+    o.name = nome
+    for v in o.data.vertices:
+        px = -x + (v.co.x + 0.5) * 2 * x
+        py = y0 + (v.co.y + 0.5) * (y1 - y0)
+        v.co = (px, py, altura(px, py))
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return dar(o, serra_material(nome))
+
+
+# Quatro camadas de serra: perto, campo e mata; longe, só o recorte azulado.
+for i, (y0, y1, amp, base, esc) in enumerate(((60, 420, 26, -10, 0.006), (380, 800, 55, -14, 0.004), (750, 1500, 130, -20, 0.0028), (1400, 2600, 260, -30, 0.0018))):
+    serra(f'serra{i}', y0, y1, 0.7 * y1 + 80, amp, base, esc, 3.1 + i * 7.3, 420, 120)
 
 # Capim perto da câmera.
 capim = material('capim', (0.20, 0.25, 0.07), 0.6)
@@ -227,5 +321,5 @@ for k in range(3):
 
 cam = camera((-2.8, -9.6, morro(-2.8, -9.6) + 1.6), (0.3, 0, Z0 + 1.7), lente=35, foco=10.0, f=5.6)
 cam.rotation_euler.rotate_axis('Z', math.radians(0.7))
-s.camera.data.clip_end = 3000
+s.camera.data.clip_end = 6000
 renderizar()
