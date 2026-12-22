@@ -8,6 +8,7 @@ import { tr } from '../ui/i18n'
 import { AppIcon } from '../ui/AppIcon'
 import css from './apps.module.css'
 import { Body } from './Body'
+import { Portrait } from './Portrait'
 
 const boxes = [['entrada', 'Caixa de entrada'], ['enviados', 'Enviados'], ['lixeira', 'Lixeira']] as const
 
@@ -28,7 +29,7 @@ export function Mail() {
     <section key={box}>
       <h3 className={css.group}>{tr(label)}</h3>
       {mails.filter((m) => m.box === box).map((m) => (
-        <Row key={m.id} current={m.id === id} unread={!progress.read.includes(m.id)} title={m.subject} icon={<AppIcon name="correio" size={24} />}
+        <Row key={m.id} current={m.id === id} unread={!progress.read.includes(m.id)} title={m.subject} icon={<Portrait name={m.box === 'enviados' ? m.to : m.from} size={32} />}
           sub={`${box === 'enviados' ? tr('Para') + ' ' + m.to : m.from}, ${m.date.slice(0, 5)}`} onClick={() => { setTarget('correio', m.id) }} />
       ))}
     </section>
@@ -36,11 +37,14 @@ export function Mail() {
   const detail = mail ? (
     <article className={css.doc}>
       <h3>{mail.subject}</h3>
-      <dl className={css.meta}>
-        <div><dt>{tr('De')}</dt><dd>{mail.from}</dd></div>
-        <div><dt>{tr('Para')}</dt><dd>{mail.to}</dd></div>
-        <div><dt>{tr('Data')}</dt><dd>{mail.date}</dd></div>
-      </dl>
+      <div className={css.sender}>
+        <Portrait name={mail.from} size={48} />
+        <dl className={css.meta}>
+          <div><dt>{tr('De')}</dt><dd>{mail.from}</dd></div>
+          <div><dt>{tr('Para')}</dt><dd>{mail.to}</dd></div>
+          <div><dt>{tr('Data')}</dt><dd>{mail.date}</dd></div>
+        </dl>
+      </div>
       <Body lines={mail.body} />
       {attached.length > 0 && (
         <section className={css.attached}>

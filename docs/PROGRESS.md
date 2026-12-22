@@ -20,7 +20,7 @@
 - [x] Inicialização: máquina ligando, entrada na conta e preparo da área de trabalho (cerca de 7 s em caso novo, 4 s ao continuar), sempre com opção de pular
 - [x] Visual no estilo do Windows 10 e história movida para agosto de 2025 (pedido do responsável em 21/12/2026). Antes passou por uma versão ilustrada e por uma no estilo do Windows XP
 - [x] Fotos do caso (relógio, gato, posto) refeitas como renders 3D no Blender; caderno e mapa seguem desenhados, porque no jogo não são fotos
-- [x] Foto de perfil para cada personagem (Mensagens, entrada no computador e menu Órbita). São fotos de coisas, como muita gente usa: o gato de Helena, o microfone do rádio de Marta, o capacete de Davi, o mar de Lívia e o emblema da estação no perfil de Otávio
+- [x] Foto de perfil para cada personagem (Mensagens, entrada no computador e menu Órbita). São fotos de coisas, como muita gente usa: o gato de Helena, o microfone do rádio de Marta, o capacete de Davi, o mar de Lívia e o emblema da estação no perfil de Otávio. No Correio, remetentes sem foto (boletim, coral, papelaria, Anselmo) aparecem com as iniciais num círculo
 
 ## Pendente
 

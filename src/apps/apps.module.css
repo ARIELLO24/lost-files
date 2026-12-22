@@ -1,4 +1,6 @@
 .doc h3 { margin-bottom: 0.15rem; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.sender { display: flex; align-items: flex-start; gap: 0.8rem; }
+.sender .meta { flex: 1; }
 .meta { margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--edge-dark); color: var(--ink-soft); font-size: 0.8125rem; }
 .meta div { display: flex; gap: 0.4rem; }
 .meta dt { min-width: 4.2rem; }
