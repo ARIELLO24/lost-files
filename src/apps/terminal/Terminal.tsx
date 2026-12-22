@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type KeyboardEvent, type SyntheticEvent } 
 import { gameCase, useGame } from '../../app/store'
 import { tr } from '../../ui/i18n'
 import css from '../apps.module.css'
+import { Portrait } from '../Portrait'
 import { runCommand } from './interpreter'
 
 interface Line { text: string; cmd?: boolean }
 
 export function Terminal() {
+  const owner = gameCase.characters.find((c) => c.id === gameCase.computer.owner)?.name ?? gameCase.computer.user
   const { dispatch } = useGame.getState()
   const [lines, setLines] = useState<Line[]>([{ text: 'Órbita. Terminal da estação.' }, { text: 'Digite ajuda para ver os comandos.' }])
   const [past, setPast] = useState<string[]>([])
@@ -34,6 +36,8 @@ export function Terminal() {
   }
   return (
     <div className={css.term}>
+      {/* De quem é a sessão: a conta do dono do computador. */}
+      <p className={css.session}><Portrait size={22} />{tr('Sessão de {nome}', { nome: owner })} · {gameCase.computer.place}</p>
       <div ref={out} className={css.out} role="log" tabIndex={0} aria-label={tr('Saída do terminal')}>
         {lines.map((l, i) => <p key={i} className={l.cmd ? css.cmd : ''}>{l.text}</p>)}
       </div>
