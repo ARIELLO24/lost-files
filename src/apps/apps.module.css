@@ -84,12 +84,11 @@
 .line:focus-within { outline: 1px dashed #6a6a6a; outline-offset: 3px; }
 .session { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.7rem; border-bottom: 1px solid #3a3a3a; background: #1a1a1a; color: #c8c8c8; font: 0.8125rem var(--sans); }
 
-.settings { container-type: inline-size; height: 100%; overflow: auto; padding: 1.2rem 1.6rem; background: #fff; }
+.settings { container-type: inline-size; height: 100%; min-width: 0; overflow: auto; padding: 1.2rem 1.6rem; background: #fff; }
 .account { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--edge-dark); }
 .account div { display: grid; gap: 0.1rem; color: var(--ink-soft); font-size: 0.8125rem; }
 .account strong { color: var(--ink); font: 300 1.375rem/1.3 var(--title); }
 .settings section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-bottom: 1.6rem; }
-.settings h3 { font: 300 1.375rem/1.3 var(--title); }
 .field { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; align-items: center; gap: 0.3rem 1rem; }
 .field input[type='range'] { width: 100%; min-width: 0; margin: 0; accent-color: var(--accent); }
 .check { display: flex; align-items: center; gap: 0.6rem; min-height: 2rem; }
@@ -119,9 +118,9 @@
 .mailRow[data-unread='true'] .mailSubject, .mailRow[data-unread='true'] .mailDate { color: #005a9e; }
 .letter { max-width: 52rem; }
 .letter h3 { margin: 0.9rem 0 0.8rem; font: 300 1.5rem/1.3 var(--title); overflow-wrap: anywhere; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--edge-dark); }
-.actions button { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.9rem; padding: 0 0.55rem; border: 0; background: none; color: #767676; font-size: 0.8125rem; }
-.actions span { margin-left: auto; color: var(--ink-soft); font-size: 0.75rem; }
+.mailActions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--edge-dark); }
+.mailActions button { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.9rem; padding: 0 0.55rem; border: 0; background: none; color: #767676; font-size: 0.8125rem; }
+.mailActions span { margin-left: auto; color: var(--ink-soft); font-size: 0.75rem; }
 .headers { flex: 1; min-width: 0; margin-bottom: 1.1rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--edge-dark); color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.55; overflow-wrap: anywhere; }
 .headers strong { color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
 .attached { max-width: 64ch; margin-top: 1.4rem; padding-top: 0.8rem; border-top: 1px solid var(--edge-dark); }
@@ -199,3 +198,47 @@
 @container (max-width: 56rem) {
   .details th:nth-child(3), .details td:nth-child(3) { display: none; }
 }
+
+/* Configurações: barra lateral de categorias e páginas, como no aplicativo de Configurações do Windows. */
+.sysWrap { container: sys / inline-size; height: 100%; }
+.sys { display: grid; grid-template-columns: 14rem minmax(0, 1fr); height: 100%; }
+.sysNav { display: flex; flex-direction: column; gap: 1px; padding: 0.8rem 0.4rem; overflow: auto; background: var(--face); border-right: 1px solid var(--edge-dark); }
+.sysNav button { display: flex; align-items: center; gap: 0.75rem; min-height: 2.4rem; padding: 0 0.8rem; border: 0; border-left: 3px solid transparent; background: none; font-size: 0.875rem; text-align: left; }
+.sysNav button:hover { background: #0000000a; }
+.sysNav button[aria-current='true'] { border-left-color: var(--accent); background: #0000000f; font-weight: 600; }
+.sysNav .sysHome { margin-bottom: 0.6rem; }
+.crumb { margin-bottom: 0.2rem; color: var(--ink-soft); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.settings h3 { margin-bottom: 0.3rem; font: 300 1.75rem/1.25 var(--title); }
+.subhead { margin-top: 0.8rem; font-size: 1rem; font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+.tile { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.9rem 1rem; border: 1px solid transparent; background: var(--face); text-align: left; }
+.tile:hover { border-color: #c8c8c8; background: #ebebeb; }
+.tile :global(.icon) { color: var(--accent); }
+.tile span { display: grid; gap: 0.1rem; }
+.tile strong { font-size: 0.9375rem; font-weight: 600; }
+.tile small { color: var(--ink-soft); font-size: 0.75rem; }
+.sample { padding: 0.7rem 0.9rem; border: 1px solid var(--edge-dark); background: var(--face); }
+.toggle { position: relative; }
+.toggle input { position: absolute; z-index: 1; opacity: 0; width: 2.75rem; height: 1.25rem; margin: 0; cursor: pointer; }
+.switch { flex: none; position: relative; width: 2.75rem; height: 1.25rem; border: 2px solid #333; border-radius: 0.7rem; background: #fff; transition: background 150ms; }
+.switch::after { content: ''; position: absolute; top: 2px; left: 3px; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #333; transition: left 150ms; }
+.toggle input:checked + .switch { border-color: var(--accent); background: var(--accent); }
+.toggle input:checked + .switch::after { left: calc(100% - 0.65rem - 3px); background: #fff; }
+.toggle input:focus-visible + .switch { outline: 2px solid #000; outline-offset: 2px; }
+.toggle small { margin-left: 0.3rem; color: var(--ink-soft); }
+.specs { display: grid; gap: 0.35rem; max-width: 36rem; font-size: 0.875rem; }
+.specs div { display: grid; grid-template-columns: minmax(9rem, 12rem) 1fr; gap: 1rem; }
+.specs dt { color: var(--ink-soft); }
+.keys { border-collapse: collapse; font-size: 0.875rem; }
+.keys th, .keys td { padding: 0.4rem 1rem 0.4rem 0; border-bottom: 1px solid var(--edge-dark); text-align: left; vertical-align: top; }
+.keys th { font-weight: 400; white-space: nowrap; }
+kbd { padding: 0.1rem 0.45rem; border: 1px solid #c8c8c8; border-bottom-width: 2px; border-radius: 3px; background: var(--face); font: 0.8125rem var(--mono); }
+.minor { color: var(--ink-soft); font-size: 0.8125rem; }
+.minor h3 { font-size: 1.125rem !important; }
+.sysBack { display: none; }
+@container sys (max-width: 40rem) {
+  .sys { grid-template-columns: minmax(0, 1fr); }
+  .sysNav, .crumb { display: none; }
+  .sysBack { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.2rem; margin: -0.4rem 0 0.4rem -0.4rem; padding: 0 0.4rem; border: 0; background: none; color: var(--accent); font-size: 0.875rem; }
+}
+

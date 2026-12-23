@@ -95,7 +95,7 @@ export function Mail() {
     const day = weekday(mail.date)
     detail = (
       <article className={css.letter}>
-        <div className={css.actions} role="toolbar" aria-label={tr('Ações do e-mail')}>
+        <div className={css.mailActions} role="toolbar" aria-label={tr('Ações do e-mail')}>
           {ACTIONS.map(([icon, label]) => <button key={icon} type="button" disabled title={tr('Acesso remoto: somente leitura')}><Icon name={icon} size={16} />{tr(label)}</button>)}
           <span>{tr('Somente leitura')}</span>
         </div>

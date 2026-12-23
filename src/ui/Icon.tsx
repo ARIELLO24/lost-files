@@ -25,6 +25,10 @@ const shapes = {
   responderTodos: <path d="M8 6 2 12l6 6M13 6l-6 6 6 6M7 12h6a7 7 0 0 1 7 7" />,
   encaminhar: <path d="m14 6 6 6-6 6M20 12h-9a7 7 0 0 0-7 7" />,
   lixeira: <><path className="f" d="M6 7h12l-1 13H7z" /><path d="M4 7h16M9 7V4h6v3M10 11v6M14 11v6" /></>,
+  som: <><path className="f" d="M4 9.5h4l5-4v13l-5-4H4z" /><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" /></>,
+  acesso: <><circle cx="12" cy="4.8" r="1.8" /><path d="M4.5 8.5 12 10l7.5-1.5M12 10v4.5l-3 6M12 14.5l3 6" /></>,
+  teclado: <><path className="f" d="M2.5 6.5h19v11h-19z" /><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1.5M6 13.5h1M8.5 14h7M17 13.5h1" /></>,
+  info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5M12 7.6v.4" /></>,
   lupa: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></>,
   clipe: <path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9.5a1 1 0 0 1-2 0V8" />,
 } satisfies Record<string, ReactNode>

@@ -219,6 +219,7 @@ test('exportar, reiniciar e importar o progresso', async ({ page }) => {
   await newGame(page)
   await markFiles(page, ['portaria.log'])
   const cfg = await launch(page, 'Configurações', 'config')
+  await cfg.getByRole('button', { name: 'Progresso', exact: true }).click()
   const download = page.waitForEvent('download')
   await cfg.getByRole('button', { name: 'Exportar progresso' }).click()
   const path = await (await download).path()
@@ -227,6 +228,7 @@ test('exportar, reiniciar e importar o progresso', async ({ page }) => {
   await expect(await launch(page, 'Painel', 'painel')).toContainText('Nenhuma pista ainda')
 
   const cfg2 = await launch(page, 'Configurações', 'config')
+  await cfg2.getByRole('button', { name: 'Progresso', exact: true }).click()
   await cfg2.getByLabel('Arquivo de progresso').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"version":1}') })
   await page.getByRole('dialog').getByRole('button', { name: 'Substituir' }).click()
   await expect(cfg2.getByRole('alert')).toContainText('não é um progresso válido')

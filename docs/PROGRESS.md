@@ -26,6 +26,7 @@
 - [x] Correio com cara de programa de e-mail: pesquisa, contagem de não lidos por pasta, linhas com remetente, dia da semana, clipe de anexo, assunto e prévia; leitura com endereços fictícios (@serra.rede), data por extenso, ações de responder e encaminhar desativadas (acesso remoto somente leitura) e anexos em cartões
 - [x] Mensagens com cara de app de conversa: lista com a última mensagem, hora e contagem de não lidas; separador do dia, balões agrupados por remetente com a foto ao lado do último, hora dentro do balão, dois tiques de lida nas suas mensagens e campo de escrever desativado (acesso remoto somente leitura)
 - [x] Explorador com cara de Windows: barra com voltar, avançar, subir, endereço e pesquisa; árvore de pastas aninhadas com contagem; sem arquivo aberto, lista de detalhes com nome, data, tipo e tamanho (o tipo some em janela estreita); cabeçalho do arquivo com tipo e tamanho; barra de status com a contagem de itens
+- [x] Configurações com cara de Windows: barra lateral de categorias (em janela estreita e no celular, os blocos do Início viram o menu e cada página ganha "‹ Configurações" para voltar; a janela abre com 760 px), Início com a conta e blocos de categoria, Facilidade de acesso com texto de exemplo e chave liga/desliga, Teclado em tabela de atalhos e Sobre com os dados do computador. No menu inicial do jogo continua uma página só. Corrigido: a barra de ações do Correio reaproveitava a classe dos botões das Configurações e os deixava cinza e sem borda
 
 ## Pendente
 
