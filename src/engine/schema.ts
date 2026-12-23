@@ -30,6 +30,8 @@ export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
 )
 
 const Body = z.array(z.string())
+/** Hora no formato HH:MM, de 00:00 a 23:59. */
+export const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
 const itemBase = {
   id: Id,
   /** Se presente, o item aparece trancado (com este aviso) antes de ser liberado; senão, fica oculto. */
@@ -59,6 +61,25 @@ export const PuzzleRuleSchema = z.discriminatedUnion('type', [
     ])).min(1),
   }),
   z.strictObject({ type: z.literal('order'), items: z.array(Option).min(3), answer: z.array(Id) }),
+  /**
+   * Linha do tempo montável. Fatos com hora certa entram sozinhos; os carimbados pelo relógio errado
+   * ficam soltos até o jogador digitar a hora real; os calculados entram quando a condição `when` vale.
+   * O enigma se resolve quando todos os fatos do relógio errado estão no lugar.
+   */
+  z.strictObject({
+    type: z.literal('timeline'),
+    /** Quantos minutos o relógio errado está adiantado (negativo se atrasado). */
+    offset: z.number().int(),
+    from: Time,
+    to: Time,
+    facts: z.array(z.discriminatedUnion('clock', [
+      z.strictObject({ id: Id, label: z.string(), evidence: Id, clock: z.literal('certo'), time: Time }),
+      z.strictObject({ id: Id, label: z.string(), evidence: Id, clock: z.literal('errado'), recorded: Time, time: Time }),
+      z.strictObject({ id: Id, label: z.string(), evidence: Id, clock: z.literal('calculado'), when: ConditionSchema, time: Time }),
+    ])).min(2),
+    /** Faixas desenhadas ao lado da linha entre dois fatos, quando os dois já estão nela. */
+    spans: z.array(z.strictObject({ label: z.string(), from: Id, to: Id })).default([]),
+  }),
 ])
 
 export const PuzzleSchema = z.strictObject({
@@ -121,6 +142,8 @@ export type Evidence = z.infer<typeof EvidenceSchema>
 export type Link = z.infer<typeof LinkSchema>
 export type Puzzle = z.infer<typeof PuzzleSchema>
 export type Ending = z.infer<typeof EndingSchema>
+export type TimelineRule = Extract<Puzzle['rule'], { type: 'timeline' }>
+export type Fact = TimelineRule['facts'][number]
 
 export const ProgressSchema = z.strictObject({
   caseId: Id,
@@ -134,6 +157,8 @@ export const ProgressSchema = z.strictObject({
   theory: z.record(Id, Id),
   ending: Id.nullable(),
   endingsSeen: z.array(Id),
+  /** Fatos da linha do tempo já postos no lugar pelo jogador (id do fato → hora real). */
+  placed: z.record(Id, Time).default({}),
   /** Tempo de jogo em segundos (só com a janela à vista). Saves antigos começam do zero. */
   playSeconds: z.number().int().min(0).default(0),
 })
@@ -148,7 +173,10 @@ export const SettingsSchema = z.strictObject({
 })
 export type Settings = z.infer<typeof SettingsSchema>
 
-export type Answer = { type: 'fields'; values: Record<string, string> } | { type: 'order'; order: string[] }
+export type Answer =
+  | { type: 'fields'; values: Record<string, string> }
+  | { type: 'order'; order: string[] }
+  | { type: 'times'; values: Record<string, string> }
 
 export type Action =
   | { type: 'read'; item: string }
@@ -156,6 +184,7 @@ export type Action =
   | { type: 'link'; a: string; b: string }
   | { type: 'solve'; puzzle: string; answer: Answer }
   | { type: 'hint'; puzzle: string }
+  | { type: 'place'; puzzle: string; fact: string; time: string }
   | { type: 'theorize'; field: string; option: string | null }
   | { type: 'conclude' }
   | { type: 'resume' }
@@ -170,6 +199,8 @@ export type Outcome =
   | { type: 'puzzle-solved'; id: string }
   | { type: 'puzzle-wrong'; id: string; correct: number; total: number }
   | { type: 'hint-shown'; id: string }
+  | { type: 'fact-placed'; id: string }
+  | { type: 'fact-wrong'; id: string }
   | { type: 'event-fired'; id: string }
   | { type: 'ending'; id: string }
   | { type: 'rejected'; reason: 'unavailable' | 'requirements' | 'invalid' }

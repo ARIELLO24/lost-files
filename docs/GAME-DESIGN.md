@@ -33,6 +33,8 @@ O computador está 47 minutos adiantado desde a queda de energia de 12/08. Porta
 
 **Motivo:** em 2023 Otávio mandou desligar o Posto Norte, cujas leituras de chuva impediam a Estrada do Mirante. O painel solar manteve o posto vivo e a antena nova de Helena voltou a captá-lo. Além disso, ele é consultor da obra e só recebe se o relatório de sábado for assinado.
 
+**A última noite** é uma linha do tempo montável, na aba própria do Painel. Portaria, diário do rádio e telemetria usam hora certa e entram sozinhos quando a pista é marcada. Três registros foram carimbados por este computador e chegam soltos: a última nota (19:43 → 18:56), a despedida (21:02 → 20:15) e a tentativa de apagar o sinal (21:09 → 20:22). O jogador digita a hora real de cada um; resposta digitada, sem lista de opções, para não dar para chutar. Com a linha montada, a faixa "Otávio na estação" (19:58–20:31) mostra a despedida e a tentativa de apagar caindo dentro dela, com Helena já na trilha. Resolver "A caminhada" acrescenta a curva do Mirante (19:35). Até 23/12/2026, este enigma era uma lista de 7 acontecimentos para ordenar; quem o resolveu na versão antiga vê a linha completa.
+
 **Opcionais:** as relações "Quem abriu a porta 317", "O preço de uma assinatura" e "Davi não tinha o que esconder" enriquecem o caso, mas não são exigidas.
 
 ## Dependências

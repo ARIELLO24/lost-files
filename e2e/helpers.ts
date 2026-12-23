@@ -87,20 +87,20 @@ export async function solveFields(page: Page, title: string, answers: Record<str
   await expect(win.getByRole('button', { name: 'Conferir' })).toHaveCount(0)
 }
 
+/** Monta a linha do tempo: o carimbo do computador é recusado; a hora corrigida prende o cartão. */
 export async function solveNight(page: Page) {
-  const title = 'A última noite'
-  const win = await openPuzzle(page, title)
-  const target = ['Davi sai da estação', 'Helena salva a última nota', 'Helena sai da estação', 'Estrondo na encosta norte', 'Otávio entra na estação pela primeira vez', 'O e-mail de despedida é enviado']
-  const rows = win.locator('form ol li')
-  for (const [i, label] of target.entries()) {
-    for (;;) {
-      const at = (await rows.allInnerTexts()).findIndex((t) => t.includes(label))
-      if (at <= i) break
-      await win.getByRole('button', { name: `Subir: ${label}` }).click()
-    }
+  const win = await launch(page, 'Painel', 'painel')
+  await win.getByRole('tab', { name: 'Linha do tempo' }).click()
+  const first = win.getByLabel('Hora real: Helena salva a última nota')
+  await first.fill('19:43')
+  await first.press('Enter')
+  await expect(win.getByText('Essa hora não bate')).toBeVisible()
+  for (const [label, time] of [['Helena salva a última nota', '18:56'], ['O e-mail de despedida é enviado', '20h15'], ['Alguém tenta apagar os registros do sinal C', '2022']] as const) {
+    await win.getByLabel(`Hora real: ${label}`).fill(time)
+    await win.getByRole('button', { name: `Pôr na linha: ${label}` }).click()
   }
-  await win.getByRole('button', { name: 'Conferir' }).click()
-  await expect(win.getByRole('button', { name: 'Conferir' })).toHaveCount(0)
+  await expect(win.getByText('Só havia uma pessoa na estação')).toBeFocused()
+  await expect(win.getByRole('listitem').filter({ hasText: 'O e-mail de despedida é enviado' })).toContainText('20:15')
 }
 
 export async function relate(page: Page, a: string, b: string, result: string) {

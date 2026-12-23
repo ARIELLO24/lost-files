@@ -1,10 +1,11 @@
-import { createProgress, gradeAnswer, holds, isAvailable, reduce, resolveEnding } from './engine'
+import { createProgress, gradeAnswer, holds, isAvailable, minutesOf, reduce, resolveEnding } from './engine'
 import { CaseManifestSchema, type Answer, type CaseManifest, type Condition, type Progress, type Puzzle } from './schema'
 
 export function correctAnswer(p: Puzzle): Answer {
-  return p.rule.type === 'order'
-    ? { type: 'order', order: p.rule.answer }
-    : { type: 'fields', values: Object.fromEntries(p.rule.fields.map((f) => [f.id, String(f.answer)])) }
+  const { rule } = p
+  if (rule.type === 'order') return { type: 'order', order: rule.answer }
+  if (rule.type === 'timeline') return { type: 'times', values: Object.fromEntries(rule.facts.filter((f) => f.clock === 'errado').map((f) => [f.id, f.time])) }
+  return { type: 'fields', values: Object.fromEntries(rule.fields.map((f) => [f.id, String(f.answer)])) }
 }
 
 function* leaves(cond: Condition): Generator<Condition> {
@@ -83,6 +84,25 @@ export function findProblems(c: CaseManifest): string[] {
       unique(p.id, items)
       if ([...items].sort().join() !== [...rule.answer].sort().join()) out.push(`${p.id}: a resposta não usa exatamente os itens listados`)
       if (gradeAnswer(p, { type: 'order', order: items }).correct === items.length) out.push(`${p.id}: já começa resolvido`)
+    } else if (rule.type === 'timeline') {
+      const facts = rule.facts.map((f) => f.id)
+      unique(p.id, facts)
+      if (minutesOf(rule.from) >= minutesOf(rule.to)) out.push(`${p.id}: a linha termina antes de começar`)
+      if (!rule.facts.some((f) => f.clock === 'errado')) out.push(`${p.id}: sem fato do relógio errado, o enigma já começa resolvido`)
+      for (const f of rule.facts) {
+        const where = `${p.id}/${f.id}`
+        ref(where, 'evidence', f.evidence)
+        const t = minutesOf(f.time)
+        if (t < minutesOf(rule.from) || t > minutesOf(rule.to)) out.push(`${where}: hora fora da linha`)
+        if (f.clock === 'calculado') checkCondition(where, f.when, false)
+        if (f.clock === 'errado' && (minutesOf(f.recorded) - rule.offset - t) % 1440 !== 0) out.push(`${where}: a hora real não é a registrada corrigida em ${String(rule.offset)} minutos`)
+      }
+      for (const sp of rule.spans) {
+        for (const id of [sp.from, sp.to]) if (!facts.includes(id)) out.push(`${p.id}: faixa "${sp.label}" cita fato inexistente "${id}"`)
+        const a = rule.facts.find((f) => f.id === sp.from)
+        const b = rule.facts.find((f) => f.id === sp.to)
+        if (a && b && minutesOf(a.time) >= minutesOf(b.time)) out.push(`${p.id}: faixa "${sp.label}" termina antes de começar`)
+      }
     } else {
       unique(p.id, rule.fields.map((f) => f.id))
       for (const f of rule.fields) if (f.input === 'select' && !f.options.some((o) => o.id === f.answer)) out.push(`${p.id}/${f.id}: resposta fora das opções`)
@@ -102,7 +122,7 @@ export function findProblems(c: CaseManifest): string[] {
   // Condições sem negação: se a exploração exaustiva alcança tudo, nenhuma ordem de jogo trava.
   const end = exploreAll(c)
   for (const e of c.evidence) if (!end.evidence.includes(e.id)) out.push(`pista inalcançável "${e.id}"`)
-  for (const p of c.puzzles) if (!holds(p.requires, end)) out.push(`enigma inalcançável "${p.id}"`)
+  for (const p of c.puzzles) if (!end.puzzles.includes(p.id)) out.push(`enigma inalcançável "${p.id}"`)
   for (const l of c.links) if (!end.links.includes(l.id)) out.push(`relação inalcançável "${l.id}"`)
   for (const ev of c.events) if (!end.events.includes(ev.id)) out.push(`evento inalcançável "${ev.id}"`)
   for (const i of c.items) if (!isAvailable(c, end, i.id)) out.push(`item nunca liberado "${i.id}"`)

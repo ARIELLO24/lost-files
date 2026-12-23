@@ -1,4 +1,4 @@
-import type { Action, Answer, CaseManifest, Condition, Ending, Item, Outcome, Progress, Puzzle } from './schema'
+import type { Action, Answer, CaseManifest, Condition, Ending, Fact, Item, Outcome, Progress, Puzzle } from './schema'
 
 /** Motor narrativo: funções puras, sem React, relógio, sorteio nem E/S. */
 
@@ -52,12 +52,17 @@ export function evaluateEvents(c: CaseManifest, s: Progress): Result {
 export function createProgress(c: CaseManifest): Progress {
   return evaluateEvents(c, {
     caseId: c.id, caseVersion: c.version, evidence: [], puzzles: [], links: [], events: [],
-    read: [], hints: {}, theory: {}, ending: null, endingsSeen: [], playSeconds: 0,
+    read: [], hints: {}, theory: {}, ending: null, endingsSeen: [], playSeconds: 0, placed: {},
   }).state
 }
 
 export function gradeAnswer(p: Puzzle, answer: Answer): { correct: number; total: number } {
   const { rule } = p
+  if (rule.type === 'timeline') {
+    const loose = rule.facts.filter((f) => f.clock === 'errado')
+    const values = answer.type === 'times' ? answer.values : {}
+    return { correct: loose.filter((f) => values[f.id] === f.time).length, total: loose.length }
+  }
   if (rule.type === 'order') {
     const order = answer.type === 'order' ? answer.order : []
     return { correct: rule.answer.filter((id, i) => order[i] === id).length, total: rule.answer.length }
@@ -81,6 +86,20 @@ export function reduce(c: CaseManifest, s: Progress, action: Action): Result {
   if (step.state === s) return step
   const settled = evaluateEvents(c, step.state)
   return { state: settled.state, outcomes: [...step.outcomes, ...settled.outcomes] }
+}
+
+/** Minutos desde a meia-noite de uma hora HH:MM. */
+export const minutesOf = (t: string): number => { const [h = 0, m = 0] = t.split(':').map(Number); return h * 60 + m }
+
+/**
+ * Estado de cada fato da linha do tempo, sem mexer no progresso.
+ * "fora": a pista de origem ainda não foi marcada. "solto": falta o jogador achar a hora real.
+ */
+export function factState(puzzleId: string, s: Progress, f: Fact): 'fora' | 'solto' | 'no-lugar' {
+  if (f.clock === 'calculado') return holds(f.when, s) ? 'no-lugar' : 'fora'
+  if (f.clock === 'errado' && (s.puzzles.includes(puzzleId) || s.placed[f.id] === f.time)) return 'no-lugar'
+  if (!s.evidence.includes(f.evidence)) return 'fora'
+  return f.clock === 'certo' ? 'no-lugar' : 'solto'
 }
 
 function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
@@ -118,6 +137,21 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
       const grade = gradeAnswer(p, action.answer)
       if (grade.correct < grade.total) return only({ type: 'puzzle-wrong', id: p.id, ...grade })
       return { state: { ...s, puzzles: [...s.puzzles, p.id] }, outcomes: [{ type: 'puzzle-solved', id: p.id }] }
+    }
+
+    case 'place': {
+      const p = c.puzzles.find((x) => x.id === action.puzzle)
+      if (!p || p.rule.type !== 'timeline' || s.puzzles.includes(p.id)) return reject('invalid')
+      if (!holds(p.requires, s)) return reject('requirements')
+      const { rule } = p
+      const fact = rule.facts.find((f) => f.id === action.fact)
+      if (fact?.clock !== 'errado' || factState(p.id, s, fact) !== 'solto') return reject('invalid')
+      if (action.time !== fact.time) return only({ type: 'fact-wrong', id: fact.id })
+      const placed = { ...s.placed, [fact.id]: fact.time }
+      const outcomes: Outcome[] = [{ type: 'fact-placed', id: fact.id }]
+      const done = rule.facts.every((f) => f.clock !== 'errado' || placed[f.id] === f.time)
+      if (done) outcomes.push({ type: 'puzzle-solved', id: p.id })
+      return { state: { ...s, placed, puzzles: done ? [...s.puzzles, p.id] : s.puzzles }, outcomes }
     }
 
     case 'hint': {

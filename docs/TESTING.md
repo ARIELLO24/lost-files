@@ -14,6 +14,7 @@
 ## Cobertura
 
 - **Caso:** referências, alcance de tudo (inclusive todo item liberado por algum evento), linha do tempo do desfecho contra os registros, 200 partidas aleatórias sem bloqueio, coerência dos horários (47 e 11 minutos), manifestos inválidos.
+- **Linha do tempo:** fatos de hora certa entram sozinhos, carimbo cru recusado, cada cartão preso uma vez, enigma resolvido no último, saves com horas inventadas recusados, save antigo sem cartões aceito, linha do enigma igual à do desfecho, manifestos com hora mal corrigida ou faixa quebrada recusados; no navegador, a linha montada pela interface, com erro e foco.
 - **Motor:** pré-condições, eventos únicos, dicas, relações, cada desfecho e o que falta para ele.
 - **Saves:** ida e volta, corrupção, versão, IDs inventados, tamanho, migração em sequência, IndexedDB.
 - **Navegador, 1366×768:** caso completo, os 4 desfechos, recarregar e continuar, janelas por mouse e teclado, início só com teclado, exportar e importar, save danificado, sem armazenamento, duas abas, anexos, clique do mouse, inicialização completa, curta e pulada, conclusão fechada no início, tela de falha, nenhuma requisição externa a partir do terminal e do navegador fictício.
@@ -22,6 +23,7 @@
 
 ## Resultado registrado
 
+23/12/2026, depois da linha do tempo montável, Windows 11, Node 22.17: `npm run check` concluído sem erros: lint e tipos limpos, 70 testes do Vitest, 32 do Playwright (o de capturas só roda sob demanda), incluindo um axe novo na aba Linha do tempo (cartões soltos, com erro e montada). Build: cerca de 143 KB de JS e 11 KB de CSS com gzip. Outros navegadores, com os builds já instalados (`FIREFOX_PATH` e `WEBKIT_PATH` apontando para firefox-1586 e webkit-2405): 59 de 60. A falha é o teste do clique do mouse no WebKit, que também falha na versão publicada antes desta mudança; o teste do som é posterior à última rodada nesses navegadores e ainda não foi investigado.
 23/12/2026, Windows 11, Node 22.17, `npm run check` concluído sem erros: lint e tipos limpos, 62 testes do Vitest, 31 do Playwright (o de capturas só roda sob demanda). Build: cerca de 145 KB de JS e 11 KB de CSS com gzip. Carga medida no Chromium emulando um Pixel 7 com 4G lento (150 ms, 1,6 Mbit/s) e CPU 4× mais lenta: menu em 2,1 s, 204 KB baixados.
 Antes, 21/12/2026, Windows 11, Node 22.17, `npm run check` concluído sem erros: lint e tipos limpos, 55 testes do Vitest, 30 do Playwright (o de capturas só roda sob demanda). Build: 134 KB de JS e 6 KB de CSS com gzip. `npm audit`: 0 vulnerabilidades.
 Outros navegadores, na mesma data: 48 de 48 em Firefox, WebKit e iPhone 14 emulado, usando builds do Playwright já instalados (firefox-1586 e webkit-2405, um pouco anteriores aos da versão 1.66).

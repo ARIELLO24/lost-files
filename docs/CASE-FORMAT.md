@@ -53,9 +53,23 @@ Tipos: `always`, `evidence`, `puzzle`, `link`, `theory` (só em desfechos), `all
 { "type": "order", "items": [{ "id": "b", "label": "B" }, { "id": "a", "label": "A" }, { "id": "c", "label": "C" }], "answer": ["a", "b", "c"] }
 ```
 
+Linha do tempo montável. `offset` é quanto o relógio errado está adiantado, em minutos. Fatos `certo` entram sozinhos quando a pista `evidence` é marcada; fatos `errado` ficam soltos até o jogador digitar a hora real (`time`, que deve ser `recorded` menos `offset`); fatos `calculado` entram quando `when` vale. O enigma se resolve quando todos os fatos `errado` estão no lugar. `spans` desenha uma faixa entre dois fatos quando os dois já estão na linha.
+
+```json
+{ "type": "timeline", "offset": 47, "from": "18:30", "to": "22:15",
+  "facts": [
+    { "id": "sai", "label": "Helena sai", "evidence": "ev-portaria", "clock": "certo", "time": "19:05" },
+    { "id": "nota", "label": "Última nota", "evidence": "ev-nota", "clock": "errado", "recorded": "19:43", "time": "18:56" },
+    { "id": "curva", "label": "Passa pela curva", "evidence": "ev-trilha", "clock": "calculado", "when": { "type": "puzzle", "id": "caminhada" }, "time": "19:35" }
+  ],
+  "spans": [{ "label": "Otávio na estação", "from": "entra", "to": "sai-otavio" }] }
+```
+
+O save guarda os cartões já postos em `placed` (id do fato → hora). Saves anteriores, sem esse campo, começam com `{}`.
+
 ## O que a validação recusa
 
-IDs duplicados, referências quebradas, item que nenhum evento chega a liberar, linha do tempo fora do desfecho resolvido, respostas fora das opções, enigma de ordem que já começa resolvido, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
+IDs duplicados, referências quebradas, item que nenhum evento chega a liberar, linha do tempo fora do desfecho resolvido, respostas fora das opções, enigma de ordem que já começa resolvido, linha do tempo cuja hora real não é a registrada corrigida, fato fora do intervalo `from`–`to` ou faixa que cita fato inexistente, enigma que a exploração completa não consegue resolver, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
 
 ## Imagens
 

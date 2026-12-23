@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { loadCase } from '../cases'
-import { clockAt, createProgress, evaluateEvents, isAvailable, linkStatus, reduce, resolveEnding, visibleItems } from '../engine/engine'
+import { clockAt, createProgress, evaluateEvents, factState, isAvailable, linkStatus, reduce, resolveEnding, visibleItems } from '../engine/engine'
 import type { Action, Progress } from '../engine/schema'
 import { correctAnswer, exploreAll } from '../engine/validate'
 
@@ -86,6 +86,50 @@ describe('enigmas e eventos', () => {
     const ids = visibleItems(c, start).map((v) => v.item.id)
     expect(ids).toContain('doc-telemetria')
     expect(ids).not.toContain('chat-davi-2')
+  })
+})
+
+describe('linha do tempo', () => {
+  const night = c.puzzles.find((p) => p.id === 'noite')
+  if (night?.rule.type !== 'timeline') throw new Error('"A última noite" deveria ser uma linha do tempo')
+  const { rule } = night
+  const fact = (id: string) => { const f = rule.facts.find((x) => x.id === id); if (!f) throw new Error(id); return f }
+  const open = { ...early, evidence: [...early.evidence, 'ev-portaria', 'ev-nota', 'ev-despedida', 'ev-diario'] }
+  const place = (f: string, time: string): Action => ({ type: 'place', puzzle: 'noite', fact: f, time })
+
+  test('hora certa entra sozinha; carimbo do computador fica solto; o calculado espera a caminhada', () => {
+    expect(factState('noite', open, fact('helena-sai'))).toBe('no-lugar')
+    expect(factState('noite', open, fact('despedida'))).toBe('solto')
+    expect(factState('noite', open, fact('porta-norte'))).toBe('fora')
+    expect(factState('noite', open, fact('curva'))).toBe('fora')
+    expect(factState('noite', { ...open, puzzles: [...open.puzzles, 'caminhada'] }, fact('curva'))).toBe('no-lugar')
+  })
+  test('hora errada, inclusive a do carimbo, não muda nada', () => {
+    for (const t of ['21:02', '20:16', 'oito']) {
+      const r = reduce(c, open, place('despedida', t))
+      expect(r.outcomes).toEqual([{ type: 'fact-wrong', id: 'despedida' }])
+      expect(r.state).toBe(open)
+    }
+  })
+  test('cada hora certa prende o cartão; o último resolve o enigma uma só vez', () => {
+    const one = reduce(c, open, place('despedida', '20:15'))
+    expect(one.outcomes).toEqual([{ type: 'fact-placed', id: 'despedida' }])
+    expect(factState('noite', one.state, fact('despedida'))).toBe('no-lugar')
+    expect(reduce(c, one.state, place('despedida', '20:15')).outcomes).toEqual([{ type: 'rejected', reason: 'invalid' }])
+    const done = reduce(c, play(one.state, place('nota', '18:56')), place('apagar', '20:22'))
+    expect(done.outcomes).toContainEqual({ type: 'puzzle-solved', id: 'noite' })
+    expect(done.state.puzzles.filter((id) => id === 'noite')).toHaveLength(1)
+    expect(done.state.placed).toEqual({ despedida: '20:15', nota: '18:56', apagar: '20:22' })
+  })
+  test('recusa fato de hora certa, fato inexistente e pista ainda não marcada', () => {
+    expect(reduce(c, open, place('helena-sai', '19:05')).outcomes).toEqual([{ type: 'rejected', reason: 'invalid' }])
+    expect(reduce(c, open, place('nada', '19:05')).outcomes).toEqual([{ type: 'rejected', reason: 'invalid' }])
+    expect(reduce(c, { ...open, evidence: open.evidence.filter((e) => e !== 'ev-nota') }, place('nota', '18:56')).outcomes).toEqual([{ type: 'rejected', reason: 'requirements' }])
+    expect(reduce(c, { ...open, puzzles: open.puzzles.filter((p) => p !== 'relogio') }, place('nota', '18:56')).outcomes).toEqual([{ type: 'rejected', reason: 'requirements' }])
+  })
+  test('quem resolveu a versão antiga, de ordenar, vê todos os cartões no lugar', () => {
+    const old = { ...open, puzzles: [...open.puzzles, 'noite'] }
+    for (const f of rule.facts) if (f.clock === 'errado') expect(factState('noite', old, f)).toBe('no-lugar')
   })
 })
 

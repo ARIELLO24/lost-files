@@ -35,6 +35,13 @@ test('os horários do caso fecham com o erro de 47 minutos e o ciclo de 11 minut
   for (const t of [...post, ...heard]) expect(Math.abs(t - (post[0] ?? 0)) % 11).toBe(0)
 })
 
+test('a linha do tempo do enigma bate com a do desfecho resolvido', () => {
+  const night = c.puzzles.find((p) => p.id === 'noite')
+  const told = new Set(c.endings.flatMap((e) => e.timeline.map((t) => t.time)))
+  if (night?.rule.type !== 'timeline') throw new Error('"A última noite" deveria ser uma linha do tempo')
+  for (const f of night.rule.facts) expect(told, f.id).toContain(`14/08 ${f.time}`)
+})
+
 test('a caminhada de Helena fecha com a portaria, o estrondo e a porta do abrigo', () => {
   const guide = c.items.find((i) => i.id === 'doc-trilha')
   const legs = guide?.kind === 'document' ? guide.body.flatMap((l) => { const m = /: (\d+) minutos/.exec(l); return m ? [Number(m[1]) * 1.5] : [] }) : []
@@ -94,6 +101,13 @@ describe('manifestos inválidos são recusados', () => {
   })
   test('bloqueio circular', () => {
     expect(broken((m) => { const p = m.puzzles.find((x) => x.id === 'caderno'); if (p) p.requires = { type: 'puzzle', id: 'origem' } })).toContain('enigma inalcançável "caderno"')
+  })
+  test('linha do tempo com hora real que não é a registrada corrigida, fora da linha ou faixa quebrada', () => {
+    const night = (m: CaseManifest) => { const r = m.puzzles.find((x) => x.id === 'noite')?.rule; if (r?.type !== 'timeline') throw new Error('noite'); return r }
+    expect(broken((m) => { const f = night(m).facts.find((x) => x.id === 'nota'); if (f) f.time = '18:57' })).toContain('corrigida em 47 minutos')
+    expect(broken((m) => { const f = night(m).facts.find((x) => x.id === 'otavio-volta'); if (f) f.time = '23:00' })).toContain('hora fora da linha')
+    expect(broken((m) => { night(m).spans.push({ label: 'X', from: 'otavio-sai', to: 'nada' }) })).toContain('fato inexistente "nada"')
+    expect(broken((m) => { night(m).spans.push({ label: 'X', from: 'otavio-sai', to: 'otavio-entra' }) })).toContain('termina antes de começar')
   })
   test('sem desfecho padrão', () => { expect(broken((m) => { m.endings = m.endings.filter((e) => e.id !== 'incompleto') })).toContain('always') })
   test('desfecho sempre encoberto por outro', () => {

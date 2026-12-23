@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { conclude, launch, markFiles, newGame, openPuzzle, truth, unlockConclusion } from './helpers'
+import { conclude, launch, markFiles, markMails, markPages, newGame, openPuzzle, solveClock, solveNight, solveNotebook, truth, unlockConclusion } from './helpers'
 
 async function audit(page: Page, where: string) {
   // Espera as transições terminarem: opacidade parcial distorce a medida de contraste.
@@ -9,6 +9,24 @@ async function audit(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(violations.map((v) => `${where}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([])
 }
+
+test('axe: linha do tempo com cartões soltos, com erro e montada', async ({ page }) => {
+  test.slow()
+  await newGame(page)
+  await markFiles(page, ['caderno_de_campo', 'ultima_nota', 'receptor.log', 'portaria.log'])
+  await markMails(page, ['Comunicado de afastamento'])
+  await markPages(page)
+  await solveNotebook(page)
+  await solveClock(page)
+  const win = await launch(page, 'Painel', 'painel')
+  await win.getByRole('tab', { name: 'Linha do tempo' }).click()
+  await audit(page, 'linha solta')
+  await win.getByLabel('Hora real: Helena salva a última nota').fill('19:43')
+  await win.getByRole('button', { name: 'Pôr na linha: Helena salva a última nota' }).click()
+  await audit(page, 'linha com erro')
+  await solveNight(page)
+  await audit(page, 'linha montada')
+})
 
 test('axe: telas principais sem violações WCAG A/AA', async ({ page }) => {
   test.slow()

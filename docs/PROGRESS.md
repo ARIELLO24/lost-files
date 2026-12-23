@@ -39,10 +39,19 @@
   - Validação: recusa item que nenhum evento libera e linha do tempo fora do desfecho resolvido; testes novos conferem a linha do tempo contra a portaria e os carimbos com 47 minutos de diferença
   - Desempenho: medido sem mudanças grandes (menu em 2,1 s num celular emulado com 4G lento e CPU 4× mais lenta, 204 KB); miniaturas do Painel carregam sob demanda
 
+- [x] Linha do tempo montável (23/12/2026, antes do playtest, a pedido do responsável):
+  - "A última noite" deixou de ser uma lista para ordenar e virou uma linha do tempo, na aba própria "Linha do tempo" do Painel (no celular, "Linha")
+  - Registros de hora certa entram sozinhos; os três carimbados pelo computador (última nota, despedida e tentativa de apagar o sinal) ficam soltos até o jogador digitar a hora real. Resposta digitada, sem opções; aceita 20:15, 20h15 ou 2015
+  - Faixa "Otávio na estação" ao lado da linha; a curva do Mirante entra depois de "A caminhada"
+  - O enigma agora também pede o registro do receptor (fonte da tentativa de apagar o sinal)
+  - Motor: regra `timeline`, ação `place`, campo `placed` no save (saves anteriores continuam válidos; quem resolveu a versão antiga vê a linha completa)
+  - Sem arrastar com o mouse, por decisão do responsável; fica como possível extra
+
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`). Pronto para começar: em 23/12/2026 o roteiro foi atualizado com a rodada de melhorias, e o site publicado, igual ao último commit, passou nos 31 testes do navegador (1 ignorado: capturas)
 - [ ] Ouvir e ajustar os sons, inclusive os da inicialização
+- [ ] Investigar o teste do clique do mouse, que falha no WebKit (webkit-2405) desde antes da linha do tempo
 - [ ] Testar em celular físico, Safari real e leitor de tela
 - [x] Commit inicial
 - [x] Publicação no GitHub Pages: https://ariello24.github.io/lost-files/

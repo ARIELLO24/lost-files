@@ -1,5 +1,6 @@
 import { useState, type SyntheticEvent } from 'react'
 import { gameCase, useGame } from '../../app/store'
+import { useDesktop } from '../../desktop/store'
 import { holds } from '../../engine/engine'
 import type { Answer, Puzzle } from '../../engine/schema'
 import { Button, Empty, Row, Split } from '../../ui/controls'
@@ -30,7 +31,9 @@ export function Puzzles() {
         <p>{puzzle.question}</p>
         {st === 'resolvido' && <p className={css.reward}>{puzzle.reward}</p>}
         {st === 'faltam pistas' && <p className={css.muted}>{puzzle.requiresNote}</p>}
-        {st === 'aberto' && <Solver key={puzzle.id} puzzle={puzzle} />}
+        {puzzle.rule.type === 'timeline'
+          ? st !== 'faltam pistas' && <div><Button primary={st === 'aberto'} onClick={() => { useDesktop.getState().setTarget('painel', 'linha') }}>{tr('Abrir a linha do tempo')}</Button></div>
+          : st === 'aberto' && <Solver key={puzzle.id} puzzle={puzzle} />}
       </article>
     )
   }
@@ -97,12 +100,20 @@ function Solver({ puzzle }: { puzzle: Puzzle }) {
         <p role="alert" className={css.wrong}>{feedback}</p>
         <div><Button primary type="submit">{tr('Conferir')}</Button></div>
       </form>
-      <section className={css.hints}>
-        {used > 0 && <ol>{puzzle.hints.slice(0, used).map((h) => <li key={h}>{h}</li>)}</ol>}
-        {used < puzzle.hints.length
-          ? <Button onClick={() => { dispatch({ type: 'hint', puzzle: puzzle.id }) }}>{used === 0 ? tr('Pedir uma dica') : tr('Outra dica ({n} de 3)', { n: used + 1 })}</Button>
-          : <p className={css.muted}>{tr('Você já viu todas as dicas deste enigma.')}</p>}
-      </section>
+      <Hints puzzle={puzzle} />
     </>
+  )
+}
+
+export function Hints({ puzzle }: { puzzle: Puzzle }) {
+  const used = useGame((s) => s.progress.hints[puzzle.id] ?? 0)
+  const { dispatch } = useGame.getState()
+  return (
+    <section className={css.hints}>
+      {used > 0 && <ol>{puzzle.hints.slice(0, used).map((h) => <li key={h}>{h}</li>)}</ol>}
+      {used < puzzle.hints.length
+        ? <Button onClick={() => { dispatch({ type: 'hint', puzzle: puzzle.id }) }}>{used === 0 ? tr('Pedir uma dica') : tr('Outra dica ({n} de 3)', { n: used + 1 })}</Button>
+        : <p className={css.muted}>{tr('Você já viu todas as dicas deste enigma.')}</p>}
+    </section>
   )
 }

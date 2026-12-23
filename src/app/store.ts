@@ -88,6 +88,8 @@ export const useGame = create<GameState>()((set, get) => {
       else if (o.type === 'link-known') toast(tr('Você já descobriu essa relação.'))
       else if (o.type === 'link-none') { play('errado'); toast(tr('Essas duas pistas, juntas, não dizem nada novo.')) }
       else if (o.type === 'puzzle-solved') play('certo')
+      else if (o.type === 'fact-placed') play('relacao')
+      else if (o.type === 'fact-wrong') play('errado')
       else if (o.type === 'puzzle-wrong') play('errado')
       else if (o.type === 'event-fired') {
         for (const fx of gameCase.events.find((e) => e.id === o.id)?.effects ?? []) {

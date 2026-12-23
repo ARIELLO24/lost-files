@@ -638,29 +638,38 @@
     },
     {
       "id": "noite", "title": "A última noite",
-      "question": "Coloque os acontecimentos de 14 de agosto na ordem em que realmente ocorreram.",
-      "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "relogio" }, { "type": "evidence", "id": "ev-portaria" }, { "type": "evidence", "id": "ev-nota" }, { "type": "evidence", "id": "ev-despedida" }, { "type": "evidence", "id": "ev-diario" }] },
-      "requiresNote": "Você precisa saber em qual relógio confiar e ter registros da porta, da última nota, da despedida e do rádio da Vila.",
+      "question": "Monte a noite de 14 de agosto em hora certa. Os registros de hora certa já entram na linha; os carimbados por este computador ficam soltos até você descobrir a hora real de cada um.",
+      "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "relogio" }, { "type": "evidence", "id": "ev-portaria" }, { "type": "evidence", "id": "ev-nota" }, { "type": "evidence", "id": "ev-despedida" }, { "type": "evidence", "id": "ev-diario" }, { "type": "evidence", "id": "ev-hora-padrao" }] },
+      "requiresNote": "Você precisa saber em qual relógio confiar e ter registros da porta, da última nota, da despedida, do rádio da Vila e do receptor.",
       "rule": {
-        "type": "order",
-        "items": [
-          { "id": "despedida", "label": "O e-mail de despedida é enviado" },
-          { "id": "helena-sai", "label": "Helena sai da estação" },
-          { "id": "estrondo", "label": "Estrondo na encosta norte" },
-          { "id": "nota", "label": "Helena salva a última nota" },
-          { "id": "otavio-sai", "label": "Otávio sai da estação pela primeira vez" },
-          { "id": "otavio-entra", "label": "Otávio entra na estação pela primeira vez" },
-          { "id": "davi-sai", "label": "Davi sai da estação" }
+        "type": "timeline",
+        "offset": 47,
+        "from": "18:30",
+        "to": "22:15",
+        "facts": [
+          { "id": "davi-sai", "label": "Davi sai da estação", "evidence": "ev-portaria", "clock": "certo", "time": "18:32" },
+          { "id": "nota", "label": "Helena salva a última nota", "evidence": "ev-nota", "clock": "errado", "recorded": "19:43", "time": "18:56" },
+          { "id": "helena-sai", "label": "Helena sai da estação", "evidence": "ev-portaria", "clock": "certo", "time": "19:05" },
+          { "id": "curva", "label": "Helena passa pela curva do Mirante", "evidence": "ev-trilha", "clock": "calculado", "when": { "type": "puzzle", "id": "caminhada" }, "time": "19:35" },
+          { "id": "estrondo", "label": "Estrondo na encosta norte", "evidence": "ev-diario", "clock": "certo", "time": "19:42" },
+          { "id": "otavio-entra", "label": "Otávio entra na estação", "evidence": "ev-portaria", "clock": "certo", "time": "19:58" },
+          { "id": "despedida", "label": "O e-mail de despedida é enviado", "evidence": "ev-despedida", "clock": "errado", "recorded": "21:02", "time": "20:15" },
+          { "id": "apagar", "label": "Alguém tenta apagar os registros do sinal C", "evidence": "ev-hora-padrao", "clock": "errado", "recorded": "21:09", "time": "20:22" },
+          { "id": "otavio-sai", "label": "Otávio sai da estação", "evidence": "ev-portaria", "clock": "certo", "time": "20:31" },
+          { "id": "porta-norte", "label": "A porta do Posto Norte abre", "evidence": "ev-telemetria", "clock": "certo", "time": "20:44" },
+          { "id": "otavio-volta", "label": "Otávio volta à estação", "evidence": "ev-portaria", "clock": "certo", "time": "22:10" }
         ],
-        "answer": ["davi-sai", "nota", "helena-sai", "estrondo", "otavio-entra", "despedida", "otavio-sai"]
+        "spans": [
+          { "label": "Otávio na estação", "from": "otavio-entra", "to": "otavio-sai" }
+        ]
       },
-      "wrongText": "Algum acontecimento está fora do lugar. Lembre-se: nem todos os horários vêm do mesmo relógio.",
+      "wrongText": "Essa hora não bate com os registros de hora certa. Pense em qual relógio carimbou esse registro.",
       "hints": [
-        "Só dois acontecimentos foram carimbados por este computador: a última nota e a despedida. Corrija esses dois.",
-        "19:43 menos 47 minutos dá 18:56. 21:02 menos 47 minutos dá 20:15.",
-        "Ordem: Davi sai (18:32), nota (18:56), Helena sai (19:05), estrondo (19:42), Otávio entra (19:58), despedida (20:15), Otávio sai (20:31)."
+        "Os cartões soltos foram carimbados por este computador. Os que já estão na linha vêm da portaria, do rádio da Vila e da telemetria, que usam hora certa.",
+        "O computador está 47 minutos adiantado: tire 47 minutos de cada carimbo. A nota das 19:43 vira 18:56.",
+        "Última nota: 18:56. Despedida: 20:15. Tentativa de apagar o sinal: 20:22."
       ],
-      "reward": "Quando a despedida foi enviada, às 20:15, Helena já tinha saído havia mais de uma hora. Só havia uma pessoa na estação."
+      "reward": "Quando a despedida foi enviada, às 20:15, Helena já tinha saído havia mais de uma hora. Só havia uma pessoa na estação, e sete minutos depois alguém tentou apagar o sinal."
     },
     {
       "id": "relatos", "title": "Quem mentiu?",

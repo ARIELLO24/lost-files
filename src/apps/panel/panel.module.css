@@ -60,10 +60,15 @@
 .opt input { flex: none; width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
 .muted { color: var(--ink-soft); }
 
+.short { display: none; }
+
 @container (max-width: 34rem) {
   .page { padding: 1.3rem 1.1rem; }
   .fields label { grid-template-columns: 1fr; }
-  .tabs button { flex: 1; padding: 0.3rem; }
+  .tabs { gap: 0.4rem; padding-inline: 0.5rem; }
+  .tabs button { flex: 1 1 auto; padding: 0.3rem 0.2rem; }
+  .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .short { display: inline; }
 }
 
 /* Selo das pistas que já fazem parte de uma relação descoberta e a contagem do que ainda dá para relacionar. */
@@ -71,3 +76,35 @@
 .item { position: relative; }
 .item .used { top: 0.3rem; left: auto; right: 0.4rem; }
 .ready { display: block; margin-top: 0.2rem; color: var(--ink-soft); }
+
+/* Linha do tempo: bandeja de cartões soltos ao lado da linha em hora certa; uma coluna em janela estreita. */
+.timeline { display: grid; align-content: start; gap: 1.2rem; height: 100%; overflow: auto; padding: 1.2rem 1.4rem; }
+.timeline h4 { margin-bottom: 0.6rem; font-size: 0.9375rem; font-weight: 600; }
+.lineCols { display: grid; grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr); align-items: start; gap: 1.6rem; max-width: 60rem; }
+.lineCols > :only-child { grid-column: 1 / -1; max-width: 40rem; }
+.tray { display: grid; gap: 0.6rem; }
+.loose { display: grid; gap: 0.35rem; padding: 0.7rem 0.8rem; border: 1px dashed #8a8a8a; background: #fff; box-shadow: 0 1px 3px #0002; }
+.loose p:first-child small { display: block; margin-top: 0.15rem; color: var(--ink-soft); font-size: 0.8125rem; }
+.loose label { font-size: 0.875rem; }
+.loose > div { display: flex; gap: 0.4rem; }
+.loose input { width: 6rem; font-family: var(--mono); }
+.loose .wrong:empty { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-bottom: 0.5rem; color: var(--ink-soft); font-size: 0.8125rem; }
+.legend li { display: flex; align-items: center; gap: 0.4rem; }
+.legend span { width: 0.35rem; height: 1rem; background: #b35900; }
+.line { display: grid; }
+.line li { display: grid; grid-template-columns: 3.4rem repeat(var(--spans), 0.9rem) minmax(0, 1fr); align-items: stretch; column-gap: 0.5rem; padding-top: min(calc(var(--gap) * 0.06rem), 2.8rem); }
+.line li:first-child { padding-top: 0; }
+.line time { padding-top: 0.45rem; font-family: var(--mono); font-size: 0.875rem; text-align: right; }
+.fact { position: relative; display: grid; gap: 0.15rem; padding: 0.4rem 0.7rem; border-left: 3px solid var(--accent); background: #fff; box-shadow: 0 1px 2px #0002; }
+.fact small { color: var(--ink-soft); font-size: 0.8125rem; }
+/* A faixa ocupa também o espaço entre as linhas, para parecer contínua. */
+.rail[data-on='true'] { margin-top: calc(-1 * min(calc(var(--gap) * 0.06rem), 2.8rem)); background: #b35900; }
+.rail[data-start='true'] { margin-top: 0.5rem; }
+.rail[data-end='true'] { margin-bottom: 0.5rem; }
+.lineHints { max-width: 42rem; }
+
+@container (max-width: 40rem) {
+  .timeline { padding: 1rem; }
+  .lineCols { grid-template-columns: minmax(0, 1fr); }
+}
