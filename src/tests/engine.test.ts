@@ -186,6 +186,36 @@ describe('desfechos', () => {
   test('sempre existe um desfecho', () => { expect(resolveEnding(c, start).id).toBe('incompleto') })
 })
 
+describe('acontecimentos durante a partida', () => {
+  const fired = (s: Progress) => s.events
+  test('o tempo lá fora chega com o progresso, no mesmo passo do relógio', () => {
+    const items = c.items.filter((i) => c.evidence.some((e) => e.source === i.id) && isAvailable(c, start, i.id)).map((i) => i.id)
+    let s = start
+    for (const id of items) {
+      const next = reduce(c, s, collect(id)).state
+      const before = s.evidence.length
+      s = next
+      if (before < 15 && s.evidence.length >= 15) break
+    }
+    expect(s.evidence.length).toBeGreaterThanOrEqual(15)
+    expect(fired(s)).toContain('clima-garoa')
+    expect(fired(s)).not.toContain('clima-nuvem')
+    expect(fired(play(s, { type: 'collect', item: 'nada' }))).toEqual(fired(s))
+  })
+  test('reações a relações e pistas disparam uma vez, inclusive a relação opcional', () => {
+    const s = play(start, collect('mail-despedida'), collect('mail-livia'), { type: 'link', a: 'ev-despedida', b: 'ev-estilo' })
+    expect(s.events).toContain('livia-sabia')
+    expect(isAvailable(c, s, 'chat-livia-falsa')).toBe(true)
+    const again = reduce(c, s, { type: 'link', a: 'ev-despedida', b: 'ev-estilo' })
+    expect(again.outcomes.some((o) => o.type === 'event-fired')).toBe(false)
+    expect(play(start, collect('mail-otavio-1')).events).toContain('otavio-correio')
+  })
+  test('o pedido de Otávio para encerrar a sessão traz o acesso.log, que só aparece com o memorando', () => {
+    expect(isAvailable(c, exploreAll(c), 'log-acesso')).toBe(true)
+    expect(visibleItems(c, start).some((v) => v.item.id === 'log-acesso')).toBe(false)
+  })
+})
+
 test('o relógio fictício avança só com o progresso', () => {
   expect(clockAt(c, start)).toBe('10:17')
   expect(clockAt(c, play(start, collect('log-portaria')))).toBe('10:19')

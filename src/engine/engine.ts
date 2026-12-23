@@ -4,12 +4,16 @@ import type { Action, Answer, CaseManifest, Condition, Ending, Fact, Item, Outco
 
 export interface Result { state: Progress; outcomes: Outcome[] }
 
+/** Passos de progresso: pistas, relações e enigmas (que valem 3). Só crescem. */
+export const steps = (s: Progress): number => s.evidence.length + s.links.length + s.puzzles.length * 3
+
 export function holds(cond: Condition, s: Progress): boolean {
   switch (cond.type) {
     case 'always': return true
     case 'evidence': return s.evidence.includes(cond.id)
     case 'puzzle': return s.puzzles.includes(cond.id)
     case 'link': return s.links.includes(cond.id)
+    case 'progress': return steps(s) >= cond.at
     case 'theory': return s.theory[cond.field] === cond.option
     case 'proof': { const ref = s.cited[cond.field]; return ref !== undefined && cond.of.includes(ref) }
     case 'all': return cond.of.every((c) => holds(c, s))
@@ -202,8 +206,7 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
 /** Relógio fictício: avança conforme o progresso, nunca conforme o tempo real. */
 export function clockAt(c: CaseManifest, s: Progress): string {
   const [h = 0, m = 0] = c.clock.start.split(':').map(Number)
-  const steps = s.evidence.length + s.links.length + s.puzzles.length * 3
-  const total = (h * 60 + m + steps * c.clock.minutesPerStep) % 1440
+  const total = (h * 60 + m + steps(s) * c.clock.minutesPerStep) % 1440
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
 }
 

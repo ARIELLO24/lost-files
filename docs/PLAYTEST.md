@@ -52,13 +52,14 @@ Pergunte nesta ordem, antes de comentar a história. Se a resposta for curta, pe
 10. Em que momento você não soube o que fazer?
 11. Como você descobriu que dava para relacionar duas pistas? A linha do Painel que diz quantas relações ainda faltam ajudou ou passou despercebida?
 12. Algo foi difícil de ler, clicar ou encontrar?
-13. Se jogou com som: os sons ajudaram, incomodaram ou passaram despercebidos?
+13. As mensagens que chegaram no meio da partida (Lívia, Marta, Otávio, Davi) ajudaram, atrapalharam ou passaram despercebidas?
+14. Se jogou com som: os sons ajudaram, incomodaram ou passaram despercebidos?
 
 **Geral**
 
-14. Quanto tempo você acha que jogou? Pareceu curto, bom ou longo?
-15. De 1 a 5, quanto você se divertiu? O que faria essa nota subir um ponto?
-16. Jogaria outro caso? Por quê?
+15. Quanto tempo você acha que jogou? Pareceu curto, bom ou longo?
+16. De 1 a 5, quanto você se divertiu? O que faria essa nota subir um ponto?
+17. Jogaria outro caso? Por quê?
 
 À distância, peça também uma captura da tela final, que mostra pistas, relações, enigmas, dicas usadas e o tempo de jogo.
 

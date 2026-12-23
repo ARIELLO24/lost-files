@@ -2,8 +2,8 @@ import { readdirSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { loadCase } from '../cases'
 import { createProgress, reduce } from '../engine/engine'
-import type { CaseManifest, Condition } from '../engine/schema'
-import { exploreAll, findProblems, parseCase } from '../engine/validate'
+import type { Action, CaseManifest, Condition } from '../engine/schema'
+import { correctAnswer, exploreAll, findProblems, parseCase } from '../engine/validate'
 
 const c = loadCase()
 const broken = (change: (m: CaseManifest) => void) => { const m = structuredClone(c); change(m); return findProblems(m).join('\n') }
@@ -67,6 +67,31 @@ test('nenhuma ordem de jogo trava: 200 partidas aleatórias chegam ao mesmo luga
     const done = exploreAll(c, s)
     for (const k of ['evidence', 'puzzles', 'links', 'events'] as const) expect([...done[k]].sort()).toEqual([...end[k]].sort())
   }
+})
+
+test('nenhuma ação, em qualquer ordem de jogo, dispara mais avisos do que cabem na tela (3)', () => {
+  const notes = (id: string) => c.events.find((e) => e.id === id)?.effects.filter((f) => f.type === 'notify').length ?? 0
+  let seed = 11
+  const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n }
+  let worst = 0
+  for (let run = 0; run < 200; run++) {
+    let s = createProgress(c)
+    for (let i = 0; i < 400 && s.puzzles.length < c.puzzles.length; i++) {
+      const pick = rnd(3)
+      const item = c.items[rnd(c.items.length)]
+      const link = c.links[rnd(c.links.length)]
+      const pair = link?.pairs[rnd(link.pairs.length)]
+      const puzzle = c.puzzles[rnd(c.puzzles.length)]
+      const action: Action | null = pick === 0 && item ? { type: 'collect', item: item.id }
+        : pick === 1 && pair ? { type: 'link', a: pair[0], b: pair[1] }
+        : puzzle ? { type: 'solve', puzzle: puzzle.id, answer: correctAnswer(puzzle) } : null
+      if (!action) continue
+      const r = reduce(c, s, action)
+      worst = Math.max(worst, r.outcomes.reduce((n, o) => n + (o.type === 'event-fired' ? notes(o.id) : 0), 0))
+      s = r.state
+    }
+  }
+  expect(worst).toBeLessThanOrEqual(3)
 })
 
 test('a linha do tempo do desfecho bate com os registros, descontados os 47 minutos do computador', () => {

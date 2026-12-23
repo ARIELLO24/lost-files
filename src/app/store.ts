@@ -58,6 +58,12 @@ export function openItem(id: string): void {
 }
 
 let toastId = 0
+/**
+ * No máximo três avisos na tela. Os que levam a algum lugar (mensagem ou arquivo novo, com "Abrir") esperam a vez;
+ * os simples, como "Pista guardada", só dão lugar ao mais novo, para a fila não se encher de avisos velhos.
+ */
+const MAX_TOASTS = 3
+let waiting: Toast[] = []
 let writes: Promise<unknown> = Promise.resolve()
 
 /** Uma aba avisa as outras quando começa a jogar; quem recebe o aviso para de salvar. */
@@ -105,8 +111,19 @@ export const useGame = create<GameState>()((set, get) => {
   const enter = (progress: Progress, coldStart = false) => {
     useDesktop.getState().reset()
     // A máquina só inicia para quem vem do menu; reiniciar ou importar durante o jogo não a desliga.
+    waiting = []
     set({ progress, coldStart, phase: get().phase === 'jogando' ? 'jogando' : 'iniciando', elsewhere: false, toasts: [], drafts: {}, orders: {} })
     tabs?.postMessage('jogando')
+  }
+
+  /** Mostra os que esperam enquanto houver lugar; o tempo de cada aviso só conta depois que ele aparece. */
+  const showWaiting = () => {
+    while (get().toasts.length < MAX_TOASTS) {
+      const next = waiting.shift()
+      if (!next) return
+      set((s) => ({ toasts: [...s.toasts, next] }))
+      setTimeout(() => { get().dismissToast(next.id) }, next.open ? 12000 : 6000)
+    }
   }
 
   if (tabs) tabs.onmessage = () => { set(get().phase === 'jogando' || get().phase === 'iniciando' ? { elsewhere: true } : { hasSave: true }) }
@@ -151,7 +168,7 @@ export const useGame = create<GameState>()((set, get) => {
       enter(progress)
     },
     enterDesktop: () => { if (get().phase === 'iniciando') set({ phase: 'jogando' }) },
-    toMenu: () => { set({ phase: 'menu', toasts: [] }) },
+    toMenu: () => { waiting = []; set({ phase: 'menu', toasts: [] }) },
 
     dispatch: (action) => {
       const { progress } = get()
@@ -191,11 +208,22 @@ export const useGame = create<GameState>()((set, get) => {
     exportSave: () => JSON.stringify(makeSave(get().progress, get().settings), null, 2),
 
     toast: (text, tone = 'info', open, item) => {
-      const id = ++toastId
-      set((s) => ({ toasts: [...s.toasts, { id, text, tone, open, item }].slice(-3) }))
-      setTimeout(() => { get().dismissToast(id) }, open ? 12000 : 6000)
+      const next: Toast = { id: ++toastId, text, tone, open, item }
+      const shown = get().toasts
+      if (shown.length >= MAX_TOASTS) {
+        const plain = shown.find((t) => !t.open)
+        if (plain) set({ toasts: shown.filter((t) => t !== plain) })
+        else if (!open) return
+      }
+      // Fila curta: o que passar disso continua nas Mensagens ou no Explorador, marcado como não lido.
+      waiting = [...waiting, next].slice(-MAX_TOASTS)
+      showWaiting()
     },
-    dismissToast: (id) => { set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })) },
+    dismissToast: (id) => {
+      waiting = waiting.filter((t) => t.id !== id)
+      set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }))
+      showWaiting()
+    },
     dismissNotice: () => { set({ notice: null }) },
   }
 })

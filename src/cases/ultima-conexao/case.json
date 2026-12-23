@@ -99,6 +99,57 @@
       ]
     },
     {
+      "id": "chat-livia-falsa", "kind": "chat", "contact": "livia",
+      "messages": [
+        { "from": "voce", "time": "hoje", "text": "A despedida não foi escrita pela Helena." },
+        { "from": "contato", "time": "hoje", "text": "Eu sabia. A Helena nunca escreveu “prezados” na vida." },
+        { "from": "contato", "time": "hoje", "text": "O doce do bilhete é o bolo de fubá da nossa mãe. Ela baixou a receita do meu blog na quarta à noite. Ninguém baixa receita de bolo para ir embora." }
+      ]
+    },
+    {
+      "id": "chat-marta-chuva", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "voce", "time": "hoje", "text": "O boletim escondeu a chuva da encosta norte. Os números de lá não foram medidos." },
+        { "from": "contato", "time": "hoje", "text": "O boletim dizia 41 mm! Se lá choveu o mesmo que nos outros postos, uns 160, a trilha da encosta não reabre tão cedo, nem com sol." },
+        { "from": "contato", "time": "hoje", "text": "Ainda bem que alguém está olhando os números de verdade. Vou avisar o pessoal da obra para ninguém subir por ali." }
+      ]
+    },
+    {
+      "id": "chat-davi-ordem", "kind": "chat", "contact": "davi",
+      "messages": [
+        { "from": "contato", "time": "hoje", "text": "Fiquei sabendo que você não caiu na história de que eu sumi com alguma coisa. Obrigado." },
+        { "from": "contato", "time": "hoje", "text": "O rádio foi para o conserto a pedido da Helena. Tem papel assinado por nós dois. Por enquanto, é só o que eu escrevo aqui." }
+      ]
+    },
+    {
+      "id": "chat-otavio-correio", "kind": "chat", "contact": "otavio",
+      "messages": [
+        { "from": "contato", "time": "hoje", "text": "Prezado(a), o sistema me informa que a correspondência da coordenação foi aberta." },
+        { "from": "contato", "time": "hoje", "text": "Aquelas mensagens são assunto interno e não têm relação com o afastamento de Helena. Peço discrição. Atenciosamente, Otávio Reis." }
+      ]
+    },
+    {
+      "id": "chat-otavio-sessao", "kind": "chat", "contact": "otavio",
+      "messages": [
+        { "from": "contato", "time": "hoje", "text": "Fui informado de que documentos antigos foram recuperados neste computador." },
+        { "from": "contato", "time": "hoje", "text": "Por segurança dos dados da estação, pedi à direção que encerre esta sessão remota. Atenciosamente, Otávio Reis." }
+      ]
+    },
+    {
+      "id": "chat-marta-garoa", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "contato", "time": "hoje", "text": "Começou a garoar aqui no vale. Lá em cima deve estar pior." },
+        { "from": "contato", "time": "hoje", "text": "Fico no rádio. Me chama quando achar alguma coisa." }
+      ]
+    },
+    {
+      "id": "chat-marta-nuvem", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "contato", "time": "hoje", "text": "A nuvem desceu na encosta. Daqui já não dá para ver o alto do morro." },
+        { "from": "contato", "time": "hoje", "text": "A equipe está pronta na porta do rádio, de capa e lanterna. Só falta saber para onde ir." }
+      ]
+    },
+    {
       "id": "doc-leiame", "kind": "document", "folder": "Área de Trabalho", "name": "leia-me.txt", "modified": "15/08/2025 10:10",
       "body": [
         "ACESSO REMOTO: COMO INVESTIGAR",
@@ -337,6 +388,17 @@
         "13/08   normal",
         "14/08   normal",
         "15/08   normal"
+      ]
+    },
+    {
+      "id": "log-acesso", "kind": "document", "folder": "Registros", "name": "acesso.log", "modified": "15/08/2025", "mono": true,
+      "body": [
+        "ACESSO REMOTO | SESSÃO ATUAL",
+        "15/08 10:12  sessão aberta, somente leitura",
+        "             pedido: L. Prado (familiar), M. Quintela (rádio da Vila)",
+        "             motivo: busca por pessoa sem contato",
+        "15/08 hoje   pedido de encerramento: O. Reis (coordenação)",
+        "             NEGADO: só quem pediu a sessão pode encerrá-la"
       ]
     },
     {
@@ -743,7 +805,14 @@
     { "id": "otavio-pressiona", "when": { "type": "puzzle", "id": "noite" }, "effects": [{ "type": "unlock", "item": "chat-otavio-pressao" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-pressao" }] },
     { "id": "davi-fala", "when": { "type": "puzzle", "id": "relatos" }, "effects": [{ "type": "unlock", "item": "chat-davi-2" }, { "type": "unlock", "item": "doc-rascunho" }, { "type": "unlock", "item": "doc-memorando" }, { "type": "notify", "text": "Davi Sarmento decidiu falar.", "item": "chat-davi-2" }] },
     { "id": "luz-na-encosta", "when": { "type": "puzzle", "id": "origem" }, "effects": [{ "type": "unlock", "item": "chat-marta-luz" }, { "type": "notify", "text": "Marta tem novidades sobre a encosta norte.", "item": "chat-marta-luz" }] },
-    { "id": "sete-minutos", "when": { "type": "puzzle", "id": "caminhada" }, "effects": [{ "type": "unlock", "item": "chat-marta-trilha" }, { "type": "notify", "text": "Marta respondeu sobre a trilha.", "item": "chat-marta-trilha" }] }
+    { "id": "sete-minutos", "when": { "type": "puzzle", "id": "caminhada" }, "effects": [{ "type": "unlock", "item": "chat-marta-trilha" }, { "type": "notify", "text": "Marta respondeu sobre a trilha.", "item": "chat-marta-trilha" }] },
+    { "id": "livia-sabia", "when": { "type": "link", "id": "link-forjada" }, "effects": [{ "type": "unlock", "item": "chat-livia-falsa" }, { "type": "notify", "text": "Lívia Prado enviou uma mensagem.", "item": "chat-livia-falsa" }] },
+    { "id": "marta-chuva", "when": { "type": "link", "id": "link-fraude" }, "effects": [{ "type": "unlock", "item": "chat-marta-chuva" }, { "type": "notify", "text": "Marta respondeu sobre a chuva.", "item": "chat-marta-chuva" }] },
+    { "id": "davi-agradece", "when": { "type": "link", "id": "link-davi" }, "effects": [{ "type": "unlock", "item": "chat-davi-ordem" }, { "type": "notify", "text": "Davi Sarmento enviou uma mensagem.", "item": "chat-davi-ordem" }] },
+    { "id": "otavio-correio", "when": { "type": "evidence", "id": "ev-ordem-apagar" }, "effects": [{ "type": "unlock", "item": "chat-otavio-correio" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-correio" }] },
+    { "id": "otavio-sessao", "when": { "type": "evidence", "id": "ev-memorando" }, "effects": [{ "type": "unlock", "item": "chat-otavio-sessao" }, { "type": "unlock", "item": "log-acesso" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-sessao" }, { "type": "notify", "text": "Registro atualizado: acesso.log", "item": "log-acesso" }] },
+    { "id": "clima-garoa", "when": { "type": "progress", "at": 15 }, "effects": [{ "type": "unlock", "item": "chat-marta-garoa" }, { "type": "notify", "text": "Marta Quintela enviou uma mensagem.", "item": "chat-marta-garoa" }] },
+    { "id": "clima-nuvem", "when": { "type": "progress", "at": 35 }, "effects": [{ "type": "unlock", "item": "chat-marta-nuvem" }, { "type": "notify", "text": "Marta Quintela enviou uma mensagem.", "item": "chat-marta-nuvem" }] }
   ],
   "conclusion": {
     "requires": { "type": "all", "of": [{ "type": "puzzle", "id": "caderno" }, { "type": "puzzle", "id": "relogio" }] },

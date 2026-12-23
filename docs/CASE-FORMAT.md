@@ -37,7 +37,9 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 ] }
 ```
 
-Tipos: `always`, `evidence`, `puzzle`, `link`, `theory` (só em desfechos), `proof` (só em desfechos), `all`, `any`.
+Tipos: `always`, `evidence`, `puzzle`, `link`, `theory` (só em desfechos), `proof` (só em desfechos), `progress`, `all`, `any`.
+
+`progress` vale quando o jogador soma `at` passos, a mesma conta do relógio fictício (pistas + relações + 3 por enigma): `{ "type": "progress", "at": 15 }`. Como só cresce, pode liberar conteúdo.
 
 `proof` vale quando a prova citada para a pergunta `field` está em `of` (ids de pistas ou de relações): `{ "type": "proof", "field": "autoria", "of": ["ev-portaria", "ev-rascunho"] }`. Para exigir resposta e prova, combine `theory` e `proof` num `all`. O save guarda as provas citadas em `cited` (pergunta → id); só dá para citar pista guardada ou relação descoberta. Saves anteriores, sem esse campo, começam com `{}`.
 

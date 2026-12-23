@@ -53,6 +53,13 @@
   - Todo desfecho mostra "Seu relatório", com as respostas e as provas citadas, sem marcar acertos
   - Motor: condição `proof` (só em desfechos), ação `cite`, campo `cited` no save (saves anteriores continuam válidos)
 
+- [x] Acontecimentos durante a partida (23/12/2026, a pedido do responsável):
+  - Reações a descobertas: Lívia (despedida falsa), Marta (chuva escondida), Davi (relação opcional sobre ele)
+  - Otávio sobe o tom: pede discrição ao ver a correspondência aberta e tenta encerrar a sessão quando o memorando aparece; `acesso.log` mostra o pedido negado
+  - Tempo lá fora: Marta conta a garoa e a nuvem descendo, por progresso (condição nova `progress`), sem prazo real
+  - Avisos: no máximo três na tela; os com "Abrir" esperam a vez (até três na fila), os simples dão lugar ao mais novo
+  - Nenhum acontecimento novo é pista; provas e desfechos não mudaram
+
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`). Pronto para começar: em 23/12/2026 o roteiro foi atualizado com a rodada de melhorias, e o site publicado, igual ao último commit, passou nos 31 testes do navegador (1 ignorado: capturas)

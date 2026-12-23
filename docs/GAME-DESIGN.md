@@ -60,6 +60,24 @@ flowchart TD
   P[4 respostas com prova] --> F
 ```
 
+## Acontecimentos durante a partida
+
+Além da abertura e de uma resposta para cada enigma resolvido, há reações ao que o jogador descobre. Nenhuma delas é pista nem aponta o próximo passo: só comentam o que já foi descoberto.
+
+| Quando | Quem | O quê |
+|---|---|---|
+| Relação "A despedida é falsa" | Lívia | "Eu sabia." O doce do bilhete é o bolo de fubá da mãe, cuja receita Helena baixou na quarta |
+| Relação "A chuva que o boletim escondeu" | Marta | Com uns 160 mm, a trilha não reabre tão cedo |
+| Relação opcional "Davi não tinha o que esconder" | Davi | Agradece; o rádio foi para o conserto a pedido de Helena |
+| Pista "Ordem para apagar o sinal" | Otávio | Pede discrição: a correspondência da coordenação foi aberta |
+| Pista "Memorando de 2023" | Otávio | Pede à direção que encerre a sessão; `acesso.log` aparece com o pedido negado (só quem pediu a sessão, Lívia e Marta, pode encerrá-la) |
+| 15 passos de progresso (relógio por volta das 10:47) | Marta | Começou a garoar no vale |
+| 35 passos (por volta das 11:27) | Marta | A nuvem desceu na encosta; a equipe espera para saber para onde ir |
+
+O tempo lá fora usa a condição `progress`, a mesma conta do relógio fictício (pistas + relações + 3 por enigma). Quem está travado não recebe nada: marca o ritmo, não é dica. Não há prazo real; nada se perde.
+
+Avisos na tela: no máximo três. Os que levam a algum lugar (com "Abrir") esperam a vez, até três na fila; os simples, como "Pista guardada", dão lugar ao mais novo. O que não aparecer continua não lido no aplicativo.
+
 ## Desfechos, por prioridade
 
 1. **Mistério resolvido:** quatro respostas certas, cada uma com uma prova aceita, mais "Quem mentiu?", "A origem do sinal" e "A caminhada".

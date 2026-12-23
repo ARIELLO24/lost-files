@@ -13,6 +13,8 @@ export type Condition =
   | { type: 'evidence'; id: string }
   | { type: 'puzzle'; id: string }
   | { type: 'link'; id: string }
+  /** O progresso chegou a `at` passos (pistas + relações + 3 por enigma), a mesma conta do relógio fictício. */
+  | { type: 'progress'; at: number }
   | { type: 'theory'; field: string; option: string }
   /** A prova citada para uma pergunta da conclusão está entre as aceitas (pistas ou relações). */
   | { type: 'proof'; field: string; of: string[] }
@@ -25,6 +27,7 @@ export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ type: z.literal('evidence'), id: Id }),
     z.strictObject({ type: z.literal('puzzle'), id: Id }),
     z.strictObject({ type: z.literal('link'), id: Id }),
+    z.strictObject({ type: z.literal('progress'), at: z.number().int().positive() }),
     z.strictObject({ type: z.literal('theory'), field: Id, option: Id }),
     z.strictObject({ type: z.literal('proof'), field: Id, of: z.array(Id).min(1) }),
     z.strictObject({ type: z.literal('all'), of: z.array(ConditionSchema).min(1) }),
