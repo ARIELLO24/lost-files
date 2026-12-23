@@ -1,6 +1,6 @@
 import caderno from '../assets/case/caderno.webp'
 import gato from '../assets/case/gato.webp'
-import mapa from '../assets/case/mapa.svg'
+import mapa from '../assets/case/mapa.webp'
 import davi from '../assets/case/perfil-davi.webp'
 import helena from '../assets/case/perfil-helena.webp'
 import livia from '../assets/case/perfil-livia.webp'

@@ -19,6 +19,8 @@ const fotos = {
   gato: { cena: 'gato', acabamento: { quente: 0.05, saturacao: 0.95, desbota: 0.02, vinheta: 0.3, grao: 0.045 } },
   // O caderno usa a página desenhada (caderno-tinta.svg) como tinta sobre o papel modelado, para a letra continuar legível.
   caderno: { cena: 'caderno', tinta: 'scripts/art/fotos/caderno-tinta.svg', acabamento: { quente: 0.04, saturacao: 0.95, desbota: 0.02, vinheta: 0.26, grao: 0.04 } },
+  // O mapa é a impressão de mapa-impresso.svg numa folha presa ao quadro de cortiça, de frente e com o norte para cima.
+  mapa: { cena: 'mapa', tinta: 'scripts/art/fotos/mapa-impresso.svg', acabamento: { quente: 0.03, saturacao: 0.95, desbota: 0.02, vinheta: 0.22, grao: 0.035 } },
   posto: { cena: 'posto', acabamento: { quente: 0.06, saturacao: 0.82, desbota: 0.05, vinheta: 0.28, grao: 0.05 } },
   'perfil-helena': { cena: 'gato', env: { PERTO: '1' }, tamanho: [400, 400], acabamento: celular },
   'perfil-marta': { cena: 'microfone', tamanho: [400, 400], acabamento: celular },
