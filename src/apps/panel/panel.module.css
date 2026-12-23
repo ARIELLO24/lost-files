@@ -111,3 +111,6 @@
   .timeline { padding: 1rem; }
   .lineCols { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Comando para digitar no Terminal, no enigma que se resolve lá. */
+.cmd { padding: 0.1rem 0.4rem; border: 1px solid var(--edge-dark); background: #f3f3f3; font-family: var(--mono); font-size: 0.875rem; }

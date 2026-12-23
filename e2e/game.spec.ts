@@ -38,7 +38,7 @@ test('enigma resolvido libera arquivo e sobrevive ao recarregar', async ({ page 
   await again.getByRole('button', { name: /sinal_317/ }).click()
   await expect(again).toContainText('TELEMETRIA AUTOMÁTICA')
   const panel = await launch(page, 'Painel', 'painel')
-  await expect(panel).toContainText('1 de 27 pistas')
+  await expect(panel).toContainText('1 de 28 pistas')
 })
 
 test('resposta errada dá retorno e dicas aparecem aos poucos', async ({ page }) => {
@@ -142,6 +142,39 @@ test('só com o teclado: do menu até guardar uma pista', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('Pista guardada: Relato de Marta')
 })
 
+test('cópia protegida: perguntas no Terminal só com o teclado, Ctrl+C cancela, e a cópia vira pista', async ({ page }) => {
+  await newGame(page)
+  const term = await launch(page, 'Terminal', 'terminal')
+  const input = term.getByRole('textbox', { name: 'comando' })
+  const log = term.getByRole('log')
+  await input.fill('desproteger copia_protegida')
+  await input.press('Enter')
+  await expect(log).toContainText('Veja no receptor.log')
+  await input.fill('marcar receptor')
+  await input.press('Enter')
+  await input.fill('desproteger copia_protegida')
+  await input.press('Enter')
+  await expect(log).toContainText('Pergunta 1 de 3')
+  await expect(term.getByRole('textbox', { name: 'resposta' })).toBeFocused()
+  await page.keyboard.press('Control+c')
+  await expect(log).toContainText('Cancelado.')
+  await input.fill('desp')
+  await input.press('Tab')
+  await page.keyboard.type('co')
+  await input.press('Tab')
+  await expect(input).toHaveValue('desproteger copia_protegida ')
+  await input.press('Enter')
+  const answer = term.getByRole('textbox', { name: 'resposta' })
+  for (const x of ['o Barômetro', 'Davi', 'bolo de fubá']) { await answer.fill(x); await answer.press('Enter') }
+  await expect(log).toContainText('Cópia desprotegida.')
+  await input.fill('marcar copia_protegida')
+  await input.press('Enter')
+  await expect(page.getByRole('status')).toContainText('Cópia protegida de Helena')
+  await input.fill('abrir-registro copia_protegida')
+  await input.press('Enter')
+  await expect(log).toContainText('Não apago.')
+})
+
 test('terminal e navegador ficam dentro do jogo', async ({ page, baseURL }) => {
   const outside: string[] = []
   page.on('request', (r) => { if (!r.url().startsWith(baseURL ?? '') && !/^(blob|data):/.test(r.url())) outside.push(r.url()) })
@@ -189,7 +222,7 @@ test('conclusão começa fechada, e a segunda pista ensina a relacionar', async 
   const tip = page.getByRole('status').locator('div').filter({ hasText: 'relacionar pares' })
   await tip.getByRole('button', { name: 'Abrir' }).click()
   await expect(panel.getByRole('tab', { name: 'Pistas' })).toHaveAttribute('aria-selected', 'true')
-  await expect(panel).toContainText('2 de 27 pistas')
+  await expect(panel).toContainText('2 de 28 pistas')
   await expect(panel).toContainText('Nenhuma relação nova com estas pistas')
 })
 
@@ -221,7 +254,7 @@ test('duas abas: a antiga para de salvar e pode retomar sem perder o que foi fei
   await expect(warning).toBeVisible()
   await warning.getByRole('button', { name: 'Continuar nesta aba' }).click()
   await expect(warning).toBeHidden()
-  await expect(await launch(page, 'Painel', 'painel')).toContainText('2 de 27 pistas')
+  await expect(await launch(page, 'Painel', 'painel')).toContainText('2 de 28 pistas')
   await expect(other.getByRole('dialog', { name: 'Jogo aberto em outra aba' })).toBeVisible()
 })
 
@@ -244,7 +277,7 @@ test('exportar, reiniciar e importar o progresso', async ({ page }) => {
   await expect(cfg2.getByRole('alert')).toContainText('não é um progresso válido')
   await cfg2.getByLabel('Arquivo de progresso').setInputFiles(path)
   await page.getByRole('dialog').getByRole('button', { name: 'Substituir' }).click()
-  await expect(await launch(page, 'Painel', 'painel')).toContainText('1 de 27 pistas')
+  await expect(await launch(page, 'Painel', 'painel')).toContainText('1 de 28 pistas')
 })
 
 test('save danificado: avisa e permite começar de novo', async ({ page }) => {
@@ -282,11 +315,11 @@ test('sem armazenamento, avisa e continua jogável', async ({ page }) => {
 test('área de trabalho: notas do caso acompanham o progresso, alfinetes ficam nos papéis e Esc fecha o menu', async ({ page }) => {
   await newGame(page)
   const notes = page.getByRole('complementary', { name: 'Notas do caso' })
-  await expect(notes).toContainText('0/27')
+  await expect(notes).toContainText('0/28')
   // Primeiros passos: a mensagem de Marta já abriu sozinha; o passo atual é marcar uma pista.
   await expect(notes.locator('li[aria-current="step"]')).toContainText('Marcar como pista')
   await markFiles(page, ['caderno_de_campo'])
-  await expect(notes).toContainText('1/27')
+  await expect(notes).toContainText('1/28')
   await expect(notes.locator('li[aria-current="step"]')).toContainText('relacione duas pistas')
   for (const id of ['mensagens', 'arquivos']) await app(page, id).getByRole('button', { name: 'Fechar' }).click()
   await notes.getByRole('button', { name: 'Abrir o quadro' }).click()

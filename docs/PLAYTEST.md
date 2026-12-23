@@ -88,6 +88,7 @@ Uma por pessoa. O desfecho mostra o tempo total de jogo (só conta com a página
 | Quem mentiu? | | | | |
 | A origem do sinal | | | | |
 | A caminhada | | | | |
+| A cópia protegida (opcional, no Terminal) | | | | |
 
 Anote também: frases espontâneas, momentos parado por mais de 2 minutos, pistas ignoradas e qualquer ajuda sua.
 

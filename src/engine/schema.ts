@@ -64,6 +64,8 @@ export const PuzzleRuleSchema = z.discriminatedUnion('type', [
     fields: z.array(z.discriminatedUnion('input', [
       z.strictObject({ input: z.literal('select'), id: Id, label: z.string(), options: z.array(Option).min(2), answer: Id }),
       z.strictObject({ input: z.literal('number'), id: Id, label: z.string(), answer: z.number().int() }),
+      /** Resposta digitada. Compara sem maiúsculas, acentos, pontuação nem artigo inicial; `answers` lista as formas aceitas. */
+      z.strictObject({ input: z.literal('text'), id: Id, label: z.string(), answers: z.array(z.string().min(1)).min(1) }),
     ])).min(1),
   }),
   z.strictObject({ type: z.literal('order'), items: z.array(Option).min(3), answer: z.array(Id) }),
@@ -98,6 +100,8 @@ export const PuzzleSchema = z.strictObject({
   wrongText: z.string(),
   hints: z.array(z.string()).length(3),
   reward: z.string(),
+  /** Se presente, o enigma se resolve no Terminal com `desproteger <terminal>`; o Painel só mostra a pergunta e as dicas. */
+  terminal: z.string().regex(/^[a-z0-9_-]+$/).optional(),
 })
 
 export const EffectSchema = z.discriminatedUnion('type', [

@@ -60,6 +60,20 @@ flowchart TD
   P[4 respostas com prova] --> F
 ```
 
+## A cópia protegida (opcional, no Terminal)
+
+O `receptor.log` termina com "ERRO: cópia protegida por H. Prado". A cópia, `copia_protegida.log`, aparece trancada em Registros desde o início; o enigma abre quando o registro do receptor é marcado. No Terminal, `desproteger copia_protegida` faz três perguntas que só quem conhece Helena responde, e que Otávio não saberia: por isso a tentativa dele de apagar o sinal falhou.
+
+| Pergunta | Resposta | Onde está |
+|---|---|---|
+| Quem prevê frente fria melhor que o boletim? | Barômetro (o gato) | Legenda de `barometro.jpg` |
+| Quem levou meu bilhete para a Lívia? | Davi | Relato de Lívia |
+| O que eu levo no sábado? | Bolo de fubá | Receita em Downloads e "levo o doce" do bilhete; Lívia confirma depois da despedida falsa |
+
+Respostas digitadas, sem maiúsculas, acentos, pontuação nem artigo inicial, com variações aceitas. O erro não diz qual resposta falhou; a contagem só aparece depois da segunda dica. As respostas não vão para o save.
+
+A cópia traz a única fala direta de Helena: Otávio mandou apagar, os números (171 mm contra 41 mm no boletim) não batem, ela vai "até onde o sinal nasce" e volta antes do almoço de sábado. Não diz onde ela está. Vira a pista "Cópia protegida de Helena", aceita como prova do motivo, e Marta responde quando ela é marcada. O enigma não é exigido para o desfecho resolvido; para torná-lo obrigatório, basta acrescentar `{ "type": "puzzle", "id": "copia" }` aos requisitos do desfecho.
+
 ## Acontecimentos durante a partida
 
 Além da abertura e de uma resposta para cada enigma resolvido, há reações ao que o jogador descobre. Nenhuma delas é pista nem aponta o próximo passo: só comentam o que já foi descoberto.
@@ -76,7 +90,7 @@ Além da abertura e de uma resposta para cada enigma resolvido, há reações ao
 
 O tempo lá fora usa a condição `progress`, a mesma conta do relógio fictício (pistas + relações + 3 por enigma). Quem está travado não recebe nada: marca o ritmo, não é dica. Não há prazo real; nada se perde.
 
-Avisos na tela: no máximo três. Os que levam a algum lugar (com "Abrir") esperam a vez, até três na fila; os simples, como "Pista guardada", dão lugar ao mais novo. O que não aparecer continua não lido no aplicativo.
+Avisos na tela: no máximo três. Os que levam a algum lugar (com "Abrir") esperam a vez, até três na fila. Os simples, como "Pista guardada", aparecem na hora (se a tela estiver cheia de mensagens, a mais antiga volta para o começo da fila) e só dão lugar a outro depois de 2 s na tela. O que não aparecer continua não lido no aplicativo.
 
 ## Desfechos, por prioridade
 

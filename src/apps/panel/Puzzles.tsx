@@ -31,7 +31,9 @@ export function Puzzles() {
         <p>{puzzle.question}</p>
         {st === 'resolvido' && <p className={css.reward}>{puzzle.reward}</p>}
         {st === 'faltam pistas' && <p className={css.muted}>{puzzle.requiresNote}</p>}
-        {puzzle.rule.type === 'timeline'
+        {puzzle.terminal !== undefined
+          ? st === 'aberto' && <TerminalHint puzzle={puzzle} command={puzzle.terminal} />
+          : puzzle.rule.type === 'timeline'
           ? st !== 'faltam pistas' && <div><Button primary={st === 'aberto'} onClick={() => { useDesktop.getState().setTarget('painel', 'linha') }}>{tr('Abrir a linha do tempo')}</Button></div>
           : st === 'aberto' && <Solver key={puzzle.id} puzzle={puzzle} />}
       </article>
@@ -78,6 +80,8 @@ function Solver({ puzzle }: { puzzle: Puzzle }) {
           <label key={f.id}><span>{f.label}</span>
             {f.input === 'number'
               ? <input className={appCss.input} inputMode="numeric" autoComplete="off" maxLength={6} value={values[f.id] ?? ''} onChange={(e) => { setValue(f.id, e.target.value) }} />
+              : f.input === 'text'
+              ? <input className={appCss.input} autoComplete="off" maxLength={60} value={values[f.id] ?? ''} onChange={(e) => { setValue(f.id, e.target.value) }} />
               : <select className={appCss.input} value={values[f.id] ?? ''} onChange={(e) => { setValue(f.id, e.target.value) }}>
                   <option value="">{tr('Escolha...')}</option>
                   {f.options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
@@ -100,6 +104,17 @@ function Solver({ puzzle }: { puzzle: Puzzle }) {
         <p role="alert" className={css.wrong}>{feedback}</p>
         <div><Button primary type="submit">{tr('Conferir')}</Button></div>
       </form>
+      <Hints puzzle={puzzle} />
+    </>
+  )
+}
+
+/** Enigma que se resolve no Terminal: o Painel mostra o comando, o atalho para o Terminal e as dicas. */
+function TerminalHint({ puzzle, command }: { puzzle: Puzzle; command: string }) {
+  return (
+    <>
+      <p>{tr('Resolva no Terminal. Digite:')} <code className={css.cmd}>desproteger {command}</code></p>
+      <div><Button primary onClick={() => { useDesktop.getState().open('terminal') }}>{tr('Abrir o Terminal')}</Button></div>
       <Hints puzzle={puzzle} />
     </>
   )

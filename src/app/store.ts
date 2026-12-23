@@ -10,7 +10,7 @@ import { play } from '../ui/sound'
 
 export const gameCase = loadCase()
 
-export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; open?: (() => void) | undefined; item?: string | undefined }
+export interface Toast { id: number; text: string; tone: 'info' | 'bom' | 'ruim'; open?: (() => void) | undefined; item?: string | undefined; since?: number }
 
 interface GameState {
   phase: 'carregando' | 'menu' | 'iniciando' | 'jogando'
@@ -60,10 +60,12 @@ export function openItem(id: string): void {
 let toastId = 0
 /**
  * No máximo três avisos na tela. Os que levam a algum lugar (mensagem ou arquivo novo, com "Abrir") esperam a vez;
- * os simples, como "Pista guardada", só dão lugar ao mais novo, para a fila não se encher de avisos velhos.
+ * os simples, como "Pista guardada", aparecem na hora e dão lugar ao mais novo depois de 2 s, para a fila não se encher de avisos velhos.
  */
 const MAX_TOASTS = 3
+const MIN_SHOWN = 2000
 let waiting: Toast[] = []
+const timers = new Map<number, ReturnType<typeof setTimeout>>()
 let writes: Promise<unknown> = Promise.resolve()
 
 /** Uma aba avisa as outras quando começa a jogar; quem recebe o aviso para de salvar. */
@@ -116,13 +118,23 @@ export const useGame = create<GameState>()((set, get) => {
     tabs?.postMessage('jogando')
   }
 
-  /** Mostra os que esperam enquanto houver lugar; o tempo de cada aviso só conta depois que ele aparece. */
+  /** Põe um aviso na tela; o tempo dele só começa a contar agora. */
+  const display = (t: Toast) => {
+    set((s) => ({ toasts: [...s.toasts, { ...t, since: Date.now() }] }))
+    timers.set(t.id, setTimeout(() => { get().dismissToast(t.id) }, t.open ? 12000 : 6000))
+  }
+  /** Tira da tela sem disparar a fila (quem chama decide o que entra no lugar). */
+  const remove = (id: number) => {
+    clearTimeout(timers.get(id))
+    timers.delete(id)
+    set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }))
+  }
+  /** Mostra os que esperam enquanto houver lugar. */
   const showWaiting = () => {
     while (get().toasts.length < MAX_TOASTS) {
       const next = waiting.shift()
       if (!next) return
-      set((s) => ({ toasts: [...s.toasts, next] }))
-      setTimeout(() => { get().dismissToast(next.id) }, next.open ? 12000 : 6000)
+      display(next)
     }
   }
 
@@ -210,18 +222,20 @@ export const useGame = create<GameState>()((set, get) => {
     toast: (text, tone = 'info', open, item) => {
       const next: Toast = { id: ++toastId, text, tone, open, item }
       const shown = get().toasts
-      if (shown.length >= MAX_TOASTS) {
-        const plain = shown.find((t) => !t.open)
-        if (plain) set({ toasts: shown.filter((t) => t !== plain) })
-        else if (!open) return
-      }
-      // Fila curta: o que passar disso continua nas Mensagens ou no Explorador, marcado como não lido.
-      waiting = [...waiting, next].slice(-MAX_TOASTS)
-      showWaiting()
+      if (shown.length < MAX_TOASTS) { waiting = [...waiting, next].slice(-MAX_TOASTS); showWaiting(); return }
+      // Tela cheia. Um aviso simples que já ficou 2 s na tela dá lugar a qualquer um.
+      const plain = shown.find((t) => !t.open && Date.now() - (t.since ?? 0) >= MIN_SHOWN)
+      if (plain) { remove(plain.id); display(next); return }
+      // Mensagem nova espera a vez; o que passar da fila continua não lido no aplicativo.
+      if (open) { waiting = [...waiting, next].slice(-MAX_TOASTS); return }
+      // Aviso simples aparece já: a mensagem mais antiga volta para o começo da fila, ou sai o simples mais antigo.
+      const first = shown.find((t) => t.open) ?? shown[0]
+      if (first) { remove(first.id); if (first.open) waiting = [first, ...waiting] }
+      display(next)
     },
     dismissToast: (id) => {
       waiting = waiting.filter((t) => t.id !== id)
-      set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }))
+      remove(id)
       showWaiting()
     },
     dismissNotice: () => { set({ notice: null }) },

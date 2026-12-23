@@ -5,7 +5,7 @@ export function correctAnswer(p: Puzzle): Answer {
   const { rule } = p
   if (rule.type === 'order') return { type: 'order', order: rule.answer }
   if (rule.type === 'timeline') return { type: 'times', values: Object.fromEntries(rule.facts.filter((f) => f.clock === 'errado').map((f) => [f.id, f.time])) }
-  return { type: 'fields', values: Object.fromEntries(rule.fields.map((f) => [f.id, String(f.answer)])) }
+  return { type: 'fields', values: Object.fromEntries(rule.fields.map((f) => [f.id, f.input === 'text' ? (f.answers[0] ?? '') : String(f.answer)])) }
 }
 
 function* leaves(cond: Condition): Generator<Condition> {
@@ -71,6 +71,7 @@ export function findProblems(c: CaseManifest): string[] {
   unique('evidence', c.evidence.map((x) => x.id))
   unique('links', c.links.map((x) => x.id))
   unique('puzzles', c.puzzles.map((x) => x.id))
+  unique('puzzles (terminal)', c.puzzles.flatMap((x) => (x.terminal ? [x.terminal] : [])))
   unique('events', c.events.map((x) => x.id))
   unique('theory', c.theory.map((x) => x.id))
   unique('endings', c.endings.map((x) => x.id))
@@ -119,8 +120,11 @@ export function findProblems(c: CaseManifest): string[] {
     } else {
       unique(p.id, rule.fields.map((f) => f.id))
       for (const f of rule.fields) if (f.input === 'select' && !f.options.some((o) => o.id === f.answer)) out.push(`${p.id}/${f.id}: resposta fora das opções`)
+      // No Terminal não há lista para escolher: só resposta digitada.
+      if (p.terminal !== undefined && rule.fields.some((f) => f.input === 'select')) out.push(`${p.id}: enigma do Terminal não pode ter campo de escolha`)
     }
   }
+  for (const p of c.puzzles) if (p.terminal !== undefined && p.rule.type !== 'fields') out.push(`${p.id}: enigma do Terminal precisa de regra "fields"`)
   checkCondition('conclusion', c.conclusion.requires, false)
   for (const e of c.endings) {
     checkCondition(e.id, e.requires, true)

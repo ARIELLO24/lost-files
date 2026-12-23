@@ -71,9 +71,17 @@ Linha do tempo montável. `offset` é quanto o relógio errado está adiantado, 
 
 O save guarda os cartões já postos em `placed` (id do fato → hora). Saves anteriores, sem esse campo, começam com `{}`.
 
+Campo de resposta digitada, comparado sem maiúsculas, acentos, pontuação nem artigo inicial:
+
+```json
+{ "input": "text", "id": "bilhete", "label": "Quem levou o bilhete?", "answers": ["Davi", "Davi Sarmento"] }
+```
+
+Com `"terminal": "copia_protegida"`, o enigma se resolve no Terminal com `desproteger copia_protegida`, uma pergunta por vez (os `label` dos campos). O Painel mostra o comando e as dicas. Só aceita regra `fields` sem campo `select`.
+
 ## O que a validação recusa
 
-IDs duplicados, referências quebradas, item que nenhum evento chega a liberar, linha do tempo fora do desfecho resolvido, respostas fora das opções, enigma de ordem que já começa resolvido, prova inexistente, prova fora de desfecho ou para pergunta inexistente, prova que a exploração completa não alcança, linha do tempo cuja hora real não é a registrada corrigida, fato fora do intervalo `from`–`to` ou faixa que cita fato inexistente, enigma que a exploração completa não consegue resolver, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
+IDs duplicados, referências quebradas, item que nenhum evento chega a liberar, linha do tempo fora do desfecho resolvido, respostas fora das opções, enigma de ordem que já começa resolvido, enigma do Terminal com campo de escolha, regra que não é `fields` ou nome repetido, prova inexistente, prova fora de desfecho ou para pergunta inexistente, prova que a exploração completa não alcança, linha do tempo cuja hora real não é a registrada corrigida, fato fora do intervalo `from`–`to` ou faixa que cita fato inexistente, enigma que a exploração completa não consegue resolver, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
 
 ## Imagens
 

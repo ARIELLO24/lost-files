@@ -122,7 +122,7 @@ describe('manifestos inválidos são recusados', () => {
   test('referência quebrada', () => { expect(broken((m) => { if (m.evidence[0]) m.evidence[0].source = 'nada' })).toContain('item inexistente "nada"') })
   test('ID duplicado', () => { expect(broken((m) => { if (m.items[0]) m.items.push(m.items[0]) })).toContain('duplicado') })
   test('resposta fora das opções', () => {
-    expect(broken((m) => { const r = m.puzzles[0]?.rule; if (r?.type === 'fields' && r.fields[0]) r.fields[0].answer = 'xis' })).toContain('fora das opções')
+    expect(broken((m) => { const r = m.puzzles[0]?.rule; const f = r?.type === 'fields' ? r.fields[0] : undefined; if (f?.input === 'select') f.answer = 'xis' })).toContain('fora das opções')
   })
   test('bloqueio circular', () => {
     expect(broken((m) => { const p = m.puzzles.find((x) => x.id === 'caderno'); if (p) p.requires = { type: 'puzzle', id: 'origem' } })).toContain('enigma inalcançável "caderno"')
@@ -139,6 +139,10 @@ describe('manifestos inválidos são recusados', () => {
     const add = (cond: Condition) => (m: CaseManifest) => { const r = m.endings.find((e) => e.id === 'resolvido')?.requires; if (r?.type === 'all') r.of.push(cond) }
     expect(broken(add({ type: 'proof', field: 'onde', of: ['ev-nada'] }))).toContain('prova inexistente "ev-nada"')
     expect(broken(add({ type: 'proof', field: 'lua', of: ['ev-mapa'] }))).toContain('pergunta inexistente "lua"')
+  })
+  test('enigma do Terminal com campo de escolha ou nome repetido', () => {
+    expect(broken((m) => { const p = m.puzzles.find((x) => x.id === 'caderno'); if (p) p.terminal = 'caderno' })).toContain('não pode ter campo de escolha')
+    expect(broken((m) => { const p = m.puzzles.find((x) => x.id === 'relogio'); if (p) { p.terminal = 'copia_protegida'; if (p.rule.type === 'fields') p.rule.fields = p.rule.fields.filter((f) => f.input !== 'select') } })).toContain('duplicado "copia_protegida"')
   })
   test('sem desfecho padrão', () => { expect(broken((m) => { m.endings = m.endings.filter((e) => e.id !== 'incompleto') })).toContain('always') })
   test('desfecho sempre encoberto por outro', () => {

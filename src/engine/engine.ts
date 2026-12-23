@@ -61,6 +61,11 @@ export function createProgress(c: CaseManifest): Progress {
   }).state
 }
 
+/** Texto para comparar: minúsculas, sem acentos, pontuação nem artigo no começo. "O Bolo de Fubá!" vira "bolo de fuba". */
+export function plain(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/^(o|a|os|as|um|uma) /, '')
+}
+
 export function gradeAnswer(p: Puzzle, answer: Answer): { correct: number; total: number } {
   const { rule } = p
   if (rule.type === 'timeline') {
@@ -75,7 +80,9 @@ export function gradeAnswer(p: Puzzle, answer: Answer): { correct: number; total
   const values = answer.type === 'fields' ? answer.values : {}
   const correct = rule.fields.filter((f) => {
     const v = values[f.id]?.trim() ?? ''
-    return f.input === 'number' ? /^\d+$/.test(v) && Number(v) === f.answer : v === f.answer
+    if (f.input === 'number') return /^\d+$/.test(v) && Number(v) === f.answer
+    if (f.input === 'text') return f.answers.some((a) => plain(a) === plain(v))
+    return v === f.answer
   }).length
   return { correct, total: rule.fields.length }
 }

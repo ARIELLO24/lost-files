@@ -44,6 +44,13 @@ test('axe: telas principais sem violações WCAG A/AA', async ({ page }) => {
   await openPuzzle(page, 'A caminhada')
   await audit(page, 'enigma')
   await unlockConclusion(page)
+  // Com o receptor.log marcado, a cópia protegida pode ser aberta no Terminal.
+  const term = await launch(page, 'Terminal', 'terminal')
+  await term.getByRole('textbox', { name: 'comando' }).fill('desproteger copia_protegida')
+  await term.getByRole('textbox', { name: 'comando' }).press('Enter')
+  await audit(page, 'terminal com perguntas')
+  await openPuzzle(page, 'A cópia protegida')
+  await audit(page, 'enigma do terminal')
   await conclude(page, truth)
   await audit(page, 'desfecho')
 })

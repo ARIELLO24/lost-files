@@ -150,6 +150,14 @@
       ]
     },
     {
+      "id": "chat-marta-carta", "kind": "chat", "contact": "marta",
+      "messages": [
+        { "from": "voce", "time": "hoje", "text": "A Helena deixou uma cópia protegida do sinal, com um recado. Pede que a cópia fique com você." },
+        { "from": "contato", "time": "hoje", "text": "É ela. Ninguém mais escreve assim, com o número antes de tudo." },
+        { "from": "contato", "time": "hoje", "text": "Guarda essa cópia. Quando a equipe sair, quero que ela vá junto com a sua conclusão." }
+      ]
+    },
+    {
       "id": "doc-leiame", "kind": "document", "folder": "Área de Trabalho", "name": "leia-me.txt", "modified": "15/08/2025 10:10",
       "body": [
         "ACESSO REMOTO: COMO INVESTIGAR",
@@ -402,6 +410,24 @@
       ]
     },
     {
+      "id": "log-copia", "kind": "document", "folder": "Registros", "name": "copia_protegida.log", "modified": "14/08/2025 19:40", "mono": true,
+      "lockedNote": "Protegido por H. Prado. Para abrir, use o Terminal: desproteger copia_protegida",
+      "body": [
+        "CÓPIA PROTEGIDA | SINAL C | H. PRADO",
+        "Salva em 14/08 19:40 (hora deste computador)",
+        "",
+        "Último pacote do sinal C: 14/08 19:30. Chuva em 72 h: 171 mm.",
+        "Boletim nº 214, mesma encosta: 41 mm (estimados).",
+        "Limite de segurança: 120 mm.",
+        "",
+        "Para quem abrir:",
+        "O Otávio mandou apagar tudo isto antes de sábado. Não apago. Protegi com perguntas que ele não sabe responder.",
+        "Os números do sinal C não batem com o boletim, e eu quero ver com os próprios olhos de onde eles vêm.",
+        "Vou até onde o sinal nasce e volto antes do almoço de sábado. Se eu me atrasar, entreguem esta cópia à Marta. Ela sabe o que fazer com um número.",
+        "H."
+      ]
+    },
+    {
       "id": "doc-rascunho", "kind": "document", "folder": "Registros/Recuperados", "name": "rascunhos_correio.txt", "modified": "14/08/2025 21:02",
       "lockedNote": "Recuperação incompleta. O sistema precisa saber quem usava o computador naquela noite para remontar o arquivo.",
       "body": [
@@ -621,6 +647,7 @@
     { "id": "ev-obra", "source": "page-obra", "title": "Contrato da Estrada do Mirante", "text": "Otávio Reis é consultor da obra e recebe na assinatura de sábado. Se a chuva passar do limite, perde o contrato e o pagamento.", "tags": ["Otávio", "chuva"] },
     { "id": "ev-estrada-leite", "source": "mail-anselmo", "title": "Estrada do leite", "text": "Existe outro caminho até o abrigo velho, por trás do morro, longe da trilha. O trator passa.", "tags": ["lugar"] },
     { "id": "ev-rascunho", "source": "doc-rascunho", "title": "Rascunhos da despedida", "text": "O primeiro rascunho falava de Helena em terceira pessoa. Alguém foi corrigindo até parecer escrito por ela.", "tags": ["despedida"] },
+    { "id": "ev-copia", "source": "log-copia", "title": "Cópia protegida de Helena", "text": "Helena salvou o sinal C antes da ordem de apagar: 171 mm de chuva em 72 horas, contra 41 mm no boletim. Protegeu a cópia de Otávio e foi conferir de onde vinham os números.", "tags": ["sinal", "chuva", "Helena"] },
     { "id": "ev-memorando", "source": "doc-memorando", "title": "Memorando de 2023", "text": "Otávio mandou desligar o Posto Norte porque as leituras de chuva atrasavam a estrada. Passou a estimar os números pessoalmente.", "tags": ["Otávio", "chuva"] }
   ],
   "links": [
@@ -795,6 +822,28 @@
         "Curva: 30 minutos, às 19:35, antes do estrondo. Percurso todo: 66 minutos mais 33, ou seja, 99. Saindo às 19:05, ela chega às 20:44."
       ],
       "reward": "Helena passou pela curva às 19:35, sete minutos antes do barranco. Chegaria ao abrigo às 20:44, a mesma hora em que o sinal 317 registrou a porta aberta. Marta precisa saber disso."
+    },
+    {
+      "id": "copia", "title": "A cópia protegida",
+      "question": "Helena protegeu uma cópia do sinal com perguntas que só quem a conhece responde.",
+      "requires": { "type": "evidence", "id": "ev-hora-padrao" },
+      "requiresNote": "O sistema ainda não sabe por que você quer esta cópia. Veja no receptor.log o que aconteceu com os registros do sinal.",
+      "terminal": "copia_protegida",
+      "rule": {
+        "type": "fields",
+        "fields": [
+          { "input": "text", "id": "frente-fria", "label": "Quem prevê frente fria melhor que o boletim?", "answers": ["Barômetro", "gato", "gato Barômetro", "Barômetro o gato"] },
+          { "input": "text", "id": "bilhete", "label": "Quem levou meu bilhete para a Lívia?", "answers": ["Davi", "Davi Sarmento"] },
+          { "input": "text", "id": "sabado", "label": "O que eu levo no sábado?", "answers": ["bolo de fubá", "bolo", "bolo de fubá da mãe", "bolo da mãe", "bolo de fubá da minha mãe"] }
+        ]
+      },
+      "wrongText": "Resposta não confere. A cópia continua protegida.",
+      "hints": [
+        "As respostas estão nas coisas pessoais de Helena e no que as pessoas próximas contaram.",
+        "Veja a legenda da foto barometro.jpg, o relato de Lívia e a pasta Downloads.",
+        "Barômetro, Davi e bolo de fubá."
+      ],
+      "reward": "Cópia desprotegida. Leia com: abrir-registro copia_protegida"
     }
   ],
   "events": [
@@ -811,6 +860,8 @@
     { "id": "davi-agradece", "when": { "type": "link", "id": "link-davi" }, "effects": [{ "type": "unlock", "item": "chat-davi-ordem" }, { "type": "notify", "text": "Davi Sarmento enviou uma mensagem.", "item": "chat-davi-ordem" }] },
     { "id": "otavio-correio", "when": { "type": "evidence", "id": "ev-ordem-apagar" }, "effects": [{ "type": "unlock", "item": "chat-otavio-correio" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-correio" }] },
     { "id": "otavio-sessao", "when": { "type": "evidence", "id": "ev-memorando" }, "effects": [{ "type": "unlock", "item": "chat-otavio-sessao" }, { "type": "unlock", "item": "log-acesso" }, { "type": "notify", "text": "Otávio Reis enviou uma mensagem.", "item": "chat-otavio-sessao" }, { "type": "notify", "text": "Registro atualizado: acesso.log", "item": "log-acesso" }] },
+    { "id": "copia-aberta", "when": { "type": "puzzle", "id": "copia" }, "effects": [{ "type": "unlock", "item": "log-copia" }, { "type": "notify", "text": "Registro liberado: copia_protegida.log", "item": "log-copia" }] },
+    { "id": "marta-carta", "when": { "type": "evidence", "id": "ev-copia" }, "effects": [{ "type": "unlock", "item": "chat-marta-carta" }, { "type": "notify", "text": "Marta respondeu sobre a cópia.", "item": "chat-marta-carta" }] },
     { "id": "clima-garoa", "when": { "type": "progress", "at": 15 }, "effects": [{ "type": "unlock", "item": "chat-marta-garoa" }, { "type": "notify", "text": "Marta Quintela enviou uma mensagem.", "item": "chat-marta-garoa" }] },
     { "id": "clima-nuvem", "when": { "type": "progress", "at": 35 }, "effects": [{ "type": "unlock", "item": "chat-marta-nuvem" }, { "type": "notify", "text": "Marta Quintela enviou uma mensagem.", "item": "chat-marta-nuvem" }] }
   ],
@@ -834,7 +885,7 @@
         { "type": "proof", "field": "onde", "of": ["ev-telemetria", "ev-chave", "link-chegada", "link-trilha"] },
         { "type": "proof", "field": "autoria", "of": ["ev-portaria", "ev-rascunho"] },
         { "type": "proof", "field": "sinal", "of": ["ev-telemetria", "ev-antena", "ev-mapa", "link-chegada"] },
-        { "type": "proof", "field": "motivo", "of": ["ev-boletim", "ev-memorando", "ev-obra", "ev-ordem-apagar", "link-fraude", "link-pagamento"] }
+        { "type": "proof", "field": "motivo", "of": ["ev-boletim", "ev-memorando", "ev-obra", "ev-ordem-apagar", "ev-copia", "link-fraude", "link-pagamento"] }
       ] },
       "text": [
         "Marta lê a sua conclusão em voz alta no rádio, inteira, sem respirar. Em vinte minutos a equipe está subindo pela estrada do leite.",

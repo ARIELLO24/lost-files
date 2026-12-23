@@ -60,6 +60,13 @@
   - Avisos: no máximo três na tela; os com "Abrir" esperam a vez (até três na fila), os simples dão lugar ao mais novo
   - Nenhum acontecimento novo é pista; provas e desfechos não mudaram
 
+- [x] Enigma do Terminal, "A cópia protegida" (23/12/2026, opcional por decisão do responsável):
+  - `desproteger copia_protegida` faz três perguntas de Helena (Barômetro, Davi, bolo de fubá); abre depois de marcar o receptor.log
+  - A cópia traz a única fala direta de Helena e vira a pista "Cópia protegida de Helena", aceita como prova do motivo; Marta responde
+  - Motor: campo de resposta digitada (`text`) e enigma com `terminal`; Painel mostra o comando, o atalho e as dicas
+  - Avisos: um aviso simples fica ao menos 2 s antes de dar lugar a outro; com a tela cheia de mensagens, ele aparece e a mensagem mais antiga volta para a fila
+  - Agora são 28 pistas e 7 enigmas; o desfecho resolvido continua pedindo os mesmos
+
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`). Pronto para começar: em 23/12/2026 o roteiro foi atualizado com a rodada de melhorias, e o site publicado, igual ao último commit, passou nos 31 testes do navegador (1 ignorado: capturas)
