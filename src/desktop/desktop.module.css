@@ -85,6 +85,14 @@
 .notepad { position: absolute; top: 16px; right: 16px; width: 15rem; background: #fff7d1; color: #000; font-size: 0.875rem; box-shadow: 0 4px 14px #0006; }
 .notepad h2 { padding: 0.45rem 0.8rem; background: #fff2ab; font-size: 0.875rem; font-weight: 600; }
 .notepad dl { padding: 0.5rem 0.8rem 0; }
+.steps { padding: 0.5rem 0.8rem 0.55rem; border-bottom: 1px dashed #d8cd94; }
+.steps h3 { margin-bottom: 0.3rem; font-size: 0.8125rem; font-weight: 600; color: #4d4a3b; }
+.steps ol { display: grid; gap: 0.2rem; }
+.steps li { display: flex; gap: 0.45rem; line-height: 1.35; color: #4d4a3b; }
+.steps li > span[aria-hidden] { flex: none; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; margin-top: 0.05rem; border: 1px solid #b8ad75; border-radius: 50%; font-size: 0.6875rem; }
+.steps li[data-done='true'] { color: #6f6a52; text-decoration: line-through; }
+.steps li[data-done='true'] > span[aria-hidden] { border-color: #107c10; background: #107c10; color: #fff; }
+.steps li[aria-current='step'] { color: #000; font-weight: 600; }
 .notepad dl > div { display: flex; justify-content: space-between; line-height: 1.7; }
 .notepad p { margin: 0.4rem 0.8rem 0.5rem; color: #4d4a3b; }
 .notepad button { margin: 0 0.8rem 0.7rem; padding: 0; border: 0; background: none; color: #0063b1; text-decoration: underline; }

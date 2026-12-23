@@ -33,6 +33,8 @@ interface GameState {
   enterDesktop: () => void
   toMenu: () => void
   dispatch: (action: Action) => Outcome[]
+  /** Soma tempo de jogo. Não é ação do motor: não mexe na história, só no resumo final. */
+  tick: (seconds: number) => void
   setSettings: (patch: Partial<Settings>) => void
   importSave: (text: string) => LoadResult
   exportSave: () => string
@@ -161,6 +163,12 @@ export const useGame = create<GameState>()((set, get) => {
         get().toast(tr('Você já tem duas pistas. No Painel, dá para relacionar pares e descobrir algo novo.'), 'info', () => { useDesktop.getState().open('painel', 'pistas') })
       }
       return outcomes
+    },
+
+    tick: (seconds) => {
+      if (get().phase !== 'jogando' || get().progress.ending !== null) return
+      set((s) => ({ progress: { ...s.progress, playSeconds: s.progress.playSeconds + seconds } }))
+      saveNow()
     },
 
     setSettings: (patch) => {

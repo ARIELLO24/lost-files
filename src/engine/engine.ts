@@ -52,7 +52,7 @@ export function evaluateEvents(c: CaseManifest, s: Progress): Result {
 export function createProgress(c: CaseManifest): Progress {
   return evaluateEvents(c, {
     caseId: c.id, caseVersion: c.version, evidence: [], puzzles: [], links: [], events: [],
-    read: [], hints: {}, theory: {}, ending: null, endingsSeen: [],
+    read: [], hints: {}, theory: {}, ending: null, endingsSeen: [], playSeconds: 0,
   }).state
 }
 
@@ -158,4 +158,14 @@ export function clockAt(c: CaseManifest, s: Progress): string {
   const steps = s.evidence.length + s.links.length + s.puzzles.length * 3
   const total = (h * 60 + m + steps * c.clock.minutesPerStep) % 1440
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
+}
+
+/**
+ * Situação das relações, sem entregar a resposta: quantas ainda dá para descobrir com as pistas guardadas
+ * e quais pistas já participam de alguma relação descoberta. Não diz quais pares formam as que faltam.
+ */
+export function linkStatus(c: CaseManifest, s: Progress): { ready: number; used: string[] } {
+  const ready = c.links.filter((l) => !s.links.includes(l.id) && l.pairs.some(([a, b]) => s.evidence.includes(a) && s.evidence.includes(b))).length
+  const used = s.evidence.filter((id) => c.links.some((l) => s.links.includes(l.id) && l.pairs.some(([a, b]) => (a === id || b === id) && s.evidence.includes(a) && s.evidence.includes(b))))
+  return { ready, used }
 }

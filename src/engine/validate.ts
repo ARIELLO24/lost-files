@@ -1,4 +1,4 @@
-import { createProgress, gradeAnswer, holds, reduce, resolveEnding } from './engine'
+import { createProgress, gradeAnswer, holds, isAvailable, reduce, resolveEnding } from './engine'
 import { CaseManifestSchema, type Answer, type CaseManifest, type Condition, type Progress, type Puzzle } from './schema'
 
 export function correctAnswer(p: Puzzle): Answer {
@@ -92,6 +92,8 @@ export function findProblems(c: CaseManifest): string[] {
   for (const e of c.endings) {
     checkCondition(e.id, e.requires, true)
     for (const b of e.because) ref(e.id, 'evidence', b.evidence)
+    // A linha do tempo conta a solução: não pode aparecer num desfecho errado ou incompleto.
+    if (e.timeline.length > 0 && e.verdict !== 'resolvido') out.push(`${e.id}: linha do tempo só em desfecho resolvido`)
   }
   const lowest = [...c.endings].sort((a, b) => a.priority - b.priority)[0]
   if (lowest?.requires.type !== 'always') out.push('endings: o de menor prioridade deve ter condição "always"')
@@ -103,6 +105,7 @@ export function findProblems(c: CaseManifest): string[] {
   for (const p of c.puzzles) if (!holds(p.requires, end)) out.push(`enigma inalcançável "${p.id}"`)
   for (const l of c.links) if (!end.links.includes(l.id)) out.push(`relação inalcançável "${l.id}"`)
   for (const ev of c.events) if (!end.events.includes(ev.id)) out.push(`evento inalcançável "${ev.id}"`)
+  for (const i of c.items) if (!isAvailable(c, end, i.id)) out.push(`item nunca liberado "${i.id}"`)
   if (!holds(c.conclusion.requires, end)) out.push('conclusão inalcançável')
   const reached = new Set(theories(c).map((theory) => resolveEnding(c, { ...end, theory }).id))
   for (const e of c.endings) if (!reached.has(e.id)) out.push(`desfecho inalcançável "${e.id}"`)

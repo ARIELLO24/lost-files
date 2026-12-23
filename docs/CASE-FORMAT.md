@@ -22,6 +22,8 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 `author` em uma página (opcional) mostra quem publicou, com a foto de perfil se for o nome de um personagem ou as iniciais se não for.
 `site` em uma página (opcional) é o nome do site: aparece no cabeçalho e no rodapé da página, na aba e nos favoritos do Navegador, com um ícone da inicial numa cor fixa.
 
+`timeline` em um desfecho (opcional) é a lista `{ time, text }` do que aconteceu de fato, mostrada no fim. Só é aceita em desfecho com `verdict: "resolvido"`, porque conta a solução.
+
 `attachments` em um e-mail lista IDs de itens, abertos no aplicativo de cada um.
 
 `lockedNote` em um item faz com que apareça trancado, com esse aviso, antes de ser liberado. Sem ele, o item fica oculto.
@@ -53,7 +55,7 @@ Tipos: `always`, `evidence`, `puzzle`, `link`, `theory` (só em desfechos), `all
 
 ## O que a validação recusa
 
-IDs duplicados, referências quebradas, respostas fora das opções, enigma de ordem que já começa resolvido, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
+IDs duplicados, referências quebradas, item que nenhum evento chega a liberar, linha do tempo fora do desfecho resolvido, respostas fora das opções, enigma de ordem que já começa resolvido, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
 
 ## Imagens
 

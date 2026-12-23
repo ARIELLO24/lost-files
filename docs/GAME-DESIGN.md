@@ -6,6 +6,8 @@
 
 Ler → marcar pistas → relacionar pares → resolver enigmas → conclusão → desfecho → voltar, se quiser. Marcar item irrelevante não pune. Cada enigma tem três dicas, a última quase direta. A contagem de respostas certas só aparece depois da segunda dica, para não premiar tentativa e erro. A aba Conclusão abre depois de "Caderno de campo" e "O relógio que mente": cedo o bastante para errar, tarde o bastante para as opções não contarem a história.
 
+Para quem começa, as notas da área de trabalho mostram quatro primeiros passos (ler a mensagem de Marta, marcar uma pista, relacionar duas, resolver um enigma). Eles se marcam sozinhos pelo progresso e somem depois do primeiro enigma. No Painel, uma linha diz quantas relações ainda cabem nas pistas guardadas, sem dizer quais, e cada pista que já faz parte de uma relação descoberta ganha o selo “ligada”. Downloads e Lixeira têm arquivos sem pista, para o computador parecer usado.
+
 ## Época
 
 A história se passa de 13 a 15 de agosto de 2025. Na serra não pega celular: a estação só se comunica pelo rádio e pela rede interna, sem internet. Por isso o relógio do computador não se acerta sozinho depois da queda de luz, e Helena fala com Marta pelo rádio toda noite. 15/08/2025 é sexta-feira, e os dias da semana citados nas mensagens batem com isso.
@@ -55,11 +57,11 @@ flowchart TD
 3. **Caso encerrado cedo demais:** qualquer resposta que aceite a versão da despedida.
 4. **Investigação incompleta:** todo o resto, inclusive acertar sem provas.
 
-Desfechos equivocados citam só pistas já coletadas, para não entregar o que falta.
+Desfechos equivocados citam só pistas já coletadas, para não entregar o que falta. Só o desfecho resolvido mostra a linha do tempo real (campo `timeline`) e as pistas que passaram despercebidas. Todos mostram o tempo de jogo, que só conta com a página à vista.
 
 ## A observar em playtest
 
-- Duração real. A meta de 20 a 40 minutos **não foi medida com pessoas**. O caso tem cerca de 2.200 palavras em 47 itens, então quem resolve rápido pode terminar antes de 20.
+- Duração real. A meta de 20 a 40 minutos **não foi medida com pessoas**. O caso tem cerca de 2.400 palavras em 53 itens, então quem resolve rápido pode terminar antes de 20.
 - As opções da conclusão ainda podem sugerir a resposta, mesmo aparecendo só depois de dois enigmas.
 - Se jogadores percebem que podem relacionar pistas sem ajuda.
 - Se a pista do relógio é encontrada sem dica.

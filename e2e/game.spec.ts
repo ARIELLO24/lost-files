@@ -11,6 +11,10 @@ test('caso completo pela interface: mistério resolvido', async ({ page }) => {
   const dialog = await playToTheEnd(page)
   await expect(dialog.getByRole('heading', { name: 'Mistério resolvido' })).toBeVisible()
   await expect(dialog).toContainText('Havia alguém lá, e bem.')
+  // Só o desfecho resolvido conta o que aconteceu de fato, com o tempo de jogo no resumo.
+  await expect(dialog.getByRole('heading', { name: 'O que aconteceu, hora a hora' })).toBeVisible()
+  await expect(dialog.locator('ol li').filter({ hasText: 'despedida falsa' })).toContainText('20:15')
+  await expect(dialog.getByText('Tempo de jogo')).toBeVisible()
   await dialog.getByRole('button', { name: 'Voltar ao computador' }).click()
   await expect(dialog).toBeHidden()
 })
@@ -64,6 +68,7 @@ for (const [title, options] of [
     await unlockConclusion(page)
     const dialog = await conclude(page, [...options])
     await expect(dialog.getByRole('heading', { name: title })).toBeVisible()
+    await expect(dialog.getByRole('heading', { name: 'O que aconteceu, hora a hora' })).toHaveCount(0)
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(app(page, 'painel')).toBeVisible()
@@ -181,6 +186,7 @@ test('conclusão começa fechada, e a segunda pista ensina a relacionar', async 
   await tip.getByRole('button', { name: 'Abrir' }).click()
   await expect(panel.getByRole('tab', { name: 'Pistas' })).toHaveAttribute('aria-selected', 'true')
   await expect(panel).toContainText('2 de 27 pistas')
+  await expect(panel).toContainText('Nenhuma relação nova com estas pistas')
 })
 
 test('anexos de e-mail abrem no aplicativo certo', async ({ page }) => {
@@ -273,8 +279,11 @@ test('área de trabalho: notas do caso acompanham o progresso, alfinetes ficam n
   await newGame(page)
   const notes = page.getByRole('complementary', { name: 'Notas do caso' })
   await expect(notes).toContainText('0/27')
+  // Primeiros passos: a mensagem de Marta já abriu sozinha; o passo atual é marcar uma pista.
+  await expect(notes.locator('li[aria-current="step"]')).toContainText('Marcar como pista')
   await markFiles(page, ['caderno_de_campo'])
   await expect(notes).toContainText('1/27')
+  await expect(notes.locator('li[aria-current="step"]')).toContainText('relacione duas pistas')
   for (const id of ['mensagens', 'arquivos']) await app(page, id).getByRole('button', { name: 'Fechar' }).click()
   await notes.getByRole('button', { name: 'Abrir o quadro' }).click()
   const card = app(page, 'painel').getByRole('button', { name: /^Caderno de campo/ })

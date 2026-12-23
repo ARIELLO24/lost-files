@@ -21,10 +21,14 @@ const fotos = {
   caderno: { cena: 'caderno', tinta: 'scripts/art/fotos/caderno-tinta.svg', acabamento: { quente: 0.04, saturacao: 0.95, desbota: 0.02, vinheta: 0.26, grao: 0.04 } },
   // O mapa é a impressão de mapa-impresso.svg numa folha presa ao quadro de cortiça, de frente e com o norte para cima.
   mapa: { cena: 'mapa', tinta: 'scripts/art/fotos/mapa-impresso.svg', acabamento: { quente: 0.03, saturacao: 0.95, desbota: 0.02, vinheta: 0.22, grao: 0.035 } },
+  // Fotos sem pista, só para a pasta Fotos parecer de alguém: a antena nova na neblina e a vista da janela.
+  antena: { cena: 'antena', acabamento: { quente: 0.0, saturacao: 0.9, desbota: 0.03, vinheta: 0.2, grao: 0.04 } },
+  janela: { cena: 'janela', acabamento: { quente: 0.05, saturacao: 0.95, desbota: 0.02, vinheta: 0.24, grao: 0.04 } },
   posto: { cena: 'posto', acabamento: { quente: 0.06, saturacao: 0.82, desbota: 0.05, vinheta: 0.28, grao: 0.05 } },
   'perfil-helena': { cena: 'gato', env: { PERTO: '1' }, tamanho: [400, 400], acabamento: celular },
   'perfil-marta': { cena: 'microfone', tamanho: [400, 400], acabamento: celular },
   'perfil-davi': { cena: 'capacete', tamanho: [400, 400], acabamento: celular },
+  'perfil-otavio': { cena: 'anemometro', tamanho: [400, 400], acabamento: celular },
   'perfil-livia': { cena: 'mar', tamanho: [400, 400], acabamento: { ...celular, saturacao: 1.05 } },
 }
 

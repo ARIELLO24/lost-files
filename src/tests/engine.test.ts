@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { loadCase } from '../cases'
-import { clockAt, createProgress, evaluateEvents, isAvailable, reduce, resolveEnding, visibleItems } from '../engine/engine'
+import { clockAt, createProgress, evaluateEvents, isAvailable, linkStatus, reduce, resolveEnding, visibleItems } from '../engine/engine'
 import type { Action, Progress } from '../engine/schema'
 import { correctAnswer, exploreAll } from '../engine/validate'
 
@@ -44,6 +44,12 @@ describe('relações', () => {
     expect(reduce(c, s, { type: 'link', a: 'ev-despedida', b: 'ev-mapa' }).outcomes).toEqual([{ type: 'link-none' }])
     expect(reduce(c, s, { type: 'link', a: 'ev-mapa', b: 'ev-mapa' }).outcomes[0]?.type).toBe('rejected')
     expect(reduce(c, s, { type: 'link', a: 'ev-despedida', b: 'ev-portaria' }).outcomes[0]?.type).toBe('rejected')
+  })
+  test('a situação conta as relações ao alcance sem dizer quais são', () => {
+    expect(linkStatus(c, start)).toEqual({ ready: 0, used: [] })
+    expect(linkStatus(c, s)).toEqual({ ready: 1, used: [] })
+    const linked = play(s, { type: 'link', a: 'ev-despedida', b: 'ev-estilo' })
+    expect(linkStatus(c, linked)).toEqual({ ready: 0, used: ['ev-despedida', 'ev-estilo'] })
   })
 })
 

@@ -88,6 +88,8 @@ export const EndingSchema = z.strictObject({
   requires: ConditionSchema,
   text: Body,
   because: z.array(z.strictObject({ evidence: Id, text: z.string() })),
+  /** O que aconteceu de fato, hora a hora. Só aparece em desfechos com o caso resolvido. */
+  timeline: z.array(z.strictObject({ time: z.string(), text: z.string() })).default([]),
 })
 
 export const CaseManifestSchema = z.strictObject({
@@ -132,6 +134,8 @@ export const ProgressSchema = z.strictObject({
   theory: z.record(Id, Id),
   ending: Id.nullable(),
   endingsSeen: z.array(Id),
+  /** Tempo de jogo em segundos (só com a janela à vista). Saves antigos começam do zero. */
+  playSeconds: z.number().int().min(0).default(0),
 })
 export type Progress = z.infer<typeof ProgressSchema>
 

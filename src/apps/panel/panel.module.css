@@ -65,3 +65,9 @@
   .fields label { grid-template-columns: 1fr; }
   .tabs button { flex: 1; padding: 0.3rem; }
 }
+
+/* Selo das pistas que já fazem parte de uma relação descoberta e a contagem do que ainda dá para relacionar. */
+.used { position: absolute; top: 0.25rem; left: 0.5rem; padding: 0 0.35rem; border-radius: 2px; background: #107c10; color: #fff; font: 600 0.6875rem/1.35 var(--sans, inherit); font-style: normal; letter-spacing: 0.02em; }
+.item { position: relative; }
+.item .used { top: 0.3rem; left: auto; right: 0.4rem; }
+.ready { display: block; margin-top: 0.2rem; color: var(--ink-soft); }

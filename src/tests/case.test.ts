@@ -62,6 +62,30 @@ test('nenhuma ordem de jogo trava: 200 partidas aleatórias chegam ao mesmo luga
   }
 })
 
+test('a linha do tempo do desfecho bate com os registros, descontados os 47 minutos do computador', () => {
+  const tl = c.endings.find((e) => e.id === 'resolvido')?.timeline ?? []
+  const at = (text: string) => tl.find((r) => r.text.includes(text))?.time
+  const min = (t: string) => { const [h = 0, m = 0] = t.split(':').map(Number); return h * 60 + m }
+  const fix = (stamp: string) => { const m = min(stamp) - 47; return `14/08 ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` }
+  const item = (id: string) => c.items.find((i) => i.id === id)
+  const sent = item('mail-despedida')
+  const note = item('doc-ultima-nota')
+  expect(at('despedida falsa')).toBe(fix(sent?.kind === 'email' ? sent.date.slice(-5) : ''))
+  expect(at('última nota')).toBe(fix(note?.kind === 'document' ? note.modified.slice(-5) : ''))
+  const door = item('log-portaria')
+  const lines = door?.kind === 'document' ? door.body : []
+  for (const [who, text] of [['saída     H. Prado', 'Helena sai'], ['entrada   O. Reis', 'Otávio entra'], ['saída     D. Sarmento', 'Davi sai']] as const) {
+    expect(lines.some((l) => l.startsWith(at(text) ?? '-') && l.includes(who))).toBe(true)
+  }
+  expect(at('chega ao Posto Norte')).toBe('14/08 20:44')
+})
+
+test('arquivos sem pista, como os de Downloads e da Lixeira, só respondem que não há nada ali', () => {
+  for (const i of c.items.filter((x) => x.kind === 'document' && (x.folder === 'Downloads' || x.folder === 'Lixeira'))) {
+    expect(reduce(c, createProgress(c), { type: 'collect', item: i.id }).outcomes).toEqual([{ type: 'nothing-here' }])
+  }
+})
+
 describe('manifestos inválidos são recusados', () => {
   test('referência quebrada', () => { expect(broken((m) => { if (m.evidence[0]) m.evidence[0].source = 'nada' })).toContain('item inexistente "nada"') })
   test('ID duplicado', () => { expect(broken((m) => { if (m.items[0]) m.items.push(m.items[0]) })).toContain('duplicado') })
@@ -77,6 +101,12 @@ describe('manifestos inválidos são recusados', () => {
   })
   test('hipótese não pode disparar evento', () => {
     expect(broken((m) => { if (m.events[1]) m.events[1].when = { type: 'theory', field: 'onde', option: 'vila' } })).toContain('só é permitido em desfechos')
+  })
+  test('item preso atrás da própria pista', () => {
+    expect(broken((m) => { m.events.push({ id: 'preso', when: { type: 'evidence', id: 'ev-chave' }, effects: [{ type: 'unlock', item: 'doc-chaves' }] }) })).toContain('item nunca liberado "doc-chaves"')
+  })
+  test('linha do tempo fora do desfecho resolvido', () => {
+    expect(broken((m) => { const e = m.endings.find((x) => x.id === 'partida'); if (e) e.timeline = [{ time: '1', text: 'x' }] })).toContain('linha do tempo')
   })
   test('campo desconhecido, como código embutido', () => { expect(() => parseCase({ ...c, onLoad: 'alert(1)' })).toThrow() })
 })

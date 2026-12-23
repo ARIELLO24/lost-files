@@ -44,6 +44,8 @@ function tree(files: Visible[]): Folder[] {
   }
   return root.children
 }
+/** Pastas do sistema têm ícone próprio, como no Windows. */
+const folderIcon = (name: string) => (name === 'Lixeira' ? 'lixeira' : name === 'Downloads' ? 'downloads' : 'arquivos')
 const count = (f: Folder): number => f.files.length + f.children.reduce((n, c) => n + count(c), 0)
 
 export function Files() {
@@ -75,7 +77,7 @@ export function Files() {
 
   const branch = (f: Folder, depth: number) => (
     <details key={f.path} className={css.folder} open style={{ '--depth': depth } as CSSProperties}>
-      <summary><AppIcon name="arquivos" />{f.name}<span className={css.folderCount}>{count(f)}</span></summary>
+      <summary><AppIcon name={folderIcon(f.name)} />{f.name}<span className={css.folderCount}>{count(f)}</span></summary>
       {f.children.map((c) => branch(c, depth + 1))}
       {f.files.map((v) => (
         <Row key={v.item.id} current={v.item.id === target} title={v.item.name} {...(v.locked ? { sub: tr('trancado') } : {})}
@@ -123,7 +125,7 @@ export function Files() {
         {locked
           ? <div className={css.locked}><AppIcon name="cadeado" size={52} /><p>{item.lockedNote}</p><Button onClick={() => { open('painel', 'enigmas') }}>{tr('Ver enigmas no Painel')}</Button></div>
           : <>
-              {item.kind === 'image' && <figure className={css.photo}><img src={art[item.asset]} alt={item.alt} /></figure>}
+              {item.kind === 'image' && <figure className={css.photo}><img src={art[item.asset]} alt={item.alt} decoding="async" /></figure>}
               <Body lines={item.body} mono={item.kind === 'document' && item.mono} />
             </>}
       </article>

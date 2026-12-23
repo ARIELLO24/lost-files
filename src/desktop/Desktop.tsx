@@ -75,6 +75,12 @@ export function Desktop() {
   const startBtn = useRef<HTMLButtonElement>(null)
   const active = activeWindow(windows)
 
+  // Tempo de jogo para o resumo final: conta só com a página à vista.
+  useEffect(() => {
+    const id = setInterval(() => { if (document.visibilityState === 'visible') useGame.getState().tick(15) }, 15_000)
+    return () => { clearInterval(id) }
+  }, [])
+
   // Sem janela visível, o foco volta para a barra em vez de se perder na página.
   useEffect(() => {
     if (!active && document.activeElement === document.body) startBtn.current?.focus()

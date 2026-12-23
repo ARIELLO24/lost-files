@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { gameCase, openItem, useGame } from '../../app/store'
+import { linkStatus } from '../../engine/engine'
 import type { Evidence, Item } from '../../engine/schema'
 import { Button, Empty } from '../../ui/controls'
 import { useIsMobile } from '../../ui/hooks'
@@ -27,7 +28,8 @@ function SourceMark({ item }: { item: Item }) {
 const spot = (i: number) => ({ x: CARD.pad + (i % COLS) * (CARD.w + CARD.gx), y: CARD.pad + Math.floor(i / COLS) * (CARD.h + CARD.gy) })
 
 export function EvidenceTab() {
-  const { evidence, links } = useGame((s) => s.progress)
+  const progress = useGame((s) => s.progress)
+  const { evidence, links } = progress
   const { dispatch } = useGame.getState()
   const mobile = useIsMobile()
   const [view, setView] = useState<'quadro' | 'lista'>(mobile ? 'lista' : 'quadro')
@@ -36,6 +38,7 @@ export function EvidenceTab() {
   // Ordem de coleta: cada cartão mantém seu lugar no quadro.
   const found = evidence.flatMap((id) => gameCase.evidence.find((e) => e.id === id) ?? [])
   const known = gameCase.links.filter((l) => links.includes(l.id))
+  const status = linkStatus(gameCase, progress)
   const chosen = picked.flatMap((id) => found.find((e) => e.id === id) ?? [])
   const toggle = (id: string) => { setPicked(picked.includes(id) ? picked.filter((p) => p !== id) : [...picked, id].slice(-2)) }
   const connect = () => {
@@ -58,8 +61,9 @@ export function EvidenceTab() {
     const source = gameCase.items.find((i) => i.id === e.source)
     return (
     <button key={e.id} type="button" className={className} style={style} aria-pressed={picked.includes(e.id)} onClick={() => { toggle(e.id) }}>
-      {source?.kind === 'image' ? <img src={art[source.asset]} alt="" /> : source && <SourceMark item={source} />}
+      {source?.kind === 'image' ? <img src={art[source.asset]} alt="" loading="lazy" decoding="async" /> : source && <SourceMark item={source} />}
       <span><strong>{e.title}</strong>{style ? <small>{e.tags.join(', ')}</small> : <span>{e.text}</span>}</span>
+      {status.used.includes(e.id) && <em className={css.used}>{tr('ligada')}</em>}
     </button>
     )
   }
@@ -93,7 +97,7 @@ export function EvidenceTab() {
       </div>
       <div className={css.pick}>
         {chosen.length === 0
-          ? <p>{tr('Escolha duas pistas que, juntas, revelem algo novo.')}</p>
+          ? <p>{tr('Escolha duas pistas que, juntas, revelem algo novo.')} <span className={css.ready}>{hintText(status.ready, found.length, gameCase.evidence.length)}</span></p>
           : <div className={css.pickCols}>
               {chosen.map((e) => (
                 <div key={e.id}><strong>{e.title}</strong><p>{e.text}</p><button type="button" className={appCss.linkbtn} onClick={() => { openItem(e.source) }}>{tr('Abrir a fonte')}<span className="sr">: {e.title}</span></button></div>
@@ -103,6 +107,13 @@ export function EvidenceTab() {
       </div>
     </div>
   )
+}
+
+/** Quantas relações ainda cabem nas pistas guardadas, sem dizer quais. */
+function hintText(ready: number, have: number, total: number): string {
+  if (ready === 1) return tr('Com as pistas que você tem, ainda dá para descobrir 1 relação.')
+  if (ready > 1) return tr('Com as pistas que você tem, ainda dá para descobrir {n} relações.', { n: ready })
+  return have < total ? tr('Nenhuma relação nova com estas pistas: procure mais pistas.') : tr('Todas as relações foram descobertas.')
 }
 
 function Relations() {
