@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="366" viewBox="0 0 545 366" font-family="'Segoe Print','Bradley Hand','Comic Sans MS',cursive" font-size="17" fill="#22304d">
+  <!-- Tinta da página do caderno sem o papel: o papel é modelado no Blender. -->
+  <g stroke-width="0.8"><path d="M0 60h545M0 100h545M0 140h545M0 180h545M0 220h545M0 260h545M0 300h545M0 340h545" stroke="#9fb7c9" opacity="0.85"/><path d="M62 0v366" stroke="#d08a80" opacity="0.85"/></g>
+  <!-- Furos da espiral: a sombra do furo é desenhada aqui, o arame é modelado. -->
+  <g fill="#2a2119">
+    <circle cx="11" cy="15" r="3.6"/><circle cx="11" cy="41" r="3.6"/><circle cx="11" cy="67" r="3.6"/><circle cx="11" cy="93" r="3.6"/><circle cx="11" cy="119" r="3.6"/><circle cx="11" cy="145" r="3.6"/><circle cx="11" cy="171" r="3.6"/><circle cx="11" cy="197" r="3.6"/><circle cx="11" cy="223" r="3.6"/><circle cx="11" cy="249" r="3.6"/><circle cx="11" cy="275" r="3.6"/><circle cx="11" cy="301" r="3.6"/><circle cx="11" cy="327" r="3.6"/><circle cx="11" cy="353" r="3.6"/>
+  </g>
+  <text x="76" y="52">quatro blocos, sempre nesta ordem:</text>
+  <g fill="none" stroke="#22304d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="m98 79 18 31H80.5z"/><path d="m98 138 17 21-17 21-17-21z"/><circle cx="98" cy="219" r="17"/><path d="M82.5 263.5h32l-.5 32h-31.5z"/></g>
+  <text x="138" y="95">14h: dobrou com a ventania!</text>
+  <text x="138" y="164">sobe com o sol, cai de madrugada</text>
+  <text x="138" y="224">sempre 3-1-7. assinatura?</text>
+  <text x="138" y="284">só cresce... telhas fazendo barulho</text>
+  <text x="76" y="335" font-size="16">não é interferência. está me contando o tempo.</text>
+</svg>

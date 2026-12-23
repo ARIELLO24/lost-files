@@ -17,6 +17,8 @@ const celular = { quente: 0.04, saturacao: 0.95, desbota: 0.02, vinheta: 0.1, gr
 const fotos = {
   relogio: { cena: 'relogio', acabamento: { quente: 0.03, saturacao: 0.95, desbota: 0.015, vinheta: 0.22, grao: 0.035 } },
   gato: { cena: 'gato', acabamento: { quente: 0.05, saturacao: 0.95, desbota: 0.02, vinheta: 0.3, grao: 0.045 } },
+  // O caderno usa a página desenhada (caderno-tinta.svg) como tinta sobre o papel modelado, para a letra continuar legível.
+  caderno: { cena: 'caderno', tinta: 'scripts/art/fotos/caderno-tinta.svg', acabamento: { quente: 0.04, saturacao: 0.95, desbota: 0.02, vinheta: 0.26, grao: 0.04 } },
   posto: { cena: 'posto', acabamento: { quente: 0.06, saturacao: 0.82, desbota: 0.05, vinheta: 0.28, grao: 0.05 } },
   'perfil-helena': { cena: 'gato', env: { PERTO: '1' }, tamanho: [400, 400], acabamento: celular },
   'perfil-marta': { cena: 'microfone', tamanho: [400, 400], acabamento: celular },
@@ -32,8 +34,24 @@ try {
   for (const nome of pedidas) {
     const foto = fotos[nome]
     if (!foto) throw new Error(`Foto desconhecida: ${nome}`)
-    const { cena, env = {}, tamanho = [1200, 800], acabamento } = foto
+    const { cena, env = {}, tamanho = [1200, 800], acabamento, tinta } = foto
     const png = join(temp, `${nome}.png`)
+    if (tinta) {
+      // Textura de tinta em alta resolução e fundo transparente, desenhada num canvas pelo Chromium (fonte manuscrita do sistema).
+      const svg = readFileSync(tinta, 'utf8')
+      const b64 = await page.evaluate(async ({ svg, escala }) => {
+        const img = new Image()
+        img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+        await img.decode()
+        const c = document.createElement('canvas')
+        c.width = img.naturalWidth * escala
+        c.height = img.naturalHeight * escala
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+        return c.toDataURL('image/png').split(',')[1]
+      }, { svg, escala: 5 })
+      env.TINTA = join(temp, `${nome}-tinta.png`)
+      writeFileSync(env.TINTA, Buffer.from(b64, 'base64'))
+    }
     console.log(`Renderizando ${nome}…`)
     execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '--python', `scripts/art/fotos/${cena}.py`, '--', png, amostras, ...tamanho.map(String)], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, ...env } })
     const src = `data:image/png;base64,${readFileSync(png).toString('base64')}`
