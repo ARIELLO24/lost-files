@@ -28,6 +28,9 @@ test('saves inválidos são recusados com o motivo', () => {
   expect(reason({ ...save, progress: { ...save.progress, placed: { despedida: '21:02' } } })).toBe('corrupt')
   expect(reason({ ...save, progress: { ...save.progress, placed: { 'helena-sai': '19:05' } } })).toBe('corrupt')
   expect(reason({ ...save, progress: { ...save.progress, placed: { despedida: '20:15' } } })).toBe('ok')
+  expect(reason({ ...save, progress: { ...save.progress, cited: { onde: 'ev-inventada' } } })).toBe('corrupt')
+  expect(reason({ ...save, progress: { ...save.progress, cited: { lua: 'ev-mapa' } } })).toBe('corrupt')
+  expect(reason({ ...save, progress: { ...save.progress, cited: { onde: 'ev-mapa', motivo: 'link-fraude' } } })).toBe('ok')
 })
 
 test('save anterior ao enigma "A caminhada" continua válido e alcança o conteúdo novo', () => {
@@ -42,8 +45,10 @@ test('save anterior ao enigma "A caminhada" continua válido e alcança o conte�
 test('save de antes da linha do tempo, sem cartões postos, continua válido', () => {
   const old: Record<string, unknown> = { ...save.progress }
   delete old.placed
+  delete old.cited
   const r = parseSave({ ...save, progress: old }, c)
   expect(r.ok && r.save.progress.placed).toEqual({})
+  expect(r.ok && r.save.progress.cited).toEqual({})
 })
 
 test('importação recusa texto que não é JSON e arquivo grande demais', () => {

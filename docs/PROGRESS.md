@@ -47,6 +47,12 @@
   - Motor: regra `timeline`, ação `place`, campo `placed` no save (saves anteriores continuam válidos; quem resolveu a versão antiga vê a linha completa)
   - Sem arrastar com o mouse, por decisão do responsável; fica como possível extra
 
+- [x] Conclusão com provas (23/12/2026, a pedido do responsável):
+  - Cada resposta da Conclusão ganhou o campo "Prova", com as pistas guardadas e as relações descobertas
+  - O caso resolvido pede as quatro respostas certas, cada uma com uma prova aceita (lista em `GAME-DESIGN.md`), mais os três enigmas finais. As três relações deixaram de ser obrigatórias
+  - Todo desfecho mostra "Seu relatório", com as respostas e as provas citadas, sem marcar acertos
+  - Motor: condição `proof` (só em desfechos), ação `cite`, campo `cited` no save (saves anteriores continuam válidos)
+
 ## Pendente
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`). Pronto para começar: em 23/12/2026 o roteiro foi atualizado com a rodada de melhorias, e o site publicado, igual ao último commit, passou nos 31 testes do navegador (1 ignorado: capturas)

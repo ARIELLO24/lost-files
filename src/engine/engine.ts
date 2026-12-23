@@ -11,6 +11,7 @@ export function holds(cond: Condition, s: Progress): boolean {
     case 'puzzle': return s.puzzles.includes(cond.id)
     case 'link': return s.links.includes(cond.id)
     case 'theory': return s.theory[cond.field] === cond.option
+    case 'proof': { const ref = s.cited[cond.field]; return ref !== undefined && cond.of.includes(ref) }
     case 'all': return cond.of.every((c) => holds(c, s))
     case 'any': return cond.of.some((c) => holds(c, s))
   }
@@ -52,7 +53,7 @@ export function evaluateEvents(c: CaseManifest, s: Progress): Result {
 export function createProgress(c: CaseManifest): Progress {
   return evaluateEvents(c, {
     caseId: c.id, caseVersion: c.version, evidence: [], puzzles: [], links: [], events: [],
-    read: [], hints: {}, theory: {}, ending: null, endingsSeen: [], playSeconds: 0, placed: {},
+    read: [], hints: {}, theory: {}, cited: {}, ending: null, endingsSeen: [], playSeconds: 0, placed: {},
   }).state
 }
 
@@ -172,6 +173,18 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
         theory[field.id] = action.option
       }
       return { state: { ...s, theory }, outcomes: [] }
+    }
+
+    case 'cite': {
+      if (!holds(c.conclusion.requires, s)) return reject('requirements')
+      if (!c.theory.some((f) => f.id === action.field)) return reject('invalid')
+      const cited = Object.fromEntries(Object.entries(s.cited).filter(([k]) => k !== action.field))
+      if (action.ref !== null) {
+        // Só vale citar o que o jogador já tem: pista guardada ou relação descoberta.
+        if (!s.evidence.includes(action.ref) && !s.links.includes(action.ref)) return reject('invalid')
+        cited[action.field] = action.ref
+      }
+      return { state: { ...s, cited }, outcomes: [] }
     }
 
     case 'conclude': {

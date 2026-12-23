@@ -762,7 +762,10 @@
         { "type": "theory", "field": "onde", "option": "posto-norte" }, { "type": "theory", "field": "autoria", "option": "otavio" },
         { "type": "theory", "field": "sinal", "option": "posto-norte" }, { "type": "theory", "field": "motivo", "option": "chuva" },
         { "type": "puzzle", "id": "relatos" }, { "type": "puzzle", "id": "origem" }, { "type": "puzzle", "id": "caminhada" },
-        { "type": "link", "id": "link-forjada" }, { "type": "link", "id": "link-fraude" }, { "type": "link", "id": "link-trilha" }
+        { "type": "proof", "field": "onde", "of": ["ev-telemetria", "ev-chave", "link-chegada", "link-trilha"] },
+        { "type": "proof", "field": "autoria", "of": ["ev-portaria", "ev-rascunho"] },
+        { "type": "proof", "field": "sinal", "of": ["ev-telemetria", "ev-antena", "ev-mapa", "link-chegada"] },
+        { "type": "proof", "field": "motivo", "of": ["ev-boletim", "ev-memorando", "ev-obra", "ev-ordem-apagar", "link-fraude", "link-pagamento"] }
       ] },
       "text": [
         "Marta lê a sua conclusão em voz alta no rádio, inteira, sem respirar. Em vinte minutos a equipe está subindo pela estrada do leite.",
@@ -831,7 +834,7 @@
       "requires": { "type": "always" },
       "text": [
         "Marta lê a sua conclusão duas vezes. “Pode até ser isso”, ela diz, “mas não consigo tirar uma equipe da cama com um talvez.”",
-        "Há respostas em branco, erradas ou sem prova que as sustente. O caso continua aberto e o computador, ligado."
+        "Há respostas em branco, erradas ou sem prova que as sustente. Confira se cada resposta traz a prova mais direta que você tem. O caso continua aberto e o computador, ligado."
       ],
       "because": []
     }

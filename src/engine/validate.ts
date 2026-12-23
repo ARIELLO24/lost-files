@@ -25,6 +25,13 @@ export function exploreAll(c: CaseManifest, from = createProgress(c)): Progress 
   return s
 }
 
+/** Para cada pergunta, a primeira prova aceita em algum desfecho: basta para testar se cada final é alcançável. */
+function sampleCitations(c: CaseManifest): Record<string, string> {
+  const cited: Record<string, string> = {}
+  for (const e of c.endings) for (const l of leaves(e.requires)) if (l.type === 'proof' && l.of[0]) cited[l.field] ??= l.of[0]
+  return cited
+}
+
 function theories(c: CaseManifest): Record<string, string>[] {
   return c.theory.reduce<Record<string, string>[]>(
     (acc, f) => acc.flatMap((t) => [t, ...f.options.map((o) => ({ ...t, [f.id]: o.id }))]), [{}])
@@ -47,6 +54,12 @@ export function findProblems(c: CaseManifest): string[] {
   const checkCondition = (where: string, cond: Condition, allowTheory: boolean) => {
     for (const l of leaves(cond)) {
       if (l.type === 'evidence' || l.type === 'puzzle' || l.type === 'link') ref(where, l.type, l.id)
+      if (l.type === 'proof') {
+        if (!allowTheory) out.push(`${where}: "proof" só é permitido em desfechos`)
+        if (!c.theory.some((f) => f.id === l.field)) out.push(`${where}: pergunta inexistente "${l.field}"`)
+        for (const id of l.of) if (!ids.evidence.has(id) && !ids.link.has(id)) out.push(`${where}: prova inexistente "${id}"`)
+        continue
+      }
       if (l.type !== 'theory') continue
       // Hipóteses podem ser desfeitas; se liberassem conteúdo, o progresso deixaria de ser monotônico.
       if (!allowTheory) out.push(`${where}: "theory" só é permitido em desfechos`)
@@ -127,7 +140,9 @@ export function findProblems(c: CaseManifest): string[] {
   for (const ev of c.events) if (!end.events.includes(ev.id)) out.push(`evento inalcançável "${ev.id}"`)
   for (const i of c.items) if (!isAvailable(c, end, i.id)) out.push(`item nunca liberado "${i.id}"`)
   if (!holds(c.conclusion.requires, end)) out.push('conclusão inalcançável')
-  const reached = new Set(theories(c).map((theory) => resolveEnding(c, { ...end, theory }).id))
+  const cited = sampleCitations(c)
+  for (const e of c.endings) for (const l of leaves(e.requires)) if (l.type === 'proof') for (const id of l.of) if (!end.evidence.includes(id) && !end.links.includes(id)) out.push(`${e.id}: prova inalcançável "${id}"`)
+  const reached = new Set(theories(c).flatMap((theory) => [{}, cited].map((ct) => resolveEnding(c, { ...end, theory, cited: ct }).id)))
   for (const e of c.endings) if (!reached.has(e.id)) out.push(`desfecho inalcançável "${e.id}"`)
   return out
 }

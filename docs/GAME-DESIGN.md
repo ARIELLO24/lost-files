@@ -35,7 +35,16 @@ O computador está 47 minutos adiantado desde a queda de energia de 12/08. Porta
 
 **A última noite** é uma linha do tempo montável, na aba própria do Painel. Portaria, diário do rádio e telemetria usam hora certa e entram sozinhos quando a pista é marcada. Três registros foram carimbados por este computador e chegam soltos: a última nota (19:43 → 18:56), a despedida (21:02 → 20:15) e a tentativa de apagar o sinal (21:09 → 20:22). O jogador digita a hora real de cada um; resposta digitada, sem lista de opções, para não dar para chutar. Com a linha montada, a faixa "Otávio na estação" (19:58–20:31) mostra a despedida e a tentativa de apagar caindo dentro dela, com Helena já na trilha. Resolver "A caminhada" acrescenta a curva do Mirante (19:35). Até 23/12/2026, este enigma era uma lista de 7 acontecimentos para ordenar; quem o resolveu na versão antiga vê a linha completa.
 
-**Opcionais:** as relações "Quem abriu a porta 317", "O preço de uma assinatura" e "Davi não tinha o que esconder" enriquecem o caso, mas não são exigidas.
+**Conclusão com provas:** cada resposta da conclusão precisa de uma prova, escolhida entre as pistas guardadas e as relações descobertas. Desde 23/12/2026 isso substitui a exigência das relações da despedida, da chuva e da trilha. Elas continuam sendo boas provas, mas nenhuma relação é obrigatória. Provas aceitas para as respostas certas:
+
+| Pergunta | Resposta | Provas aceitas |
+|---|---|---|
+| Onde está Helena? | No Posto Norte | Sinal 317 decodificado, Chave 317, "Quem abriu a porta 317", "O caminho se fechou atrás dela" |
+| Quem escreveu a despedida? | Otávio | Registro da portaria, Rascunhos da despedida |
+| O que era o sinal? | Telemetria do Posto Norte | Sinal 317 decodificado, Varredura da antena, Mapa dos postos, "Quem abriu a porta 317" |
+| Por que encerrar o assunto? | Dados de chuva | Boletim, Memorando de 2023, Contrato da obra, Ordem para apagar o sinal, "A chuva que o boletim escondeu", "O preço de uma assinatura" |
+
+Todo desfecho mostra "Seu relatório", que repete as respostas e as provas citadas sem marcar o que está certo, para não virar tentativa e erro. O desfecho incompleto sugere conferir se cada resposta traz a prova mais direta.
 
 ## Dependências
 
@@ -48,13 +57,12 @@ flowchart TD
   Q --> M([rascunhos e memorando])
   Q --> F{Resolvido}
   O --> F
-  L[3 relações: despedida, chuva, trilha] --> F
-  T --> L
+  P[4 respostas com prova] --> F
 ```
 
 ## Desfechos, por prioridade
 
-1. **Mistério resolvido:** quatro respostas certas, "Quem mentiu?", "A origem do sinal", "A caminhada" e as relações da despedida, da chuva e da trilha.
+1. **Mistério resolvido:** quatro respostas certas, cada uma com uma prova aceita, mais "Quem mentiu?", "A origem do sinal" e "A caminhada".
 2. **A pessoa errada:** qualquer resposta que culpe Davi.
 3. **Caso encerrado cedo demais:** qualquer resposta que aceite a versão da despedida.
 4. **Investigação incompleta:** todo o resto, inclusive acertar sem provas.

@@ -112,10 +112,14 @@ export async function relate(page: Page, a: string, b: string, result: string) {
   await expect(win.getByRole('listitem').filter({ hasText: result })).toBeVisible()
 }
 
-export async function conclude(page: Page, options: string[]) {
+export const questions = ['Onde está Helena?', 'Quem escreveu o e-mail de despedida?', 'O que era o sinal?', 'Por que alguém quis encerrar o assunto?']
+
+/** Marca as respostas e, se houver, cita a prova de cada pergunta, na ordem de `questions`. */
+export async function conclude(page: Page, options: string[], proofs: string[] = []) {
   const win = await launch(page, 'Painel', 'painel')
   await win.getByRole('tab', { name: 'Conclusão' }).click()
   for (const o of options) await win.getByRole('radio', { name: o }).check()
+  for (const [i, proof] of proofs.entries()) await win.getByLabel(`Prova: ${questions[i] ?? ''}`).selectOption({ label: proof })
   await win.getByRole('button', { name: 'Enviar conclusão' }).click()
   return page.getByRole('dialog')
 }
@@ -130,6 +134,7 @@ export async function unlockConclusion(page: Page) {
 export const solveNotebook = (page: Page) => solveFields(page, 'Caderno de campo', { Triângulo: 'Velocidade do vento', Losango: 'Temperatura', Círculo: 'Código de identificação', Quadrado: 'Chuva acumulada' })
 export const solveClock = (page: Page) => solveFields(page, 'O relógio que mente', { 'Diferença em minutos': '47', 'O computador está': 'adiantado' })
 
+export const proofs = ['Sinal 317 decodificado', 'Registro da portaria', 'Varredura da antena', 'A chuva que o boletim escondeu']
 export const truth = ['No Posto Norte, sem caminho de volta', 'Otávio Reis', 'Telemetria do Posto Norte', 'Para esconder dados de chuva adulterados']
 
 export async function playToTheEnd(page: Page) {
@@ -148,5 +153,5 @@ export async function playToTheEnd(page: Page) {
   await relate(page, 'E-mail de despedida', 'O jeito de Helena escrever', 'A despedida é falsa')
   await relate(page, 'Boletim oficial de chuvas', 'Sinal 317 decodificado', 'A chuva que o boletim escondeu')
   await relate(page, 'Última nota de Helena', 'Diário do rádio da Vila', 'O caminho se fechou atrás dela')
-  return conclude(page, truth)
+  return conclude(page, truth, proofs)
 }

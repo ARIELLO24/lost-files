@@ -36,6 +36,22 @@ export function EndingScreen({ id }: { id: string }) {
       <div className={css.report}>
         <h2 id="ending-title" tabIndex={-1} autoFocus><small>{tr(verdicts[ending.verdict])}</small>{ending.title}</h2>
         <div className={css.story}>{ending.text.map((t) => <p key={t}>{t}</p>)}</div>
+        <section>
+          <h3>{tr('Seu relatório')}</h3>
+          {/* Só repete o que a pessoa respondeu: não diz o que está certo, para não virar tentativa e erro. */}
+          <dl className={css.answers}>
+            {gameCase.theory.map((t) => {
+              const ref = p.cited[t.id]
+              const proof = gameCase.links.find((l) => l.id === ref)?.title ?? gameCase.evidence.find((e) => e.id === ref)?.title
+              return (
+                <div key={t.id}>
+                  <dt>{t.label}</dt>
+                  <dd>{t.options.find((o) => o.id === p.theory[t.id])?.label ?? tr('Em branco')}<small>{proof ? tr('Prova: {p}', { p: proof }) : tr('Sem prova')}</small></dd>
+                </div>
+              )
+            })}
+          </dl>
+        </section>
         {ending.because.length > 0 && (
           <section>
             <h3>{ending.verdict === 'resolvido' ? tr('O que sustenta a sua conclusão') : tr('O que não se encaixa')}</h3>

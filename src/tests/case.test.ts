@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { loadCase } from '../cases'
 import { createProgress, reduce } from '../engine/engine'
-import type { CaseManifest } from '../engine/schema'
+import type { CaseManifest, Condition } from '../engine/schema'
 import { exploreAll, findProblems, parseCase } from '../engine/validate'
 
 const c = loadCase()
@@ -108,6 +108,12 @@ describe('manifestos inválidos são recusados', () => {
     expect(broken((m) => { const f = night(m).facts.find((x) => x.id === 'otavio-volta'); if (f) f.time = '23:00' })).toContain('hora fora da linha')
     expect(broken((m) => { night(m).spans.push({ label: 'X', from: 'otavio-sai', to: 'nada' }) })).toContain('fato inexistente "nada"')
     expect(broken((m) => { night(m).spans.push({ label: 'X', from: 'otavio-sai', to: 'otavio-entra' }) })).toContain('termina antes de começar')
+  })
+  test('prova fora de desfecho, inexistente ou para pergunta inexistente', () => {
+    expect(broken((m) => { m.conclusion.requires = { type: 'proof', field: 'onde', of: ['ev-mapa'] } })).toContain('"proof" só é permitido em desfechos')
+    const add = (cond: Condition) => (m: CaseManifest) => { const r = m.endings.find((e) => e.id === 'resolvido')?.requires; if (r?.type === 'all') r.of.push(cond) }
+    expect(broken(add({ type: 'proof', field: 'onde', of: ['ev-nada'] }))).toContain('prova inexistente "ev-nada"')
+    expect(broken(add({ type: 'proof', field: 'lua', of: ['ev-mapa'] }))).toContain('pergunta inexistente "lua"')
   })
   test('sem desfecho padrão', () => { expect(broken((m) => { m.endings = m.endings.filter((e) => e.id !== 'incompleto') })).toContain('always') })
   test('desfecho sempre encoberto por outro', () => {

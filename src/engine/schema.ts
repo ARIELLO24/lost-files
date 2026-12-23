@@ -14,6 +14,8 @@ export type Condition =
   | { type: 'puzzle'; id: string }
   | { type: 'link'; id: string }
   | { type: 'theory'; field: string; option: string }
+  /** A prova citada para uma pergunta da conclusão está entre as aceitas (pistas ou relações). */
+  | { type: 'proof'; field: string; of: string[] }
   | { type: 'all'; of: Condition[] }
   | { type: 'any'; of: Condition[] }
 
@@ -24,6 +26,7 @@ export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ type: z.literal('puzzle'), id: Id }),
     z.strictObject({ type: z.literal('link'), id: Id }),
     z.strictObject({ type: z.literal('theory'), field: Id, option: Id }),
+    z.strictObject({ type: z.literal('proof'), field: Id, of: z.array(Id).min(1) }),
     z.strictObject({ type: z.literal('all'), of: z.array(ConditionSchema).min(1) }),
     z.strictObject({ type: z.literal('any'), of: z.array(ConditionSchema).min(1) }),
   ]),
@@ -155,6 +158,8 @@ export const ProgressSchema = z.strictObject({
   read: z.array(Id),
   hints: z.record(Id, z.number().int().min(0).max(3)),
   theory: z.record(Id, Id),
+  /** Prova citada para cada pergunta da conclusão: id de uma pista guardada ou de uma relação descoberta. */
+  cited: z.record(Id, Id).default({}),
   ending: Id.nullable(),
   endingsSeen: z.array(Id),
   /** Fatos da linha do tempo já postos no lugar pelo jogador (id do fato → hora real). */
@@ -186,6 +191,7 @@ export type Action =
   | { type: 'hint'; puzzle: string }
   | { type: 'place'; puzzle: string; fact: string; time: string }
   | { type: 'theorize'; field: string; option: string | null }
+  | { type: 'cite'; field: string; ref: string | null }
   | { type: 'conclude' }
   | { type: 'resume' }
 

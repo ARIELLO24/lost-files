@@ -44,7 +44,7 @@ Pergunte nesta ordem, antes de comentar a história. Se a resposta for curta, pe
 
 **Conclusão**
 
-8. Quando abriu a aba Conclusão pela primeira vez? As opções mudaram o que você estava pensando?
+8. Quando abriu a aba Conclusão pela primeira vez? As opções mudaram o que você estava pensando? Foi fácil escolher a prova de cada resposta?
 9. Antes de ver as opções, você já sabia o que ia responder?
 
 **Interface**
@@ -98,6 +98,8 @@ Com 3 a 5 pessoas não há estatística: procure o que se repete. São pontos de
 |---|---|
 | Resolver tudo em menos de 20 minutos | Acrescentar uma etapa intermediária ou um enigma |
 | Passar de 40 minutos ou cansar | Cortar leitura irrelevante ou adiantar a dica 1 |
+| Escolher uma prova razoável que o jogo não aceita | Acrescentar essa prova às aceitas (`GAME-DESIGN.md`) |
+| Não entender por que caiu em "Investigação incompleta" | Deixar mais claro, no relatório ou no texto, que as provas contam |
 | Decidir a resposta ao ver as opções da Conclusão | Liberar a Conclusão ainda mais tarde (hoje, após "Caderno de campo" e "O relógio que mente") |
 | Chegar à dica 3 no mesmo enigma | Tornar a pista mais clara antes de mexer na dica |
 | Acertar por tentativa | Retirar a contagem de acertos (hoje, só após a segunda dica) ou acrescentar opções |

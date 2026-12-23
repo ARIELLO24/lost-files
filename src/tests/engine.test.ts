@@ -13,6 +13,8 @@ const solve = (id: string): Action => { const p = c.puzzles.find((x) => x.id ===
 const early = play(start, collect('doc-caderno'), solve('caderno'), collect('log-receptor'), solve('relogio'))
 const theory = (t: Record<string, string>): Action[] => Object.entries(t).map(([field, option]) => ({ type: 'theorize', field, option }))
 const truth = { onde: 'posto-norte', autoria: 'otavio', sinal: 'posto-norte', motivo: 'chuva' }
+const proofs = { onde: 'ev-telemetria', autoria: 'ev-portaria', sinal: 'ev-antena', motivo: 'link-fraude' }
+const cite = (t: Record<string, string>): Action[] => Object.entries(t).map(([field, ref]) => ({ type: 'cite', field, ref }))
 
 describe('pistas', () => {
   test('coletar guarda a pista uma única vez', () => {
@@ -135,7 +137,7 @@ describe('linha do tempo', () => {
 
 describe('desfechos', () => {
   const full = exploreAll(c)
-  const end = (s: Progress, t: Record<string, string>) => play(s, ...theory(t), { type: 'conclude' }).ending
+  const end = (s: Progress, t: Record<string, string>, p: Record<string, string> = proofs) => play(s, ...theory(t), ...cite(p), { type: 'conclude' }).ending
   test.each([
     ['resolvido', full, truth],
     ['culpa-davi', full, { ...truth, autoria: 'davi' }],
@@ -148,12 +150,26 @@ describe('desfechos', () => {
     ['incompleto', full, { ...truth, onde: 'trilha' }],
     ['incompleto', full, { ...truth, sinal: 'vila' }],
   ])('%s', (id, s, t) => { expect(end(s, t)).toBe(id) })
-  test.each(['link-forjada', 'link-fraude', 'link-trilha'])('palpite certo sem %s não resolve o caso', (id) => {
-    expect(end({ ...full, links: full.links.filter((l) => l !== id) }, truth)).toBe('incompleto')
+  test.each(Object.keys(proofs))('resposta certa sem prova para "%s" não resolve o caso', (field) => {
+    expect(end(full, truth, Object.fromEntries(Object.entries(proofs).filter(([k]) => k !== field)))).toBe('incompleto')
   })
-  test('a relação sobre Davi é opcional', () => { expect(end({ ...full, links: full.links.filter((l) => l !== 'link-davi') }, truth)).toBe('resolvido') })
+  test.each([['onde', 'ev-bilhete'], ['autoria', 'ev-dep-otavio'], ['sinal', 'ev-caderno'], ['motivo', 'link-davi']])('prova que não sustenta "%s" (%s) não resolve o caso', (field, ref) => {
+    expect(end(full, truth, { ...proofs, [field]: ref })).toBe('incompleto')
+  })
+  test('outras provas aceitas também resolvem, e as relações deixam de ser exigidas', () => {
+    const others = { onde: 'link-trilha', autoria: 'ev-rascunho', sinal: 'link-chegada', motivo: 'ev-memorando' }
+    expect(end(full, truth, others)).toBe('resolvido')
+    expect(end({ ...full, links: ['link-chegada', 'link-trilha'] }, truth, { ...others, motivo: 'ev-memorando' })).toBe('resolvido')
+  })
+  test('só dá para citar pista guardada ou relação descoberta; em branco limpa a prova', () => {
+    expect(play(early, ...cite({ onde: 'ev-telemetria' })).cited).toEqual({})
+    expect(play(early, ...cite({ nada: 'ev-caderno' })).cited).toEqual({})
+    expect(play(early, ...cite({ onde: 'ev-caderno' })).cited).toEqual({ onde: 'ev-caderno' })
+    expect(play(early, ...cite({ onde: 'ev-caderno' }), { type: 'cite', field: 'onde', ref: null }).cited).toEqual({})
+    expect(reduce(c, start, { type: 'cite', field: 'onde', ref: 'ev-caderno' }).outcomes).toEqual([{ type: 'rejected', reason: 'requirements' }])
+  })
   test('dá para voltar e concluir de outro jeito, guardando os desfechos vistos', () => {
-    const s = play(full, { type: 'conclude' }, { type: 'resume' }, ...theory(truth), { type: 'conclude' })
+    const s = play(full, { type: 'conclude' }, { type: 'resume' }, ...theory(truth), ...cite(proofs), { type: 'conclude' })
     expect(s.endingsSeen).toEqual(['incompleto', 'resolvido'])
     expect(play(s, { type: 'resume' }).ending).toBeNull()
   })

@@ -15,6 +15,9 @@ test('caso completo pela interface: mistério resolvido', async ({ page }) => {
   await expect(dialog.getByRole('heading', { name: 'O que aconteceu, hora a hora' })).toBeVisible()
   await expect(dialog.locator('ol li').filter({ hasText: 'despedida falsa' })).toContainText('20:15')
   await expect(dialog.getByText('Tempo de jogo')).toBeVisible()
+  // O relatório repete as respostas e as provas citadas.
+  await expect(dialog.getByRole('heading', { name: 'Seu relatório' })).toBeVisible()
+  await expect(dialog.getByText('Prova: Registro da portaria')).toBeVisible()
   await dialog.getByRole('button', { name: 'Voltar ao computador' }).click()
   await expect(dialog).toBeHidden()
 })
@@ -69,6 +72,7 @@ for (const [title, options] of [
     const dialog = await conclude(page, [...options])
     await expect(dialog.getByRole('heading', { name: title })).toBeVisible()
     await expect(dialog.getByRole('heading', { name: 'O que aconteceu, hora a hora' })).toHaveCount(0)
+    await expect(dialog.getByText('Sem prova', { exact: true })).toHaveCount(4)
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(app(page, 'painel')).toBeVisible()

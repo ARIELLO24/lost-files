@@ -37,7 +37,9 @@ IDs usam minúsculas, números e hífen, e não devem mudar depois de publicados
 ] }
 ```
 
-Tipos: `always`, `evidence`, `puzzle`, `link`, `theory` (só em desfechos), `all`, `any`.
+Tipos: `always`, `evidence`, `puzzle`, `link`, `theory` (só em desfechos), `proof` (só em desfechos), `all`, `any`.
+
+`proof` vale quando a prova citada para a pergunta `field` está em `of` (ids de pistas ou de relações): `{ "type": "proof", "field": "autoria", "of": ["ev-portaria", "ev-rascunho"] }`. Para exigir resposta e prova, combine `theory` e `proof` num `all`. O save guarda as provas citadas em `cited` (pergunta → id); só dá para citar pista guardada ou relação descoberta. Saves anteriores, sem esse campo, começam com `{}`.
 
 ## Regras de enigma
 
@@ -69,7 +71,7 @@ O save guarda os cartões já postos em `placed` (id do fato → hora). Saves an
 
 ## O que a validação recusa
 
-IDs duplicados, referências quebradas, item que nenhum evento chega a liberar, linha do tempo fora do desfecho resolvido, respostas fora das opções, enigma de ordem que já começa resolvido, linha do tempo cuja hora real não é a registrada corrigida, fato fora do intervalo `from`–`to` ou faixa que cita fato inexistente, enigma que a exploração completa não consegue resolver, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
+IDs duplicados, referências quebradas, item que nenhum evento chega a liberar, linha do tempo fora do desfecho resolvido, respostas fora das opções, enigma de ordem que já começa resolvido, prova inexistente, prova fora de desfecho ou para pergunta inexistente, prova que a exploração completa não alcança, linha do tempo cuja hora real não é a registrada corrigida, fato fora do intervalo `from`–`to` ou faixa que cita fato inexistente, enigma que a exploração completa não consegue resolver, pistas, enigmas, relações, eventos ou desfechos inalcançáveis, bloqueio circular e ausência de um desfecho padrão com condição `always`.
 
 ## Imagens
 
