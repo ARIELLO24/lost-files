@@ -41,7 +41,7 @@
 
 ## Pendente
 
-- [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`)
+- [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`). Pronto para começar: em 23/12/2026 o roteiro foi atualizado com a rodada de melhorias, e o site publicado, igual ao último commit, passou nos 31 testes do navegador (1 ignorado: capturas)
 - [ ] Ouvir e ajustar os sons, inclusive os da inicialização
 - [ ] Testar em celular físico, Safari real e leitor de tela
 - [x] Commit inicial

@@ -50,7 +50,7 @@ Pergunte nesta ordem, antes de comentar a história. Se a resposta for curta, pe
 **Interface**
 
 10. Em que momento você não soube o que fazer?
-11. Como você descobriu que dava para relacionar duas pistas?
+11. Como você descobriu que dava para relacionar duas pistas? A linha do Painel que diz quantas relações ainda faltam ajudou ou passou despercebida?
 12. Algo foi difícil de ler, clicar ou encontrar?
 13. Se jogou com som: os sons ajudaram, incomodaram ou passaram despercebidos?
 
@@ -60,11 +60,11 @@ Pergunte nesta ordem, antes de comentar a história. Se a resposta for curta, pe
 15. De 1 a 5, quanto você se divertiu? O que faria essa nota subir um ponto?
 16. Jogaria outro caso? Por quê?
 
-À distância, peça também uma captura da tela final, que mostra pistas, relações, enigmas e dicas usadas.
+À distância, peça também uma captura da tela final, que mostra pistas, relações, enigmas, dicas usadas e o tempo de jogo.
 
 ## 3. Ficha de observação
 
-Uma por pessoa. O jogo não registra tempo: use um cronômetro.
+Uma por pessoa. O desfecho mostra o tempo total de jogo (só conta com a página à vista), mas não os momentos intermediários: para a ficha, use um cronômetro.
 
 | Participante: | Aparelho e navegador: | Data: |
 |---|---|---|
@@ -72,6 +72,7 @@ Uma por pessoa. O jogo não registra tempo: use um cronômetro.
 | Momento | Minuto | Observação |
 |---|---|---|
 | Marcou a primeira pista | | |
+| Seguiu os primeiros passos nas notas (só no computador) | | |
 | Abriu o Painel | | |
 | Fez a primeira relação | | |
 | Abriu a Conclusão pela primeira vez | | |
@@ -97,10 +98,12 @@ Com 3 a 5 pessoas não há estatística: procure o que se repete. São pontos de
 |---|---|
 | Resolver tudo em menos de 20 minutos | Acrescentar uma etapa intermediária ou um enigma |
 | Passar de 40 minutos ou cansar | Cortar leitura irrelevante ou adiantar a dica 1 |
-| Decidir a resposta ao ver as opções da Conclusão | Liberar a Conclusão ainda mais tarde (hoje, após dois enigmas) |
+| Decidir a resposta ao ver as opções da Conclusão | Liberar a Conclusão ainda mais tarde (hoje, após "Caderno de campo" e "O relógio que mente") |
 | Chegar à dica 3 no mesmo enigma | Tornar a pista mais clara antes de mexer na dica |
 | Acertar por tentativa | Retirar a contagem de acertos (hoje, só após a segunda dica) ou acrescentar opções |
 | Não relacionar pistas sem ajuda | Tornar mais forte o aviso que já aparece na segunda pista |
+| Ignorar os primeiros passos nas notas | Mostrá-los também num aviso, inclusive no celular |
+| Gastar tempo nas fotos e pastas sem pista (Downloads, Lixeira) | Reduzir esses arquivos |
 | Não notar o erro do relógio | Destacar mais a hora na foto ou no registro do receptor |
 | Culpar Davi até o fim | Verificar se a ordem de serviço 088 está sendo encontrada |
 | Não saber explicar por que Helena não voltou | Reforçar a ligação entre a trilha e o barranco |
