@@ -51,8 +51,7 @@
 
 - [ ] Playtest com 3 a 5 pessoas (roteiro em `PLAYTEST.md`). Pronto para começar: em 23/12/2026 o roteiro foi atualizado com a rodada de melhorias, e o site publicado, igual ao último commit, passou nos 31 testes do navegador (1 ignorado: capturas)
 - [ ] Ouvir e ajustar os sons, inclusive os da inicialização
-- [ ] Investigar o teste do clique do mouse, que falha no WebKit (webkit-2405) desde antes da linha do tempo
-- [ ] Testar em celular físico, Safari real e leitor de tela
+- [ ] Testar em celular físico, Safari real (inclusive os sons: o WebKit do Playwright para Windows não tem Web Audio) e leitor de tela
 - [x] Commit inicial
 - [x] Publicação no GitHub Pages: https://ariello24.github.io/lost-files/
 
