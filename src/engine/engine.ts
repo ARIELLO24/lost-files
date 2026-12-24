@@ -58,6 +58,7 @@ export function createProgress(c: CaseManifest): Progress {
   return evaluateEvents(c, {
     caseId: c.id, caseVersion: c.version, evidence: [], puzzles: [], links: [], events: [],
     read: [], hints: {}, theory: {}, cited: {}, ending: null, endingsSeen: [], playSeconds: 0, placed: {},
+    solvedAt: {}, misses: {}, endedAt: {},
   }).state
 }
 
@@ -114,6 +115,12 @@ export function factState(puzzleId: string, s: Progress, f: Fact): 'fora' | 'sol
   return f.clock === 'certo' ? 'no-lugar' : 'solto'
 }
 
+/** Marca o enigma como resolvido e guarda em que segundo de jogo isso aconteceu. */
+const solved = (s: Progress, id: string): Progress =>
+  ({ ...s, puzzles: [...s.puzzles, id], solvedAt: { ...s.solvedAt, [id]: s.playSeconds } })
+const miss = (s: Progress, id: string): Progress =>
+  ({ ...s, misses: { ...s.misses, [id]: Math.min((s.misses[id] ?? 0) + 1, 9999) } })
+
 function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
   const only = (outcome: Outcome): Result => ({ state: s, outcomes: [outcome] })
   const reject = (reason: 'unavailable' | 'requirements' | 'invalid') => only({ type: 'rejected', reason })
@@ -147,8 +154,8 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
       if (!p || s.puzzles.includes(p.id)) return reject('invalid')
       if (!holds(p.requires, s)) return reject('requirements')
       const grade = gradeAnswer(p, action.answer)
-      if (grade.correct < grade.total) return only({ type: 'puzzle-wrong', id: p.id, ...grade })
-      return { state: { ...s, puzzles: [...s.puzzles, p.id] }, outcomes: [{ type: 'puzzle-solved', id: p.id }] }
+      if (grade.correct < grade.total) return { state: miss(s, p.id), outcomes: [{ type: 'puzzle-wrong', id: p.id, ...grade }] }
+      return { state: solved(s, p.id), outcomes: [{ type: 'puzzle-solved', id: p.id }] }
     }
 
     case 'place': {
@@ -158,12 +165,12 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
       const { rule } = p
       const fact = rule.facts.find((f) => f.id === action.fact)
       if (fact?.clock !== 'errado' || factState(p.id, s, fact) !== 'solto') return reject('invalid')
-      if (action.time !== fact.time) return only({ type: 'fact-wrong', id: fact.id })
+      if (action.time !== fact.time) return { state: miss(s, p.id), outcomes: [{ type: 'fact-wrong', id: fact.id }] }
       const placed = { ...s.placed, [fact.id]: fact.time }
       const outcomes: Outcome[] = [{ type: 'fact-placed', id: fact.id }]
       const done = rule.facts.every((f) => f.clock !== 'errado' || placed[f.id] === f.time)
       if (done) outcomes.push({ type: 'puzzle-solved', id: p.id })
-      return { state: { ...s, placed, puzzles: done ? [...s.puzzles, p.id] : s.puzzles }, outcomes }
+      return { state: done ? solved({ ...s, placed }, p.id) : { ...s, placed }, outcomes }
     }
 
     case 'hint': {
@@ -201,8 +208,10 @@ function applyAction(c: CaseManifest, s: Progress, action: Action): Result {
     case 'conclude': {
       if (!holds(c.conclusion.requires, s)) return reject('requirements')
       const { id } = resolveEnding(c, s)
-      const endingsSeen = s.endingsSeen.includes(id) ? s.endingsSeen : [...s.endingsSeen, id]
-      return { state: { ...s, ending: id, endingsSeen }, outcomes: [{ type: 'ending', id }] }
+      const first = !s.endingsSeen.includes(id)
+      const endingsSeen = first ? [...s.endingsSeen, id] : s.endingsSeen
+      const endedAt = first ? { ...s.endedAt, [id]: s.playSeconds } : s.endedAt
+      return { state: { ...s, ending: id, endingsSeen, endedAt }, outcomes: [{ type: 'ending', id }] }
     }
 
     case 'resume':

@@ -3,12 +3,41 @@ import { Button } from '../ui/controls'
 import { tr } from '../ui/i18n'
 import css from './app.module.css'
 import { gameCase, useGame } from './store'
+import type { Progress } from '../engine/schema'
 
 /** Tempo de jogo como se fala: “< 1 min”, “38 min”, “1 h 05 min”. */
 export function playTime(seconds: number): string {
   const m = Math.floor(seconds / 60)
   if (m < 1) return tr('< 1 min')
   return m < 60 ? tr('{m} min', { m }) : tr('{h} h {m} min', { h: Math.floor(m / 60), m: String(m % 60).padStart(2, '0') })
+}
+
+const count = (n: number, one: string, many: string) => tr(n === 1 ? one : many, { n })
+const detail = (p: Progress, id: string) =>
+  [count(p.misses[id] ?? 0, '{n} erro', '{n} erros'), count(p.hints[id] ?? 0, '{n} dica', '{n} dicas')].join(' · ')
+
+/**
+ * A partida em ordem, para o playtest: quando cada enigma saiu, com erros e dicas, e quando veio cada relatório.
+ * Só cita nomes de enigmas, que o Painel já mostra; nada de respostas.
+ */
+export function playLog(p: Progress): { when: string; text: string; note?: string }[] {
+  const before = p.puzzles.filter((id) => p.solvedAt[id] === undefined)
+  const timed: { at: number; text: string; note?: string }[] = [
+    ...p.puzzles.filter((id) => p.solvedAt[id] !== undefined).map((id) => ({
+      at: p.solvedAt[id] ?? 0,
+      text: gameCase.puzzles.find((x) => x.id === id)?.title ?? id, note: detail(p, id),
+    })),
+    ...p.endingsSeen.filter((id) => p.endedAt[id] !== undefined).map((id) => {
+      const e = gameCase.endings.find((x) => x.id === id)
+      return { at: p.endedAt[id] ?? 0, text: tr(p.endingsSeen.indexOf(id) === 0 ? 'Primeiro relatório: {v}' : 'Novo relatório: {v}', { v: e ? tr(verdicts[e.verdict]) : id }) }
+    }),
+  ].sort((a, b) => a.at - b.at)
+  const open = gameCase.puzzles.filter((x) => !p.puzzles.includes(x.id) && ((p.misses[x.id] ?? 0) > 0 || (p.hints[x.id] ?? 0) > 0))
+  return [
+    ...before.map((id) => ({ when: tr('antes'), text: gameCase.puzzles.find((x) => x.id === id)?.title ?? id, note: tr('resolvido antes da contagem') })),
+    ...timed.map((x) => ({ when: playTime(x.at), text: x.text, note: x.note })),
+    ...open.map((x) => ({ when: tr('aberto'), text: x.title, note: detail(p, x.id) })),
+  ]
 }
 
 const verdicts = { incompleto: 'Caso em aberto', equivocado: 'Conclusão equivocada', resolvido: 'Caso resolvido' }
@@ -25,6 +54,7 @@ export function EndingScreen({ id }: { id: string }) {
   const missed = ending.because.length - seen.length
   // Com o caso resolvido não há mais o que estragar: mostra o que ficou para trás.
   const left = ending.verdict === 'resolvido' ? gameCase.evidence.filter((e) => !p.evidence.includes(e.id)) : []
+  const log = playLog(p)
   const back = () => { dispatch({ type: 'resume' }) }
   const stats = [
     [tr('Pistas'), `${p.evidence.length}/${gameCase.evidence.length}`], [tr('Relações'), `${p.links.length}/${gameCase.links.length}`],
@@ -68,6 +98,12 @@ export function EndingScreen({ id }: { id: string }) {
           </section>
         )}
         <dl className={css.stats}>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {log.length > 0 && (
+          <details className={css.log}>
+            <summary>{tr('Sua partida, minuto a minuto')}</summary>
+            <ol className={css.timeline}>{log.map((l) => <li key={l.when + l.text}><time>{l.when}</time><span>{l.text}{l.note && <small>{l.note}</small>}</span></li>)}</ol>
+          </details>
+        )}
         {left.length > 0 && (
           <section>
             <h3>{tr('Pistas que passaram despercebidas')}</h3>

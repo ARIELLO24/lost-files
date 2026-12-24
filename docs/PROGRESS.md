@@ -66,6 +66,10 @@
   - Motor: campo de resposta digitada (`text`) e enigma com `terminal`; Painel mostra o comando, o atalho e as dicas
   - Avisos: um aviso simples fica ao menos 2 s antes de dar lugar a outro; com a tela cheia de mensagens, ele aparece e a mensagem mais antiga volta para a fila
   - Agora são 28 pistas e 7 enigmas; o desfecho resolvido continua pedindo os mesmos
+- [x] Minuto a minuto no desfecho (24/12/2026, fechado por padrão por decisão do responsável):
+  - Bloco "Sua partida, minuto a minuto": minuto de cada enigma resolvido, com erros e dicas; enigmas tentados e ainda abertos; minuto de cada relatório
+  - Motor: o save ganha `solvedAt`, `misses` e `endedAt`, todos com padrão vazio; uma resposta ou hora errada agora conta um erro
+  - Só nomes de enigmas, sem respostas; nada sai do navegador. O `PLAYTEST.md` pede a captura com o bloco aberto
 
 ## Pendente
 

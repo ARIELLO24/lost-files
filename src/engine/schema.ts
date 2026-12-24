@@ -173,6 +173,12 @@ export const ProgressSchema = z.strictObject({
   placed: z.record(Id, Time).default({}),
   /** Tempo de jogo em segundos (só com a janela à vista). Saves antigos começam do zero. */
   playSeconds: z.number().int().min(0).default(0),
+  /** Segundos de jogo em que cada enigma foi resolvido. Enigmas resolvidos antes deste campo não aparecem. */
+  solvedAt: z.record(Id, z.number().int().min(0)).default({}),
+  /** Tentativas erradas de cada enigma (na linha do tempo, cada hora errada conta uma). */
+  misses: z.record(Id, z.number().int().min(0).max(9999)).default({}),
+  /** Segundos de jogo em que cada desfecho foi visto pela primeira vez. */
+  endedAt: z.record(Id, z.number().int().min(0)).default({}),
 })
 export type Progress = z.infer<typeof ProgressSchema>
 

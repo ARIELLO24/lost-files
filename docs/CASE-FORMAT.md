@@ -71,6 +71,8 @@ Linha do tempo montável. `offset` é quanto o relógio errado está adiantado, 
 
 O save guarda os cartões já postos em `placed` (id do fato → hora). Saves anteriores, sem esse campo, começam com `{}`.
 
+Para o minuto a minuto do desfecho, o save também guarda `solvedAt` (enigma → segundo de jogo em que foi resolvido), `misses` (enigma → tentativas erradas; na linha do tempo, cada hora errada conta uma) e `endedAt` (desfecho → segundo de jogo em que foi visto pela primeira vez). Os três começam com `{}` em saves antigos. Um save é recusado se citar enigma ou desfecho que não existe, que não foi resolvido ou visto, ou um segundo maior que `playSeconds`.
+
 Campo de resposta digitada, comparado sem maiúsculas, acentos, pontuação nem artigo inicial:
 
 ```json

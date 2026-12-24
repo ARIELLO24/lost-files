@@ -99,7 +99,7 @@ Avisos na tela: no máximo três. Os que levam a algum lugar (com "Abrir") esper
 3. **Caso encerrado cedo demais:** qualquer resposta que aceite a versão da despedida.
 4. **Investigação incompleta:** todo o resto, inclusive acertar sem provas.
 
-Desfechos equivocados citam só pistas já coletadas, para não entregar o que falta. Só o desfecho resolvido mostra a linha do tempo real (campo `timeline`) e as pistas que passaram despercebidas. Todos mostram o tempo de jogo, que só conta com a página à vista.
+Desfechos equivocados citam só pistas já coletadas, para não entregar o que falta. Só o desfecho resolvido mostra a linha do tempo real (campo `timeline`) e as pistas que passaram despercebidas. Todos mostram o tempo de jogo, que só conta com a página à vista, e um bloco fechado, **Sua partida, minuto a minuto**, com o minuto de cada enigma resolvido (erros e dicas), dos enigmas tentados sem sucesso e de cada relatório. Ele só cita nomes de enigmas, nunca respostas, e serve sobretudo ao playtest. Nada sai do navegador.
 
 ## A observar em playtest
 

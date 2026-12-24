@@ -55,6 +55,9 @@ export function parseSave(raw: unknown, c: CaseManifest): LoadResult {
     known(Object.keys(p.hints), c.puzzles) && known(p.ending === null ? [] : [p.ending], c.endings) &&
     Object.entries(p.theory).every(([f, o]) => c.theory.find((t) => t.id === f)?.options.some((x) => x.id === o)) &&
     Object.entries(p.cited).every(([f, ref]) => c.theory.some((t) => t.id === f) && (c.evidence.some((e) => e.id === ref) || c.links.some((l) => l.id === ref))) &&
+    Object.entries(p.solvedAt).every(([id, t]) => p.puzzles.includes(id) && t <= p.playSeconds) &&
+    Object.entries(p.endedAt).every(([id, t]) => p.endingsSeen.includes(id) && t <= p.playSeconds) &&
+    known(Object.keys(p.misses), c.puzzles) &&
     Object.entries(p.placed).every(([id, time]) => c.puzzles.some((x) => x.rule.type === 'timeline' && x.rule.facts.some((f) => f.id === id && f.clock === 'errado' && f.time === time)))
   return valid ? { ok: true, save: parsed.data } : { ok: false, reason: 'corrupt' }
 }

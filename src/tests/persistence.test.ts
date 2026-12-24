@@ -37,7 +37,7 @@ test('save anterior ao enigma "A caminhada" continua válido e alcança o conte�
   const added = ['ev-bilhete', 'ev-trilha', 'ev-chave', 'ev-obra', 'ev-estrada-leite', 'link-chegada', 'link-pagamento', 'caminhada', 'sete-minutos', 'conclusao-liberada']
   const keep = (l: string[]) => l.filter((id) => !added.includes(id))
   const p = save.progress
-  const old = { ...save, progress: { ...p, evidence: keep(p.evidence), links: keep(p.links), puzzles: keep(p.puzzles), events: keep(p.events), ending: 'resolvido', endingsSeen: ['resolvido'] } }
+  const old = { ...save, progress: { ...p, evidence: keep(p.evidence), links: keep(p.links), puzzles: keep(p.puzzles), events: keep(p.events), ending: 'resolvido', endingsSeen: ['resolvido'], solvedAt: {}, misses: {}, endedAt: {} } }
   const loaded = parseSave(old, c)
   expect(loaded.ok && exploreAll(c, loaded.save.progress).puzzles).toContain('caminhada')
 })
@@ -49,6 +49,25 @@ test('save de antes da linha do tempo, sem cartões postos, continua válido', (
   const r = parseSave({ ...save, progress: old }, c)
   expect(r.ok && r.save.progress.placed).toEqual({})
   expect(r.ok && r.save.progress.cited).toEqual({})
+})
+
+test('save sem minuto a minuto continua válido; tempos impossíveis e ids inventados não', () => {
+  const old: Record<string, unknown> = { ...save.progress }
+  delete old.solvedAt
+  delete old.misses
+  delete old.endedAt
+  const r = parseSave({ ...save, progress: old }, c)
+  expect(r.ok && [r.save.progress.solvedAt, r.save.progress.misses, r.save.progress.endedAt]).toEqual([{}, {}, {}])
+  const p = { ...save.progress, playSeconds: 600, solvedAt: {}, misses: {}, endedAt: {} }
+  const reason = (patch: Partial<typeof p>) => { const l = parseSave({ ...save, progress: { ...p, ...patch } }, c); return l.ok ? 'ok' : l.reason }
+  const done = p.puzzles[0] ?? ''
+  const seen = p.endingsSeen[0] ?? ''
+  expect(reason({ solvedAt: { [done]: 300 }, misses: { [done]: 2 }, endedAt: seen ? { [seen]: 600 } : {} })).toBe('ok')
+  expect(reason({ solvedAt: { [done]: 601 } })).toBe('corrupt')
+  expect(reason({ solvedAt: { inventado: 1 } })).toBe('corrupt')
+  expect(reason({ misses: { inventado: 1 } })).toBe('corrupt')
+  expect(reason({ misses: { [done]: -1 } })).toBe('corrupt')
+  expect(reason({ endedAt: { resolvido: 1 }, endingsSeen: [] })).toBe('corrupt')
 })
 
 test('importação recusa texto que não é JSON e arquivo grande demais', () => {

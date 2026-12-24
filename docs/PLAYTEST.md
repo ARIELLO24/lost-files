@@ -61,11 +61,11 @@ Pergunte nesta ordem, antes de comentar a história. Se a resposta for curta, pe
 16. De 1 a 5, quanto você se divertiu? O que faria essa nota subir um ponto?
 17. Jogaria outro caso? Por quê?
 
-À distância, peça também uma captura da tela final, que mostra pistas, relações, enigmas, dicas usadas e o tempo de jogo.
+À distância, peça também uma captura da tela final com o bloco **Sua partida, minuto a minuto** aberto (ele começa fechado). A tela mostra pistas, relações, enigmas, dicas usadas, o tempo de jogo e, no bloco, o minuto em que cada enigma saiu, com erros e dicas, e o minuto de cada relatório.
 
 ## 3. Ficha de observação
 
-Uma por pessoa. O desfecho mostra o tempo total de jogo (só conta com a página à vista), mas não os momentos intermediários: para a ficha, use um cronômetro.
+Uma por pessoa. O desfecho já mostra, no bloco **Sua partida, minuto a minuto**, o minuto em que cada enigma foi resolvido, as tentativas erradas, as dicas e o minuto de cada relatório; enigmas tentados e não resolvidos aparecem como "aberto". O tempo só conta com a página à vista e avança de 15 em 15 segundos. Use o bloco para a tabela de enigmas; o cronômetro fica para os momentos que o jogo não marca (primeira pista, primeira relação, conclusão liberada).
 
 | Participante: | Aparelho e navegador: | Data: |
 |---|---|---|

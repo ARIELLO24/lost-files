@@ -53,6 +53,8 @@ test('axe: telas principais sem violações WCAG A/AA', async ({ page }) => {
   await audit(page, 'enigma do terminal')
   await conclude(page, truth)
   await audit(page, 'desfecho')
+  await page.getByText('Sua partida, minuto a minuto').click()
+  await audit(page, 'desfecho com o minuto a minuto aberto')
 })
 
 test('movimento reduzido desliga animações, pelo sistema ou pela opção', async ({ page }) => {

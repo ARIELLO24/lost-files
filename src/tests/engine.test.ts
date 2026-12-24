@@ -60,9 +60,18 @@ describe('enigmas e eventos', () => {
   test('sem as pistas necessárias, nem a resposta certa é aceita', () => {
     expect(reduce(c, start, solve('caderno')).outcomes).toEqual([{ type: 'rejected', reason: 'requirements' }])
   })
-  test('resposta errada diz quantas estão certas e não muda nada', () => {
-    const r = reduce(c, ready, { type: 'solve', puzzle: 'caderno', answer: { type: 'fields', values: { triangulo: 'vento', losango: 'chuva' } } })
-    expect(r).toEqual({ state: ready, outcomes: [{ type: 'puzzle-wrong', id: 'caderno', correct: 1, total: 4 }] })
+  test('resposta errada diz quantas estão certas e só conta o erro', () => {
+    const wrong: Action = { type: 'solve', puzzle: 'caderno', answer: { type: 'fields', values: { triangulo: 'vento', losango: 'chuva' } } }
+    const r = reduce(c, ready, wrong)
+    expect(r).toEqual({ state: { ...ready, misses: { caderno: 1 } }, outcomes: [{ type: 'puzzle-wrong', id: 'caderno', correct: 1, total: 4 }] })
+    expect(reduce(c, r.state, wrong).state.misses).toEqual({ caderno: 2 })
+  })
+  test('o acerto guarda o segundo de jogo; repetir não muda nada', () => {
+    const r = reduce(c, { ...ready, playSeconds: 375 }, solve('caderno'))
+    expect(r.state.solvedAt).toEqual({ caderno: 375 })
+    const again = reduce(c, { ...r.state, playSeconds: 900 }, solve('caderno'))
+    expect(again.state.solvedAt).toEqual({ caderno: 375 })
+    expect(again.outcomes).toEqual([{ type: 'rejected', reason: 'invalid' }])
   })
   test('resposta certa libera o arquivo por evento, uma só vez', () => {
     expect(isAvailable(c, ready, 'doc-telemetria')).toBe(false)
@@ -106,12 +115,16 @@ describe('linha do tempo', () => {
     expect(factState('noite', open, fact('curva'))).toBe('fora')
     expect(factState('noite', { ...open, puzzles: [...open.puzzles, 'caminhada'] }, fact('curva'))).toBe('no-lugar')
   })
-  test('hora errada, inclusive a do carimbo, não muda nada', () => {
+  test('hora errada, inclusive a do carimbo, só conta um erro do enigma', () => {
+    let s = open
     for (const t of ['21:02', '20:16', 'oito']) {
-      const r = reduce(c, open, place('despedida', t))
+      const r = reduce(c, s, place('despedida', t))
       expect(r.outcomes).toEqual([{ type: 'fact-wrong', id: 'despedida' }])
-      expect(r.state).toBe(open)
+      expect(r.state).toEqual({ ...s, misses: { ...s.misses, noite: (s.misses.noite ?? 0) + 1 } })
+      s = r.state
     }
+    expect(s.misses.noite).toBe(3)
+    expect(s.placed).toEqual(open.placed)
   })
   test('cada hora certa prende o cartão; o último resolve o enigma uma só vez', () => {
     const one = reduce(c, open, place('despedida', '20:15'))

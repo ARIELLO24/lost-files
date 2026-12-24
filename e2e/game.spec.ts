@@ -15,6 +15,13 @@ test('caso completo pela interface: mistério resolvido', async ({ page }) => {
   await expect(dialog.getByRole('heading', { name: 'O que aconteceu, hora a hora' })).toBeVisible()
   await expect(dialog.locator('ol li').filter({ hasText: 'despedida falsa' })).toContainText('20:15')
   await expect(dialog.getByText('Tempo de jogo')).toBeVisible()
+  // O minuto a minuto começa fechado e, aberto, lista os enigmas resolvidos e o relatório.
+  const log = dialog.locator('details')
+  await expect(log.locator('ol')).toBeHidden()
+  await log.getByText('Sua partida, minuto a minuto').click()
+  await expect(log.locator('li').filter({ hasText: 'O relógio que mente' })).toContainText(/min.*0 erros · 0 dicas/)
+  await expect(log.locator('li')).toHaveCount(7)
+  await expect(log.locator('li').last()).toContainText('Primeiro relatório: Caso resolvido')
   // O relatório repete as respostas e as provas citadas.
   await expect(dialog.getByRole('heading', { name: 'Seu relatório' })).toBeVisible()
   await expect(dialog.getByText('Prova: Registro da portaria')).toBeVisible()
